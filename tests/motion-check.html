@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card flight continuity checks</title>
+<link rel="stylesheet" href="/src/card-table.css">
+<style>
+body{font:14px system-ui;margin:20px;background:#f4f2ea;color:#203c32}button{padding:10px;margin-bottom:15px}
+#table{width:320px;height:250px;background:#133e35;border-radius:10px}.pile{position:absolute;top:25px;width:50px;height:180px}#left{left:25px}#right{left:235px}
+pre{white-space:pre-wrap;max-width:700px}
+</style>
+<button id="run">Run flight continuity checks</button>
+<div id="table"><div class="pile" id="left"></div><div class="pile" id="right"></div></div>
+<pre id="report">Ready</pre>
+<script type="module">
+import {createCardTable} from '/src/card-table.js';
+import {cardArt,backArt} from '/art.js';
+const root=document.getElementById('table'),report=document.getElementById('report'),rows=[];
+const item={key:'check-card',card:1,faceUp:true};
+const atLeft={left:[item],right:[]},atRight={left:[],right:[item]};
+const definitions=[{id:'left',element:document.getElementById('left')},{id:'right',element:document.getElementById('right')}];
+let table;
+const card=()=>root.querySelector('.ct-card');
+const x=()=>card().getBoundingClientRect().x;
+const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+function assert(condition,message){if(!condition)throw new Error(message);}
+function show(){report.textContent=JSON.stringify({results:rows},null,2);}
+document.getElementById('run').onclick=async()=>{
+ document.getElementById('run').disabled=true;rows.length=0;
+ try{
+  table?.destroy();table=createCardTable(root,{piles:definitions,motionDriver:'frame',renderFace:cardArt,renderBack:backArt});
+  await table.sync(atLeft,{animate:false});
+  const source=x(),target=document.getElementById('right').getBoundingClientRect().x,samples=[];
+  let sampling=true;
+  function sample(){if(!sampling)return;samples.push((x()-source)/(target-source));requestAnimationFrame(sample);}
+  requestAnimationFrame(sample);
+  const flight=table.sync(atRight,{duration:1200});
+  const deadline=performance.now()+180;while(performance.now()<deadline){}
+  assert(Math.abs(x()-source)<.75,'Card jumped before the first frame');
+  await flight;sampling=false;samples.push((x()-source)/(target-source));
+  assert(Math.abs(samples[0])<.02,'First frame omitted the source');
+  const middle=samples.filter(value=>value>.02&&value<.98);
+  assert(middle.length>0,'No intermediate movement was rendered');
+  assert(samples.every((value,i)=>i===0||value>=samples[i-1]-.002),'Flight moved backward or flashed its target');
+  assert(Math.abs(x()-target)<.75,'Flight ended at the wrong location');
+  rows.push({name:'Source, intermediate frames and destination after 180ms preparation stall',passed:true,samples:samples.length,intermediateSamples:middle.length,firstProgress:samples[0],lastProgress:samples.at(-1)});show();
+  const first=table.sync(atLeft,{duration:2400});
+  const until=performance.now()+6000;
+  while(!(x()<target-3&&x()>source+3)){assert(performance.now()<until,'No intermediate frame for interruption');await nextFrame();}
+  const before=x(),second=table.sync(atRight,{duration:400}),after=x();
+  assert(Math.abs(after-before)<.75,'Replacing a flight jumped to the previous destination');
+  await Promise.all([first,second]);
+  assert(Math.abs(x()-target)<.75,'Replacement flight missed its destination');
+  assert(!table.busy&&!root.querySelector('.ct-moving,.ct-flipping,.ct-shaking'),'Motion did not settle');
+  rows.push({name:'Interrupted flight continues from its visible position',passed:true,handoffJumpPx:Math.abs(after-before)});show();
+  table.destroy();table=createCardTable(root,{piles:definitions,motionDriver:'frame',reducedMotion:true,renderFace:cardArt,renderBack:backArt});
+  await table.sync(atLeft);await table.sync(atRight);
+  assert(Math.abs(x()-target)<.75&&!table.busy,'Reduced motion did not settle immediately');
+  rows.push({name:'Reduced motion',passed:true});
+  rows.push({name:'All checks',passed:true});show();
+ }catch(error){rows.push({name:'Failure',passed:false,message:error.message});show();}
+ finally{document.getElementById('run').disabled=false;}
+};
+</script></html>

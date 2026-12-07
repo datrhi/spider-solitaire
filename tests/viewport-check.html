@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Spider Club viewport checks</title>
+<style>
+body{font:14px system-ui;margin:18px;background:#ecefe8;color:#203c32}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}button{padding:9px 12px;cursor:pointer}
+iframe{display:block;border:0;background:#f4f2ea;box-shadow:0 0 0 1px #aab7a0}
+pre{white-space:pre-wrap}section{display:flex;gap:20px;align-items:flex-start}
+</style>
+<nav>
+<button data-size="360,740">Phone 360 × 740</button>
+<button data-size="320,568">Short phone 320 × 568</button>
+<button data-size="390,844">Phone 390 × 844</button>
+<button data-size="844,390">Landscape 844 × 390</button>
+<button data-size="568,320">Short landscape 568 × 320</button>
+<button data-size="1280,800">Desktop 1280 × 800</button>
+</nav>
+<section><iframe title="Game under test" width="360" height="740" src="/?deal=8&amp;suits=2"></iframe><pre id="report">Loading game…</pre></section>
+<script>
+const frame=document.querySelector('iframe');
+for(const button of document.querySelectorAll('[data-size]'))button.onclick=()=>{
+ const [width,height]=button.dataset.size.split(',');frame.width=width;frame.height=height;
+};
+setInterval(()=>{
+ const win=frame.contentWindow,doc=frame.contentDocument;
+ const felt=doc?.querySelector('.sp-felt'),toolbar=doc?.querySelector('.toolbar');
+ if(!felt||!toolbar)return;
+ const rect=felt.getBoundingClientRect(),tools=toolbar.getBoundingClientRect();
+ const cards=[...doc.querySelectorAll('.ct-card')];
+ const outOfBounds=cards.filter(card=>{
+  const r=card.getBoundingClientRect();
+  return r.left<rect.left-1||r.right>rect.right+1||r.top<rect.top-1||r.bottom>rect.bottom+1;
+ }).map(card=>card.getAttribute('aria-label'));
+ const shell=doc.querySelector('.shell');
+ const report={viewport:[win.innerWidth,win.innerHeight],document:[doc.documentElement.scrollWidth,doc.documentElement.scrollHeight],
+  shell:[shell.clientHeight,shell.scrollHeight],toolbarVisible:tools.top>=0&&tools.bottom<=win.innerHeight+1,
+  pageFits:doc.documentElement.scrollWidth<=win.innerWidth+1&&doc.documentElement.scrollHeight<=win.innerHeight+1&&shell.scrollHeight<=shell.clientHeight+1,
+  allCardsVisible:!outOfBounds.length,outOfBounds,cardSize:cards.length?[cards[0].clientWidth,cards[0].clientHeight]:[],
+  moves:doc.getElementById('moves')?.textContent,score:doc.getElementById('score')?.textContent};
+ document.getElementById('report').textContent=JSON.stringify(report,null,2);
+},250);
+</script></html>

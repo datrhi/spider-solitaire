@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Spider Club animation checks</title>
+<style>
+body{margin:16px;font:14px system-ui;background:#edf0e9;color:#203c32}
+button{padding:10px 16px;margin:0 8px 12px 0;cursor:pointer}
+section{display:flex;gap:20px;align-items:flex-start}iframe{flex:none;border:0;width:428px;height:926px}
+pre{white-space:pre-wrap;max-width:650px}
+</style>
+<button id="run">Run animation checks</button><button id="portrait">iPhone 14 Plus size</button><button id="landscape">Landscape size</button>
+<button id="frame-driver">Frame driver</button><button id="auto-driver">Automatic driver</button>
+<section><iframe title="Game under test" src="/__frame_game?deal=8&amp;suits=2"></iframe><pre id="report">Waiting for game…</pre></section>
+<script>
+const frame=document.querySelector('iframe'),report=document.getElementById('report');
+const rows=[];
+const nextFrame=()=>new Promise(resolve=>frame.contentWindow.requestAnimationFrame(resolve));
+function assert(condition,message){if(!condition)throw new Error(message);}
+function card(label){return [...frame.contentDocument.querySelectorAll('.ct-card')].find(el=>el.getAttribute('aria-label')===label);}
+function markers(){return frame.contentDocument.querySelectorAll('.ct-moving,.ct-flipping,.ct-shaking,.ct-lifted').length;}
+async function until(condition,timeout=5000){
+ const deadline=performance.now()+timeout;
+ while(!condition()){if(performance.now()>deadline){
+  const doc=frame.contentDocument;
+  const animations=doc.querySelector('.sp-felt')?.getAnimations({subtree:true}).map(animation=>({state:animation.playState,pending:animation.pending,time:animation.currentTime,timing:animation.effect?.getComputedTiming()}));
+  throw new Error('Timed out waiting for game: '+JSON.stringify({markers:markers(),animations}));
+ }await nextFrame();}
+}
+async function idle(){
+ let stable=0;
+ await until(()=>{const count=frame.contentDocument.querySelector('.sp-felt')?.getAnimations({subtree:true}).length??0;
+  stable=!count&&!markers()?stable+1:0;return stable>=3;},15000);
+}
+function show(){report.textContent=JSON.stringify({results:rows},null,2);}
+async function action(name,perform,verify){
+ const doc=frame.contentDocument,start=performance.now();
+ perform();
+ const motionSeen=markers()+doc.querySelector('.sp-felt').getAnimations({subtree:true}).length;
+ await idle();
+ verify?.();
+ assert(markers()===0,'Animation layers were not released');
+ rows.push({name,passed:true,motionSeen,settledMs:Math.round(performance.now()-start),leftoverAnimations:doc.querySelector('.sp-felt').getAnimations({subtree:true}).length});show();
+}
+document.getElementById('portrait').onclick=()=>{frame.style.width='428px';frame.style.height='926px';};
+document.getElementById('landscape').onclick=()=>{frame.style.width='926px';frame.style.height='428px';};
+document.getElementById('frame-driver').onclick=()=>{frame.src='/__frame_game?deal=8&suits=2';};
+document.getElementById('auto-driver').onclick=()=>{frame.src='/?deal=8&suits=2';};
+document.getElementById('run').onclick=async()=>{
+ rows.length=0;
+ try{
+  const doc=frame.contentDocument;
+  await until(()=>doc.querySelector('#new-game')&&!doc.querySelector('#new-game').disabled);
+  await idle();
+  const driver=doc.querySelector('.sp-felt').dataset.motionDriver;
+  rows.push({name:'Opening deal',passed:true,driver,leftoverAnimations:doc.querySelector('.sp-felt').getAnimations({subtree:true}).length,reducedMotion:frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches});show();
+  const movingCard=card('Two of hearts, column 3, card 6'),source=movingCard.getBoundingClientRect();
+  let detachedCards=0;
+  const membershipObserver=new frame.contentWindow.MutationObserver(()=>{});
+  membershipObserver.observe(doc.querySelector('.sp-felt'),{subtree:true,childList:true});
+  let sampling=true;const samples=[];
+  function sample(time){if(!sampling)return;const rect=movingCard.getBoundingClientRect();samples.push({time,x:rect.x,y:rect.y});frame.contentWindow.requestAnimationFrame(sample);}
+  frame.contentWindow.requestAnimationFrame(sample);
+  await action('Single-tap move',()=>{
+   movingCard.click();
+   detachedCards=membershipObserver.takeRecords().flatMap(record=>[...record.removedNodes]).filter(node=>node.classList?.contains('ct-card')).length;
+   membershipObserver.disconnect();
+   if(driver==='frame'){
+    // Simulate expensive preparation before the first frame is delivered.
+    const deadline=performance.now()+180;while(performance.now()<deadline){}
+    const rect=movingCard.getBoundingClientRect();
+    assert(Math.hypot(rect.x-source.x,rect.y-source.y)<.75,'Preparation consumed the beginning of the flight');
+   }
+  },()=>{
+   assert(card('Two of hearts, column 2, card 7'),'Auto move chose the wrong destination');
+   const covered=card('Three of spades, column 2, card 6');
+   assert(covered.classList.contains('sp-blocked'),'Blocked card lost its shading');
+   assert(frame.contentWindow.getComputedStyle(covered.querySelector('.ct-face')).filter==='none','Shading still uses a filter');
+   assert(detachedCards===1,'Moving one card reparented other cards');
+  });
+  sampling=false;
+  const target=movingCard.getBoundingClientRect(),dx=target.x-source.x,dy=target.y-source.y;
+  const progress=samples.map(point=>((point.x-source.x)*dx+(point.y-source.y)*dy)/(dx*dx+dy*dy));
+  if(driver==='frame')assert(Math.abs(progress[0])<.02,'First sampled frame skipped the source');
+  rows.push({name:'Flight source and card membership',passed:true,driver,preparationStallMs:driver==='frame'?180:0,detachedCards,sampledFrames:progress.length,firstSampleProgress:progress[0],intermediateSamples:progress.filter(value=>value>.02&&value<.98).length});show();
+  await until(()=>!doc.querySelector('#undo').disabled);
+  await action('Undo',()=>doc.querySelector('#undo').click(),()=>{
+   assert(card('Two of hearts, column 3, card 6'),'Undo did not restore the card');
+   assert(!card('Three of spades, column 2, card 6').classList.contains('sp-blocked'),'Freed card remained shaded');
+  });
+  await action('Blocked tap / shake',()=>card('Six of hearts, column 4, card 6').click(),()=>{
+   assert(card('Six of hearts, column 4, card 6'),'A blocked tap moved the card');
+  });
+  let faceRebuilds=0;
+  const faceObserver=new frame.contentWindow.MutationObserver(records=>{
+   faceRebuilds+=records.filter(record=>record.target.closest?.('.ct-surface')).length;
+  });
+  await action('Deal another row',()=>{
+   const nextCards=[...doc.querySelectorAll('.sp-stock .ct-card')].slice(-10),sources=nextCards.map(el=>el.getBoundingClientRect());
+   doc.querySelector('#deal').click();
+   if(driver==='frame')nextCards.forEach((el,i)=>{const rect=el.getBoundingClientRect();assert(Math.hypot(rect.x-sources[i].x,rect.y-sources[i].y)<.75,'A dealt card skipped the stock position');});
+   faceObserver.observe(doc.querySelector('.sp-felt'),{subtree:true,childList:true});
+  },()=>{
+   assert(doc.querySelectorAll('.sp-column .ct-card').length===64,'A deal must add exactly ten cards');
+   faceObserver.disconnect();assert(faceRebuilds===0,'A card SVG was rebuilt during a flight');
+  });
+  await until(()=>doc.querySelector('#stock-label').textContent.startsWith('4'));
+  let mutations=0;
+  const observer=new frame.contentWindow.MutationObserver(records=>mutations+=records.length);
+  observer.observe(doc.querySelector('.shell'),{subtree:true,attributes:true,childList:true,characterData:true});
+  await new Promise(resolve=>setTimeout(resolve,2100));observer.disconnect();
+  rows.push({name:'Idle DOM work (2.1 seconds)',passed:mutations<20,mutations});
+  const win=frame.contentWindow,html=doc.documentElement;
+  rows.push({name:'Viewport',passed:html.scrollHeight===win.innerHeight&&html.scrollWidth===win.innerWidth,viewport:[win.innerWidth,win.innerHeight],document:[html.scrollWidth,html.scrollHeight]});
+  await action('New game / gather and redeal',()=>{
+   doc.querySelector('#new-game').click();doc.querySelector('#confirm-dialog button[value="confirm"]').click();
+  },()=>{
+   assert(doc.querySelectorAll('.sp-column .ct-card').length===54,'New game did not deal 54 cards');
+  });
+  assert(rows.every(row=>row.passed),'One or more checks failed');
+  rows.push({name:'All checks',passed:true});show();
+ }catch(error){rows.push({name:'Failure',passed:false,message:error.message});show();}
+};
+frame.addEventListener('load',()=>{report.textContent='Ready. Run animation checks once on a fresh deal.';});
+</script></html>

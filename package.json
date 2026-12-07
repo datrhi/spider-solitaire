@@ -1,0 +1,29 @@
+{
+  "name": "spider-club",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modern standalone Spider Solitaire for Cloudflare Workers Static Assets",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": ">=11 <12"
+  },
+  "bin": {
+    "xpc": "scripts/xpc.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build-modern.mjs",
+    "dev": "npx wrangler@4 dev",
+    "deploy": "npx wrangler@4 deploy",
+    "test": "node --test tests/spider.test.mjs tests/card-table.test.mjs tests/spider-tap.test.mjs tests/card-motion.test.mjs tests/spider-deals.test.mjs",
+    "verify:deals": "node scripts/build-ranked-deals.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/dm-serif-display": "5.3.0",
+    "@fontsource/space-grotesk": "5.3.0",
+    "@playwright/test": "1.64.1",
+    "chrome-launcher": "1.2.2",
+    "lighthouse": "13.5.0"
+  }
+}

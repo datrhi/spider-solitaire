@@ -1,0 +1,38 @@
+/* Minesweeper game window. The site shell lives in src/site/site.css. */
+.game-window{--grey:#c5c6c3;background:var(--grey);border:1px solid #5d625d;border-top-color:#fff;border-left-color:#fff;padding:3px;box-shadow:9px 12px 0 #17291d0b,0 9px 22px #263b2412;color:#161b17;width:max-content;max-width:100%;font-family:'Courier New',monospace;font-size:12px;user-select:none}
+.game-titlebar{height:25px;background:#58675d;display:flex;align-items:center;color:white;justify-content:space-between;padding:0 5px;font-family:Tahoma,Arial,sans-serif;font-size:11px;font-weight:bold}
+.game-titlebar svg{width:13px;height:13px;margin-right:5px}
+.window-controls{display:flex;gap:2px}
+.window-controls span{width:16px;height:15px;border:1px outset #e1e3dd;background:#c5c6c3;color:#343a34;text-align:center;font-family:Arial,sans-serif;font-size:13px;line-height:12px}
+.game-menubar{height:27px;display:flex;align-items:center;gap:1px;font-family:Tahoma,Arial,sans-serif;font-size:11px;position:relative}
+.menu-toggle{border:0;padding:4px 8px;background:transparent;font-size:11px;font-family:Tahoma,Arial,sans-serif}
+.menu-toggle:hover{background:#a5b6a4}
+.menu-toggle:first-letter{text-decoration:underline}
+.game-menu{position:absolute;left:0;top:25px;z-index:20;width:190px;box-shadow:3px 3px 0 #0005;background:#c5c6c3;border:2px outset #fff;padding:3px;display:none}
+.game-menu.open{display:block}
+.game-menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 9px;font-size:11px;display:flex;justify-content:space-between}
+.game-menu button:hover{background:#58675d;color:white}
+.game-menu hr{border:0;border-top:1px solid #8a8f87;margin:3px}
+.mine-frame{padding:8px;border:3px outset #e9eae4;background:#c5c6c3}
+.mine-dashboard{border:2px inset #e5e5df;display:flex;justify-content:space-between;align-items:center;padding:5px;margin-bottom:8px;background:#c0c1bd;height:49px}
+.led-display{background:#262b25;padding:3px;display:flex;gap:2px;height:31px}
+.led-display svg{width:15px;height:25px}
+.face-button{background:#c5c6c3;border:2px outset #f0f1e9;width:31px;height:31px;padding:2px;display:grid;place-items:center}
+.face-button:active{border-style:inset}
+.face-button svg{width:24px;height:24px}
+.mine-board{position:relative;border:3px inset #e5e5df;width:max-content;max-width:100%;line-height:0}
+.mine-board canvas{display:block;image-rendering:pixelated;touch-action:none;width:var(--board-width);height:var(--board-height);max-width:100%}
+.cell-overlay{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--columns),1fr);grid-template-rows:repeat(var(--rows),1fr)}
+.cell-overlay button{opacity:0;border:0;min-width:0;min-height:0;padding:0;touch-action:none}
+.cell-overlay button:focus-visible{opacity:1;background:transparent;outline:2px solid #111;outline-offset:-4px}
+.game-statusbar{font-family:Tahoma,Arial,sans-serif;font-size:9px;border:1px inset #e1e3da;margin-top:3px;padding:5px 6px;display:flex;justify-content:space-between;min-height:24px}
+.game-toolbar{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px;font-size:10px;color:var(--muted)}
+.game-toolbar button{border:0;border-bottom:1px solid transparent;padding:3px 0;background:none;color:inherit;font-size:10px}
+.game-toolbar button.active{color:var(--green);border-bottom-color:var(--green)}
+.game-toolbar .separator{height:13px;width:1px;background:var(--line)}
+[data-theme=dark] .game-window{color-scheme:light}
+[data-theme=dark] .game-menu button{color:#161b17}
+.game-toolbar{--muted:#60675c}
+[data-theme=dark] .game-toolbar{--muted:#b1bbaa}
+.article .demo .game-window{max-width:100%}
+@media(max-width:760px){.game-toolbar{font-size:12px;gap:13px}}

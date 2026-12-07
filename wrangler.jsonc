@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "spider-club",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "build": {
+    "command": "node scripts/build-modern.mjs"
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "account_id": "541fb28c8b967d116aa21c29d2958826",
+  "routes": [
+    {
+      "pattern": "spider.hieuintech.com",
+      "custom_domain": true
+    }
+  ]
+}

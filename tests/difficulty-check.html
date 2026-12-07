@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Spider deal difficulty checks</title>
+<style>body{margin:16px;font:14px system-ui;background:#edf0e9;color:#203c32}button{padding:10px 16px;margin-bottom:12px}section{display:flex;gap:20px;align-items:flex-start}iframe{flex:none;border:0;width:390px;height:844px}pre{white-space:pre-wrap;max-width:650px}</style>
+<button id="run">Run difficulty checks</button><button id="small">Small phone</button><button id="normal">Normal phone</button>
+<section><iframe title="Game under test" src="/?deal=8&amp;suits=2"></iframe><pre id="report">Waiting for game…</pre></section>
+<script type="module">
+import {rankedDealLevel,DEAL_LABELS} from '/src/spider-deals.js';
+import {createSpider} from '/src/spider-core.js';
+const frame=document.querySelector('iframe'),report=document.getElementById('report'),rows=[];
+const doc=()=>frame.contentDocument;
+const seed=()=>Number(doc().querySelector('#deal-label')?.textContent.replace(/[^0-9]/g,''));
+const label=()=>doc().querySelector('#difficulty-label')?.textContent;
+const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+const moving=()=>doc().querySelectorAll('.ct-moving,.ct-flipping,.ct-shaking,.ct-lifted').length;
+function assert(value,message){if(!value)throw new Error(message);}
+async function until(check,timeout=20000){const end=performance.now()+timeout;while(!check()){assert(performance.now()<end,'Timed out waiting for game');await nextFrame();}}
+function result(name,details={}){rows.push({name,passed:true,...details});report.textContent=JSON.stringify({results:rows},null,2);}
+async function settled(){await until(()=>doc().querySelector('#new-game')&&!doc().querySelector('#new-game').disabled&&!moving());}
+async function choose(suits,level){
+ await settled();const previous=seed();doc().querySelector('#difficulty').click();
+ doc().querySelector(`[data-suits="${suits}"]`).click();doc().querySelector(`[data-level="${level}"]`).click();doc().querySelector('#apply-difficulty').click();
+ await until(()=>label()===`${suits} chất · ${DEAL_LABELS[level]}`&&seed()!==previous&&!moving());
+ assert(rankedDealLevel(seed(),suits)===level,'The displayed level does not match the catalog');
+ result(`${suits} suits / ${level}`,{seed:seed()});
+}
+document.getElementById('small').onclick=()=>{frame.style.width='320px';frame.style.height='568px';};
+document.getElementById('normal').onclick=()=>{frame.style.width='390px';frame.style.height='844px';};
+document.getElementById('run').onclick=async()=>{
+ rows.length=0;document.getElementById('run').disabled=true;
+ try{
+  await settled();await until(()=>doc().querySelector('#apply-difficulty'));
+  await choose(1,'easy');await choose(1,'medium');await choose(1,'hard');await choose(1,'hell');
+  const oldSeed=seed();doc().querySelector('#new-game').click();
+  await until(()=>seed()!==oldSeed&&label()==='1 chất · Địa ngục'&&!moving());
+  assert(rankedDealLevel(seed(),1)==='hell','New game forgot the chosen difficulty');
+  result('New game keeps difficulty and avoids the previous deal',{seed:seed()});
+  await choose(2,'easy');await choose(2,'medium');await choose(2,'hard');await choose(2,'hell');
+  await choose(4,'easy');await choose(4,'medium');await choose(4,'hard');await choose(4,'hell');
+  doc().querySelector('#difficulty').click();
+  for(const suits of [1,2,4]){
+   doc().querySelector(`[data-suits="${suits}"]`).click();
+   assert(doc().querySelector('[data-level="hell"]').getAttribute('aria-pressed')==='true','Switching suits forgot its Hell preference');
+  }
+  doc().querySelector('#settings-dialog .secondary').click();
+  result('Hell preference survives switching suit counts');
+  const originalSeed=seed(),originalLabel=label();
+  const model=await createSpider({seed:originalSeed,suits:4}),state=model.state(),hint=model.hints().find(item=>item.type==='move');
+  if(hint){const index=state.columns[hint.from].length-hint.count;doc().querySelector(`.ct-card[data-pile="t${hint.from}"][data-index="${index}"]`).click();}
+  else doc().querySelector('#deal').click();
+  await until(()=>Number(doc().querySelector('#moves').textContent)>0&&!moving());
+  const originalMoves=doc().querySelector('#moves').textContent;
+  doc().querySelector('#difficulty').click();doc().querySelector('[data-suits="1"]').click();doc().querySelector('[data-level="easy"]').click();doc().querySelector('#apply-difficulty').click();
+  await until(()=>doc().querySelector('#confirm-dialog').open);
+  doc().querySelector('#confirm-dialog [value="cancel"]').click();await nextFrame();
+  assert(seed()===originalSeed&&label()===originalLabel,'Cancel replaced the current game');
+  result('Cancel preserves seed, suit count and level');
+  const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));frame.src='/';await loaded;
+  await until(()=>seed()===originalSeed&&label()===originalLabel&&doc().querySelector('#moves').textContent===originalMoves&&!moving());
+  result('Saved game restores level, seed and moves',{seed:seed(),moves:originalMoves});
+  const html=doc().documentElement,win=frame.contentWindow;
+  assert(html.scrollWidth===win.innerWidth&&html.scrollHeight===win.innerHeight,'Game page overflows its viewport');
+  result('Phone viewport has no scrolling',{width:html.scrollWidth,height:html.scrollHeight});
+  result('All checks');
+ }catch(error){rows.push({name:'Failure',passed:false,message:error.message});report.textContent=JSON.stringify({results:rows},null,2);}
+ finally{document.getElementById('run').disabled=false;}
+};
+</script></html>
