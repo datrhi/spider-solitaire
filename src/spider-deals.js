@@ -1,4 +1,4 @@
-import { RANKED_DEALS, LEGACY_DEALS } from './spider-deals-data.js';
+import { RANKED_DEALS, LEGACY_DEALS, PREVIOUS_LEVELS } from './spider-deals-data.js';
 
 export const DEAL_LEVELS = ['easy', 'medium', 'hard', 'hell'];
 export const DEAL_LABELS = { easy: 'Dễ', medium: 'Vừa', hard: 'Khó', hell: 'Địa ngục', unranked: 'Tự do' };
@@ -14,14 +14,15 @@ const classifications = new Map(SUITS.map(suits => {
   return [suits, seeds];
 }));
 
-export function rankedDealLevel(seed, suits) {
+export function rankedDealLevel(seed, suits, previousLevel) {
+  if (DEAL_LEVELS.includes(previousLevel) && PREVIOUS_LEVELS[suits]?.[previousLevel]?.includes(seed)) return previousLevel;
   return classifications.get(Number(suits))?.get(seed) ?? null;
 }
 
-export function shareDealUrl(base, { seed, suits }) {
+export function shareDealUrl(base, { seed, suits }, displayedLevel) {
   const url = new URL(base); url.search = ''; url.hash = '';
   url.searchParams.set('deal', seed); url.searchParams.set('suits', suits);
-  const level = rankedDealLevel(seed, suits);
+  const level = rankedDealLevel(seed, suits, displayedLevel);
   if (level) url.searchParams.set('level', level);
   return url.href;
 }

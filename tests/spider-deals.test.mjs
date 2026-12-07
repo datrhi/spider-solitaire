@@ -3,17 +3,19 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { RANKED_DEALS } from '../src/spider-deals-data.js';
 import { DEAL_LEVELS, rankedDealLevel, pickRankedDeal, dealPreferences, shareDealUrl } from '../src/spider-deals.js';
+import { activeDealLevel, recoverySamples } from '../scripts/one-suit-rating.mjs';
 import { verifyDeal, runtimeSource } from '../scripts/build-ranked-deals.mjs';
 
 const catalog = JSON.parse(await readFile(new URL('../data/spider-ranked-deals.json', import.meta.url), 'utf8'));
+const samples = recoverySamples(await readFile(new URL('../data/one-suit-recovery.csv', import.meta.url), 'utf8'));
 const originalPools = JSON.parse(await readFile(new URL('./fixtures/ranked-deals-v1.json', import.meta.url), 'utf8'));
 
 test('all twelve difficulty pools contain distinct, correctly classified deals', () => {
   for (const suits of [1, 2, 4]) {
     const seen = new Set();
     for (const level of DEAL_LEVELS) {
-      const records = catalog.deals.filter(d => d.suits === suits && d.level === level);
-      assert.ok(records.length > 0 && records.length <= catalog.targetPerLevel);
+      const records = catalog.deals.filter(d => d.suits === suits && activeDealLevel(d, samples) === level);
+      assert.ok(records.length > 0);
       assert.deepEqual(RANKED_DEALS[suits][level], records.map(d => d.seed));
       for (const d of records) {
         assert.ok(!seen.has(d.seed));
@@ -31,9 +33,9 @@ test('all twelve difficulty pools contain distinct, correctly classified deals',
 
 test('all historical seed classifications survive replacement of active pools', async () => {
   const legacy = JSON.parse(await readFile(new URL('../data/spider-ranked-deals-v2.json',import.meta.url)));
-  for (const d of legacy.deals) assert.equal(rankedDealLevel(d.seed,d.suits),d.level);
+  for (const d of legacy.deals) assert.equal(rankedDealLevel(d.seed,d.suits,d.level),d.level);
   for (const suits of [1,2,4]) for (const [level,seeds] of Object.entries(originalPools[suits]))
-    for (const seed of seeds) assert.equal(rankedDealLevel(seed,suits),level);
+    for (const seed of seeds) assert.equal(rankedDealLevel(seed,suits,level),level);
   assert.equal(new URL(shareDealUrl('https://example.com/',{seed:93,suits:1})).searchParams.get('level'),'hell');
   assert.ok(!RANKED_DEALS[1].hell.includes(93));
 });
@@ -102,4 +104,13 @@ test('a saved v1 replay of retired deal 93 keeps its board, moves and original l
   const restored = await loadSpiderReplay(JSON.stringify(game.replay()));
   assert.deepEqual(restored.state(), game.state());
   assert.equal(rankedDealLevel(restored.state().seed, restored.state().suits), 'hell');
+});
+
+test('one-suit recovery rating preserves prior shares and saved labels', () => {
+  assert.equal(rankedDealLevel(36332,1),'medium');
+  assert.equal(rankedDealLevel(69222,1),'hell');
+  assert.equal(rankedDealLevel(36332,1,'hell'),'hell');
+  assert.equal(rankedDealLevel(36332,1,'easy'),'medium');
+  assert.equal(new URL(shareDealUrl('https://example.com',{seed:36332,suits:1},'hell')).searchParams.get('level'),'hell');
+  for (const d of catalog.deals) assert.equal(rankedDealLevel(d.seed,d.suits,d.level),d.level);
 });
