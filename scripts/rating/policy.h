@@ -5,10 +5,19 @@
 #define COLS 10
 #define UNKNOWN 52
 #define MAX_TURNS 256
-typedef struct { unsigned char face[104], n, down; } Column;
-typedef struct { Column col[COLS]; int stock, runs; } View;
-typedef struct { int from, to, count; } Action;
-typedef struct { int choices, split, tempting, perturbed, legal; } Decision;
+typedef struct {
+    unsigned char face[104], n, down;
+} Column;
+typedef struct {
+    Column col[COLS];
+    int stock, runs;
+} View;
+typedef struct {
+    int from, to, count;
+} Action;
+typedef struct {
+    int choices, split, tempting, perturbed, legal;
+} Decision;
 typedef struct {
     uint64_t visited[MAX_TURNS];
     int turn, bot, variant, intervention, applied;
