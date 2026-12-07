@@ -64,7 +64,7 @@ Commit đầu nhập bản production đã xuất; các thay đổi tiếp theo 
 | `src/card-motion.js` | Đồng hồ khung hình dùng chung cho animation trên iOS WebKit |
 | `src/spider-deals.js`, `src/spider-deals-data.js` | Chọn bàn theo số chất/mức khó, tránh lặp bàn gần đây; danh sách seed nhỏ cho trình duyệt |
 | `data/spider-ranked-deals.json` | Chứng cứ lời giải và điểm xếp hạng, chỉ dùng lúc phát triển |
-| `scripts/rank-spider-deals.c`, `scripts/build-ranked-deals.mjs`, `scripts/add-hell-deals.mjs` | Tìm bàn trước khi phát hành và kiểm chứng lời giải bằng WASM |
+| `scripts/rating/`, `scripts/rank-spider-deals.c`, `scripts/build-ranked-deals.mjs` | Tìm bàn trước khi phát hành và kiểm chứng lời giải bằng WASM |
 | `scripts/build-modern.mjs` | Build riêng cho Spider, tạo service worker theo hash |
 
 Mở bằng `?deal=42&suits=1` để chia cùng một bàn bài. Link chia sẻ mô tả bàn ban đầu, không chứa tiến trình đang chơi. Ván lưu trong localStorage của origin hiện tại; không đồng bộ giữa trình duyệt hoặc thiết bị.
@@ -74,32 +74,53 @@ PWA cache giao diện, JS và WASM để chơi offline sau khi đã mở thành 
 ## Độ khó bàn chia
 
 - Số chất và mức bàn chia là hai lựa chọn độc lập: 1/2/4 chất × Dễ/Vừa/Khó/Địa ngục. Bấm nút số chất trên bàn, chọn hai mục rồi **Chia bàn mới**. Hủy ở bước xác nhận sẽ giữ nguyên ván hiện tại.
-- Dễ/Vừa/Khó mỗi mức có 32 bàn cho mỗi số chất; Địa ngục có thêm 16 bàn cho mỗi số chất. Tổng cộng 336 bàn trong 12 nhóm, tất cả được kiểm chứng có lời giải. Bộ chọn tránh 12 bàn gần nhất trong cùng nhóm và không lặp ngay bàn vừa chơi.
-- Nhớ mức đã chọn riêng cho từng số chất. Ván mới, lưu/khôi phục và link chia sẻ giữ đúng bàn/mức. Ván cũ hoặc seed tự nhập ngoài danh sách hiển thị **Tự do**; tiến trình chơi vẫn được giữ.
-- Điểm xếp hạng là ước lượng tương đối trong cùng số chất, dựa trên khả năng giải bằng chiến lược đơn giản, lượng tìm kiếm và độ dài lời giải tìm được. Đây không phải lời giải tối ưu hay thước đo đã hiệu chỉnh bằng người chơi. Luật, tự ghép, gợi ý và hoàn tác giữ nguyên.
-- Tìm và xếp hạng chạy trước khi phát hành. Chỉ danh sách seed được đưa lên trình duyệt; solver và lời giải không nằm trong gói triển khai. Bộ tìm không giải được trong ngân sách không đồng nghĩa ván vô nghiệm: những trường hợp đó không được đưa vào danh sách.
+- Ván mới lấy seed từ nhóm đang hoạt động. Link chia sẻ và ván lưu tra cả nhóm đang hoạt động lẫn các seed đã ngừng phát mới. Ví dụ, link cũ của bàn 93 vẫn hiện Địa ngục.
+- Mỗi bàn đang hoạt động có một chuỗi nước đi thắng đã chạy lại trên `cores/spider.wasm`. Trình duyệt chỉ tải danh sách seed và nhãn. Tất cả việc tìm lời giải và đánh giá độ khó chạy offline.
 
-Kiểm chứng và tạo lại danh sách trình duyệt từ các chứng cứ đã lưu (chỉ cần Node):
+Catalog v3 có 1.429 bàn. Mười một nhóm đã đủ 128 bàn. Nhóm Dễ 4 chất có 21 bàn đạt chuẩn, thiếu 107 bàn. Toàn bộ 336 seed cũ vẫn tra được mức đã công bố.
+
+### Hiệu chỉnh độ khó
+
+Tỷ lệ dưới đây áp dụng cho nhóm bot khi tuyển bàn, theo riêng từng số chất. Tỷ lệ thắng thực tế của người chơi cần được đo riêng.
+
+| Số chất | Dễ | Vừa | Khó | Địa ngục |
+| --- | --- | --- | --- | --- |
+| 1 | ≥80% | 50 đến <80% | 15 đến <50% | ≤5% |
+| 2 | ≥50% | 25 đến <50% | 10 đến <25% | ≤5% |
+| 4 | ≥9% | 4,5 đến <9% | 1,5 đến <4,5% | ≤1/160 |
+
+Bộ bot thắng khoảng một nửa số lượt ở nhóm Dễ 1 chất cũ, khoảng 12% ở 2 chất và dưới 1% ở 4 chất. Vì vậy mức Dễ của 4 chất chỉ có nghĩa là dễ hơn các bàn 4 chất khác. Các khoảng trống giữa Khó và Địa ngục được bỏ qua. Xem bảng trước/sau, phân bố điểm, kết quả từng chiến lược và số bàn còn thiếu trong [báo cáo benchmark](data/rating-benchmark.md). [Dữ liệu từng seed](data/rating-benchmark.csv).
+
+Bộ đánh giá dùng tám chiến lược. Mỗi chiến lược ưu tiên một cách chơi khác nhau khi chọn nước đi, gồm ghép cùng chất, mở lá úp, tạo cột trống, nuôi dãy dài, quản lý lần chia tiếp theo, cân bằng, nhìn trước hai nước và thêm nhiễu vào điểm heuristic. Bot chỉ nhận mặt lá ngửa cùng số lá úp, số lá trong kho và số bộ đã hoàn thành. Khi nhìn trước, lá vừa được mở vẫn là một giá trị chưa biết. Nước chia kho kết thúc nhánh nhìn trước. Mỗi lượt chơi thật vẫn phải qua bộ luật C.
+
+Một vòng dùng 4 biến thể phá hòa cho mỗi chiến lược. Vòng xác nhận dùng thêm 4 biến thể cho 1/2 chất hoặc 16 biến thể cho 4 chất. Các cặp lượt chơi phụ của bot cân bằng thử đổi một lựa chọn hoặc chia kho sớm, giữ nguyên cách phá hòa. Các chỉ số theo dõi số lá còn úp, lượt đầu tiên có cột trống, số quyết định có nhiều nước hứa hẹn, số lần tách dãy, bế tắc thực sự và lượt chạm giới hạn 256 nước. Cột chưa từng được giải phóng nhận giá trị kiểm duyệt 256. Một lựa chọn bị đánh giá là gây bất lợi khi bot từ thắng thành thua hoặc còn úp thêm ít nhất bốn lá.
+
+Ở Địa ngục, bot nhìn trước phải thua tất cả lượt dùng để chọn bàn. Bàn còn phải có tình huống lựa chọn gây bất lợi, ít nhất một lần tách dãy, chia kho khi còn nước khác hoặc một nhánh thua được chứng minh trên đường thắng. Bộ kiểm tra thử các lựa chọn khác ở từng bước của lời giải. Chỉ kết luận một nhánh thua nếu mọi đường đi tiếp đều đã được chứng minh bế tắc. Tìm thấy đường thắng chứng minh có thể cứu vãn. Hết ngân sách được ghi là chưa xác định. Các phép đo này phụ thuộc chiến lược và đường thắng đã tìm được.
+
+### Tái tạo benchmark và bổ sung bàn
+
+Cần Python ≥3.10, trình biên dịch C và Node phiên bản trong `.node-version`. Chạy từ thư mục gốc. Các lệnh sau tái tạo đúng các batch đã dùng cho catalog. Có thể chỉnh `--jobs` theo số lõi CPU.
 
 ```bash
+python3 scripts/rating/evaluate.py
+python3 scripts/rating/sweep.py 1 5000 18000
+python3 scripts/rating/sweep.py 1 23000 56000
+python3 scripts/rating/sweep.py 2 5000 55000
+python3 scripts/rating/sweep.py 2 60000 160000
+python3 scripts/rating/sweep.py 4 5000 250000
+python3 scripts/rating/sweep.py 4 255000 1000000
+python3 scripts/rating/sweep.py 4 1255000 10000000 --opening
+python3 scripts/rating/catalog.py
+python3 scripts/rating/challenge.py
+python3 scripts/rating/report.py
 npm run verify:deals
-```
-
-Để mở rộng nhóm Địa ngục, công cụ native dùng cùng `cores/spider.c`. Ví dụ dưới đây cần GCC và có thể chạy lâu; build/deploy thường ngày không cần compiler. Cần ít nhất 16 ứng viên mới đạt ngưỡng cho từng số chất, có thể tăng phạm vi seed nếu chưa đủ:
-
-```bash
-gcc -O3 -fno-builtin scripts/rank-spider-deals.c -o /tmp/rank-spider-deals
-/tmp/rank-spider-deals 1 1 2000 1000000 > /tmp/hell-1.jsonl
-/tmp/rank-spider-deals 2 1 1200 1000000 > /tmp/hell-2.jsonl
-/tmp/rank-spider-deals 4 1 2000 5000000 beam > /tmp/hell-4.jsonl
-node scripts/add-hell-deals.mjs /tmp/hell-1.jsonl /tmp/hell-2.jsonl /tmp/hell-4.jsonl
 npm test
-node scripts/build-modern.mjs
+npm run build
 ```
 
-1/2 chất dùng tìm kiếm theo gợi ý có quay lui; 4 chất dùng beam search trên nước đi hợp lệ. Mọi chứng cứ được chạy lại qua WASM thật và phải hoàn thành đủ 8 bộ trước khi được đưa vào danh sách. Ba mức ban đầu được lấy từ ba phần của tập ứng viên thắng; riêng 1 chất · Khó còn yêu cầu chiến lược đơn giản không thắng và tìm kiếm cần ít nhất 10.000 lượt thử.
+Để mở rộng, chạy `sweep.py SUITS FIRST COUNT` với một dải seed mới, sau đó chạy lại `catalog.py`, `report.py` và các bước kiểm tra. Tùy chọn `--opening` sàng lọc các bàn 4 chất có thể mở chín lá trong 24 nước đầu theo gợi ý trước lần chia kho đầu tiên. File checkpoint được ghi bằng phép đổi tên nguyên tử trong `.rating-cache`. Chạy lại cùng lệnh sau khi bị ngắt sẽ dùng lại kết quả từng batch và từng seed. Dùng `SPIDER_RATING_CACHE` để đặt cache trên ổ đĩa khác. Báo cáo dùng các biến thể phá hòa dành riêng cho kiểm định. Không dùng các lượt này để tuyển bàn. Build để triển khai chỉ cần Node.
 
-Địa ngục giữ cùng cách chấm điểm và chiến lược tìm kiếm, nhưng chỉ nhận seed mới mà chiến lược đơn giản không thắng, điểm cao hơn **toàn bộ** nhóm Khó cùng số chất, đồng thời cần hơn 100.000 lượt thử (1/2 chất) hoặc 1.500.000 lượt thử (4 chất). Giữ nguyên phân hạng của 288 bàn ban đầu để ván lưu và link cũ không đổi mức. Điểm vẫn là ước lượng của bộ tìm, không đảm bảo mọi người chơi sẽ cảm nhận độ khó giống nhau.
+Đo trên Node với 10.000 lần chọn bàn và tra nhãn mỗi batch, trung vị tăng từ 1,05 lên 1,13 µs. Gói production tăng từ 198.466 lên 208.091 byte. Riêng catalog gzip tăng từ 923 lên 5.316 byte. Đây là số đo trên máy build. Chưa đo FPS trên điện thoại cho thay đổi này.
 
 ## Cách chơi bằng chạm
 
@@ -122,7 +143,7 @@ node scripts/build-modern.mjs
 
 ## Kiểm chứng
 
-- `npm test`: 34 test đã qua, bao gồm bất biến qua 1.500 bàn bài, undo/replay, solver, 5 kiểm tra tự ghép, 5 kiểm tra đồng hồ animation và 8 kiểm tra phân hạng bàn. Cả 336 lời giải trong danh sách đều được chạy lại qua WASM thật.
+- `npm test` kiểm tra luật, undo/replay, tự ghép, animation, mọi chứng cứ WASM, tính tái lập và việc cách ly thông tin của bot.
 - `node --check modern/app.js`: đã qua.
 - `npx wrangler@4 deploy --dry-run`: cấu hình đã qua với Wrangler 4.171.0 khi thiết lập. Bản hiện tại được triển khai trực tiếp bằng gói file tĩnh.
 - Đã publish bản cập nhật ngày 07/12/2026: https://spider.hieuintech.com/. Build `72cb3fd8d4b2`, deployment `8655e256`. Cloudflare xác nhận Worker chỉ phục vụ static assets và không tính phí lượt tải.

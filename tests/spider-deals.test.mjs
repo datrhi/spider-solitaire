@@ -9,35 +9,33 @@ const catalog = JSON.parse(await readFile(new URL('../data/spider-ranked-deals.j
 const originalPools = JSON.parse(await readFile(new URL('./fixtures/ranked-deals-v1.json', import.meta.url), 'utf8'));
 
 test('all twelve difficulty pools contain distinct, correctly classified deals', () => {
-  assert.equal(catalog.perLevel, 32);
   for (const suits of [1, 2, 4]) {
-    const seen = new Set(); let previousMax = -Infinity;
+    const seen = new Set();
     for (const level of DEAL_LEVELS) {
-      const records = catalog.deals.filter(deal => deal.suits === suits && deal.level === level);
-      assert.equal(records.length, catalog.poolSizes[level]);
-      assert.deepEqual(RANKED_DEALS[suits][level], records.map(deal => deal.seed));
-      assert.ok(Math.min(...records.map(deal => deal.score)) >= previousMax, 'ratings must be ordered within each suit count');
-      previousMax = Math.max(...records.map(deal => deal.score));
-      for (const deal of records) {
-        assert.ok(!seen.has(deal.seed), 'one seed cannot have two levels in the same suit count'); seen.add(deal.seed);
-        assert.equal(rankedDealLevel(deal.seed, suits), level);
+      const records = catalog.deals.filter(d => d.suits === suits && d.level === level);
+      assert.ok(records.length > 0 && records.length <= catalog.targetPerLevel);
+      assert.deepEqual(RANKED_DEALS[suits][level], records.map(d => d.seed));
+      for (const d of records) {
+        assert.ok(!seen.has(d.seed));
+        seen.add(d.seed);
+        assert.equal(rankedDealLevel(d.seed, suits), level);
+        if (level === 'hell') {
+          assert.ok(d.metrics.rate <= .05 && d.metrics.strong === 0);
+          assert.ok(d.metrics.setbacks > 0 && d.audit.forks > 0);
+        }
       }
     }
   }
-  assert.equal(rankedDealLevel(-1, 1), null);
-  assert.equal(rankedDealLevel(8, 3), null);
-  assert.ok(catalog.deals.filter(deal => deal.suits === 1 && deal.level === 'hard').every(deal => !deal.greedy && deal.work >= 10000), 'hard one-suit deals require substantial backtracking beyond the baseline greedy strategy');
+  assert.equal(rankedDealLevel(-1,1), null);
 });
 
-test('new Hell pools exceed Hard while preserving all historical deal classifications', () => {
-  for (const suits of [1, 2, 4]) {
-    for (const level of ['easy', 'medium', 'hard']) assert.deepEqual(RANKED_DEALS[suits][level], originalPools[suits][level]);
-    const hardMax = Math.max(...catalog.deals.filter(deal => deal.suits === suits && deal.level === 'hard').map(deal => deal.score));
-    const workFloor = suits === 4 ? 1500000 : 100000;
-    const hell = catalog.deals.filter(deal => deal.suits === suits && deal.level === 'hell');
-    assert.equal(hell.length, 16);
-    assert.ok(hell.every(deal => !deal.greedy && deal.score > hardMax && deal.work > workFloor));
-  }
+test('all historical seed classifications survive replacement of active pools', async () => {
+  const legacy = JSON.parse(await readFile(new URL('../data/spider-ranked-deals-v2.json',import.meta.url)));
+  for (const d of legacy.deals) assert.equal(rankedDealLevel(d.seed,d.suits),d.level);
+  for (const suits of [1,2,4]) for (const [level,seeds] of Object.entries(originalPools[suits]))
+    for (const seed of seeds) assert.equal(rankedDealLevel(seed,suits),level);
+  assert.equal(new URL(shareDealUrl('https://example.com/',{seed:93,suits:1})).searchParams.get('level'),'hell');
+  assert.ok(!RANKED_DEALS[1].hell.includes(93));
 });
 
 test('every included deal wins by replaying its witness through the shipped WASM', async () => {
@@ -51,12 +49,12 @@ test('an incomplete witness is rejected, rather than advertised as a winning dea
 
 test('new deals respect suit count, level, and recent history, including an exhausted pool', () => {
   for (const suits of [1, 2, 4]) for (const level of DEAL_LEVELS) {
-    const pool = RANKED_DEALS[suits][level], avoid = pool.slice(0, 12);
+    const pool = RANKED_DEALS[suits][level], avoid = pool.slice(0, Math.min(12, pool.length-1));
     for (const random of [() => 0, () => .999999]) {
       const seed = pickRankedDeal(suits, level, { avoid, random });
       assert.ok(pool.includes(seed)); assert.ok(!avoid.includes(seed));
     }
-    assert.notEqual(pickRankedDeal(suits, level, { avoid: pool, random: () => 0 }), pool[0]);
+    if (pool.length > 1) assert.notEqual(pickRankedDeal(suits, level, { avoid: pool, random: () => 0 }), pool[0]);
   }
   assert.throws(() => pickRankedDeal(3, 'hard'), RangeError);
   assert.throws(() => pickRankedDeal(1, 'unknown'), RangeError);
@@ -78,7 +76,7 @@ test('old or malformed preferences get safe defaults and independent per-suit le
 test('the tiny browser catalog matches the offline proofs and contains no solver or witnesses', async () => {
   const source = await readFile(new URL('../src/spider-deals-data.js', import.meta.url), 'utf8');
   assert.equal(source, runtimeSource(catalog));
-  assert.ok(source.length < 10000);
+  assert.ok(Buffer.byteLength(source) < 18000);
   assert.ok(!source.includes('"path"') && !source.includes('playSpider'));
 });
 
@@ -93,4 +91,15 @@ test('shared links derive difficulty from the exact deal and keep legacy deals u
   }
   const legacy = new URL(shareDealUrl('https://example.com/', { suits: 2, seed: 8 }));
   assert.equal(legacy.searchParams.get('deal'), '8'); assert.equal(legacy.searchParams.has('level'), false);
+});
+
+test('a saved v1 replay of retired deal 93 keeps its board, moves and original label', async () => {
+  const { createSpider, loadSpiderReplay } = await import('../src/spider-core.js');
+  const game = await createSpider({ seed: 93, suits: 1 });
+  game.deal();
+  game.undo();
+  game.deal();
+  const restored = await loadSpiderReplay(JSON.stringify(game.replay()));
+  assert.deepEqual(restored.state(), game.state());
+  assert.equal(rankedDealLevel(restored.state().seed, restored.state().suits), 'hell');
 });

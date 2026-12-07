@@ -1,12 +1,21 @@
-import { RANKED_DEALS } from './spider-deals-data.js';
+import { RANKED_DEALS, LEGACY_DEALS } from './spider-deals-data.js';
 
 export const DEAL_LEVELS = ['easy', 'medium', 'hard', 'hell'];
 export const DEAL_LABELS = { easy: 'Dễ', medium: 'Vừa', hard: 'Khó', hell: 'Địa ngục', unranked: 'Tự do' };
 const SUITS = [1, 2, 4];
 const isSeed = seed => Number.isInteger(seed) && seed > 0 && seed <= 0x7fffffff;
 
+const classifications = new Map(SUITS.map(suits => {
+  const seeds = new Map();
+  for (const level of DEAL_LEVELS) {
+    for (const seed of RANKED_DEALS[suits][level]) seeds.set(seed, level);
+    for (const seed of LEGACY_DEALS[suits]?.[level] ?? []) seeds.set(seed, level);
+  }
+  return [suits, seeds];
+}));
+
 export function rankedDealLevel(seed, suits) {
-  return DEAL_LEVELS.find(level => RANKED_DEALS[suits]?.[level]?.includes(seed)) ?? null;
+  return classifications.get(Number(suits))?.get(seed) ?? null;
 }
 
 export function shareDealUrl(base, { seed, suits }) {
