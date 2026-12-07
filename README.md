@@ -30,25 +30,25 @@ Có thể cập nhật trực tiếp bằng `Spider_Club_Static.zip` tại Cloud
 
 ## GitHub và CI/CD
 
-Repository lưu mã nguồn, bộ luật WASM, chứng cứ lời giải và các kiểm tra. `dist/` được sinh khi build, không commit. Không đưa token Cloudflare, `.env`, `.dev.vars` hoặc thư mục `.wrangler` lên Git.
+Mã nguồn và lịch sử nằm tại https://github.com/datrhi/spider-solitaire. Repository giữ bộ luật WASM, chứng cứ lời giải và các kiểm tra; `dist/` được sinh khi build, không commit. Không đưa token Cloudflare, `.env`, `.dev.vars` hoặc thư mục `.wrangler` lên Git.
 
-Workflow `.github/workflows/ci.yml` chạy khi push vào `main`, mở/cập nhật PR vào `main`, hoặc chạy thủ công từ Actions. Dùng Node.js 24, chạy toàn bộ test, kiểm tra cú pháp app và build file tĩnh. Các bước này không cần `npm install`; workflow chỉ có quyền đọc repository, tự hủy lần kiểm tra cũ nếu có push mới cùng nhánh, và giới hạn 10 phút mỗi lượt.
+Workflow `.github/workflows/ci.yml` dùng Node.js 24 và có hai job:
 
-Để tự triển khai Worker hiện tại bằng **Cloudflare Workers Builds**, kết nối repository tại Worker `spider-club` → Settings → Builds → GitHub, rồi dùng:
-
-| Cấu hình | Giá trị |
+| Khi chạy | Hành vi |
 | --- | --- |
-| Nhánh production | `main` |
-| Root directory | `/` |
-| Build command | `npm test && node --check modern/app.js` |
-| Deploy command | `npx --yes wrangler@4.171.0 deploy` |
-| Build variable | `SKIP_DEPENDENCY_INSTALL=1` |
+| PR vào `main` | Test toàn bộ game và lời giải, kiểm tra cú pháp, build file tĩnh |
+| Push vào `main` | Test/build thành công rồi deploy Worker `spider-club` |
+| Chạy thủ công Actions trên `main` | Test/build rồi deploy |
 
-`.node-version` đặt Node.js 24. Wrangler chạy `build.command` trong `wrangler.jsonc`, tạo `dist/` rồi deploy tới Worker `spider-club` và tên miền hiện tại. Test thất bại sẽ dừng trước bước deploy. Không bật deploy tự động cho nhánh khác vào Worker production. Kết nối Git/Cloudflare cần được hoàn tất trong tài khoản trước khi CD có thể chạy.
+Mỗi job giới hạn 10 phút. PR mới tự hủy lượt kiểm tra cũ cùng nhánh. Một lượt production đang chạy được hoàn tất trước khi nhận push tiếp theo. Token triển khai chỉ được truyền vào bước deploy; PR không chạy job deploy.
 
-CI trên GitHub và bước test trước deploy của Cloudflare độc lập; Cloudflare luôn chạy lại test trước khi deploy, nên không phụ thuộc thứ tự hoàn thành giữa hai hệ thống. Chưa có lịch sử Git của các phiên chỉnh sửa cũ: commit đầu ghi lại đúng bản production đã xuất, các thay đổi tiếp theo được lưu bằng commit riêng.
+Cần cấu hình **repository secret** `CLOUDFLARE_API_TOKEN` tại Settings → Secrets and variables → Actions của repo trước khi triển khai. Có thể tạo token giới hạn cho Worker này tại Cloudflare → `spider-club` → Settings → Builds → API token for external CI/CD → Create token. Lưu token vào GitHub Secrets; không đưa giá trị vào mã nguồn hoặc chat. Account ID đã được đặt trong cấu hình workflow và `wrangler.jsonc`.
 
-Tài liệu: https://docs.github.com/en/actions và https://developers.cloudflare.com/workers/ci-cd/builds/.
+Job deploy dùng `npx --yes wrangler@4.171.0 deploy`. Wrangler chạy `build.command` trong `wrangler.jsonc` để tạo `dist/`, rồi cập nhật Worker và tên miền https://spider.hieuintech.com/. Không cần `npm install` cho bước test/build của game. Secret chưa có thì bước deploy dừng với thông báo cấu hình cần bổ sung.
+
+Luồng này dùng GitHub Actions để triển khai trực tiếp bằng API Cloudflare. Khi thiết lập, kết nối Git tích hợp trong dashboard Cloudflare trả `401` khi tải nhánh dù repo có `main` và GitHub App đã được cấp quyền. Tự deploy không phụ thuộc kết nối Git đó.
+
+Commit đầu nhập bản production đã xuất; các thay đổi tiếp theo được lưu bằng commit riêng. Tài liệu: https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/.
 
 ## Giao diện và module
 
