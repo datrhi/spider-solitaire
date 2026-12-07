@@ -1,0 +1,3395 @@
+{
+  "version": 2,
+  "perLevel": 32,
+  "rating": "greedy-and-relative-search-effort-v1",
+  "populations": {
+    "1": 946,
+    "2": 246,
+    "4": 102
+  },
+  "deals": [
+    {
+      "seed": 297,
+      "suits": 1,
+      "greedy": true,
+      "work": 102,
+      "moves": 102,
+      "path": "YxmBiSlTlhkBYCAUgBgBJhoAYxVhWEFhBhchoAAUURQRQBoAFBFnFVRikBlhlhGREhEhoACDSBOChnZ4ZVdJBydDYBQhBCUmKIU2GRoABBARARSSlTWUmGlCgnJIgZSBGBJjQheBOBMnI5UBUBMBMBUxZUYhMSMBECMhcRcxdBdhcBUFJ0JBJBIxJBdFExJhgFhlgxQ5hhBl",
+      "score": 112.24,
+      "level": "easy"
+    },
+    {
+      "seed": 1093,
+      "suits": 1,
+      "greedy": true,
+      "work": 103,
+      "moves": 103,
+      "path": "aRYBgBhBgxlClBZBZBFBlRJRUjJklRoAFBEhJCIxQENCoAExNiUhUhRRoACRIBJDlSSUoABxJxSRR6kSNBEzFBoAgBNFQmQDYBAjAxAhCBaBBhQBCSYyGBQRmDlVSRZzcUEGGBgYWGg4ghgBIxKRhxYBaVWRMiNBNhMBNBUDUzWBFZUqNTVEFhcScBchdBeRcReBhCFDdhlqlB",
+      "score": 112.36,
+      "level": "easy"
+    },
+    {
+      "seed": 757,
+      "suits": 1,
+      "greedy": true,
+      "work": 104,
+      "moves": 104,
+      "path": "SRQBQBRxMBkChxFxFxExFBcVYxhxeCdBVhWRURAWWBeBhVAxoAARCBUhoAJBJCKBIBoAFBQCJxNRUSoAUxRRFRRUIRJBkRgRARYBcxRyckJVIBoAIRARYRMRcRQBYBkBEiEBUhYRlhkheRRzcEZyYSaBYRWFBCAhgnBxgRgSGHg5CBgChxByMBN0lyNBNBliBhaUMBk1kBNGlBBC",
+      "score": 112.48,
+      "level": "easy"
+    },
+    {
+      "seed": 546,
+      "suits": 1,
+      "greedy": true,
+      "work": 105,
+      "moves": 105,
+      "path": "RxRRVyaBdkchZ1cWcRURMRhCBBJycTExVxVhRUU1RRQxZCoAJxcikhMBoAAhUBghQhchcBIFMBhhhxhBBKgBeBByAxI0AxCBBhGBIBoAaEYBIxJBJBQzExNmOSY3eReSlmFRUiFxoANZaRoABBRzGBIxURUbEBNSNBUzMEExFhdkcBeBCHgKiRg5IBMqkSlDlBkhlBZGkBFiaZkqIL",
+      "score": 112.6,
+      "level": "easy"
+    },
+    {
+      "seed": 564,
+      "suits": 1,
+      "greedy": true,
+      "work": 106,
+      "moves": 106,
+      "path": "dhlRJRoABhYyJhRhSBkRoABhZCQjJ0KRJhBhGRkTKRoAAiIDkBGRURWRNRoAAxB1dGRnZIQJeWkXGIiZlBlRRSGWMSdBdRdRcBFTFxEhIChxSCoAVhUZhRCBh0UDUTExEBExKBIBQBQhUhBXV4czCBNGkxmHUBBRMCYSZxViZYZxYRZRhrgRASeCgDhRBTaMGGMDMhMhMhgnNBNBBDQ8",
+      "score": 112.72,
+      "level": "easy"
+    },
+    {
+      "seed": 1190,
+      "suits": 1,
+      "greedy": true,
+      "work": 106,
+      "moves": 106,
+      "path": "QBRRQBcBZRhReRcxlyFhoAgRMRMCQBdBoAAVE2MnJoRhWRoAlDR0VBAhBkBxEhIzJBoAMhghQhRkBhVhYHYFZKYhYiUBWEoAJBYhZRaBMhOUMRMhEiNBMBYBRTNBFBgCmFKRIRIBIRKRiaEmFxV1ExEBIGByAhAxgxUBVxhxNTKBUkJUUFgigBEBkRkhkRcbAokBKbl8BxcHcBeDcBgE",
+      "score": 112.72,
+      "level": "easy"
+    },
+    {
+      "seed": 749,
+      "suits": 1,
+      "greedy": true,
+      "work": 107,
+      "moves": 107,
+      "path": "mBkRMRBBQCoAJBRyZxORVhoAWRUxIxKRGRIRGSARMTNhMRNBNBMBgCgSWBYSUxRToAEBYRGRQBQBIBEhFRJSdRFxIRlSkYmBhyoABxIBJxIRlxlRkRUxGDhkgihhhReESRQBoABBBXVIUhQaQxRxGLGacyc0IykrYRYWNqE3YcYRYxNqY7AUBzEEAVkBAiAhdHN8h8dBFFchCBOBeBKEaB",
+      "score": 112.84,
+      "level": "easy"
+    },
+    {
+      "seed": 204,
+      "suits": 1,
+      "greedy": true,
+      "work": 108,
+      "moves": 108,
+      "path": "QBUBATJBIRoACRCBARCBBRECElFhGBCDKGIRgxRhliiRgxSCQhRxlCiTRzWCECFBoAghgjAxQBWRkSkEZBmBoAMTGEgVgRkRQxQyBhJxlBWCWRUBUhJYoAIRJxKRdkZFRmdhVhdVcBBilyOBgycjdRoAARYBVhFSZFYBYBQmlRlSJXchNxcSZxZxJ0ZxFydKgRgCMINBExMSEyMTMRNBAYMR",
+      "score": 112.96,
+      "level": "easy"
+    },
+    {
+      "seed": 640,
+      "suits": 1,
+      "greedy": true,
+      "work": 108,
+      "moves": 108,
+      "path": "QxIxoAYSJhJhJRViNhBRBBhBoAARBRCBhCgRCBCBhTUVhREIcheRdhdRhRWFgWeBeRoAcyIxMUkRURUBASNhaCVxoARSEBGZYRIRISAScRYigxaGYhoANBJBIUIxJBF1FEVBlBFBFBFxFRdHcBYhZBRRhBg5mBaRRiRRFRQhkSlBSRlClRZSBiCZUKVxlaVrNcIyMlMBECNxOBU8MhcigjQi",
+      "score": 112.96,
+      "level": "easy"
+    },
+    {
+      "seed": 1176,
+      "suits": 1,
+      "greedy": true,
+      "work": 108,
+      "moves": 108,
+      "path": "QhEhEhQhQRQRFTZRAxoAAhICMhUBFRlhoAkyAhCEICoABRFhFRaCgzMUoAORMDlzOSdkYmB0YCYBYxEBRRoABhA3dhN4JhKHKBSBGBARARIWAxgbRhUxcxWShRkjkDCTkEkBkhgFUkFcOVk1OWMBNRlWcBB8RxJJgxghYlYBYBVhWRUBJXV4YBJRJBNChBhBBEJBVBGBgChBcacBEKeRSal8",
+      "score": 112.96,
+      "level": "easy"
+    },
+    {
+      "seed": 151,
+      "suits": 1,
+      "greedy": true,
+      "work": 109,
+      "moves": 109,
+      "path": "QRkRIRJRchgxghQhQRIUQxghKCEplBeRoAOUkFBGAxBxExYxcSeBoAQ6AxExURaRBBoAQCAjExNSN0WTYBBCBRARRSMBMhNxF1GBNRCBEBExZBaRYRYRARgDgBhycxhzc0oAMHGBFkaFSBeReRiYgBIRUxJ1KBoAAhUBgBUVUCURUhVxBEhxFHFBQxUxI0N3MhdqlhILYskbklkCkSlxZxeXko",
+      "score": 113.08,
+      "level": "easy"
+    },
+    {
+      "seed": 427,
+      "suits": 1,
+      "greedy": true,
+      "work": 109,
+      "moves": 109,
+      "path": "aBYRkRcRoABhBBQighEhdhchkBoAIBI2JBQySBCCWBeBchchh4hxhRhBcKRyVCUhBcghFREkIZFaCBEBoAR0JydplBlhRySRJBJhVhoAcDYCkBkSMRgRVhWcURlBkxA3NpZxaRYBEGFxFBVBFRJhJhRkghgBCJAigJCKBhMJoAIRJTUUYRaHBRNRRxhIhakxeSMiNRORCZQ5MKNxB6MhMRITUR",
+      "score": 113.08,
+      "level": "easy"
+    },
+    {
+      "seed": 746,
+      "suits": 1,
+      "greedy": true,
+      "work": 109,
+      "moves": 109,
+      "path": "QhICIxJBJhRiRhBjYoExIZE6FhEhhhSBZDdBeBiTcReRQldRFCFBYRZxaRSThBhhaBgSBhCBoAAREiIDQBNxZRoABhVhFhFjQhJCeRNxiRAVoAgxUBkBYRYneBJ4cboAQRBBCDBBBRhUaRJhKXMBMjoANCQzNEBRUyJRMjU3UyVCWRUBUBUhlCkJkjlBFBNKl5khEikRlhkRhhhieKcRB8YVhr",
+      "score": 113.08,
+      "level": "easy"
+    },
+    {
+      "seed": 1030,
+      "suits": 1,
+      "greedy": true,
+      "work": 109,
+      "moves": 109,
+      "path": "YRYhAhYBIDAlJWVndhJxYpIaFMcSVxiRgRQRKBhiNRMRUScyVxIRghoAIROBMTeBhzoAQRFCkRYRkRIRoAFaULUBRhJBNhBxoAARQRJREjEpGBFRUzCBEBAiCBBBQGSBBXNUNRFRViaDhIMBMhAhMhcBdCcRc1R7ccgRhBlRlxoABhIxIVgBGGFxlBkymBCCkBkxmBaCBhZFRnVBVhdidBNFNF",
+      "score": 113.08,
+      "level": "easy"
+    },
+    {
+      "seed": 556,
+      "suits": 1,
+      "greedy": true,
+      "work": 110,
+      "moves": 110,
+      "path": "QRGCGBh0hxdGEBYBCTk0BRgBAiJjYkIVoAAidCchJUIxKBchNCExFWYxYxQ1YBRnSBNBMhZYgDCFUJBKEBEhAhMBUxURNioAEBMBJBYxdhkRSSkzKVlmoAARQBECMBMlIGgRgRYBdRg2gxSMSRVCoAEFIBJxcCMRQhVBUhUhZRZJhhoAQRSMURUBcBcxYxYxJBlRkBkyIDBFWRkCickRASEGEBQG",
+      "score": 113.2,
+      "level": "easy"
+    },
+    {
+      "seed": 989,
+      "suits": 1,
+      "greedy": true,
+      "work": 110,
+      "moves": 110,
+      "path": "QRQhJyJRcjKEKBhWJBUoSCQxhzdEcBeRhRFykSQVhBoAEBGYORMiKTGRExFBlyNiMRGCYDlhkRoAIBMBUBUBYRZCYxeReDoAGRJRViNRoAIBMhMSORNBYhQihhhhVhVjdBh0UhVxAyoAIBcBNxOCdncDCGkBExYYRxQSQDQSZJYhkSSak8FmFxYXliiZaDhWA1BFUHUBAiCBARMVBxl6BBQmAhgi",
+      "score": 113.2,
+      "level": "easy"
+    },
+    {
+      "seed": 223,
+      "suits": 1,
+      "greedy": true,
+      "work": 111,
+      "moves": 111,
+      "path": "WBgyhBdBkhkRmBJyoANUJRIBcBeDcRCDgXgSE7oACCaBFhaSkjIEKBoAAxYxYxGRFSExFBYRVzeUZxFiaDFBYRgkJ1JhQjlGkRGTIUoAMhYhYhQhWRlSVzRXlkWRWRWRkUWBARBVAhCRAhEmAhQBQzRRQRQRISgigVgRhxFxcWcXcROIoABRBRKRKCEBGReRMRORMMNxWTRRNBOBaBRSZUMRkYGal7",
+      "score": 113.32,
+      "level": "easy"
+    },
+    {
+      "seed": 615,
+      "suits": 1,
+      "greedy": true,
+      "work": 111,
+      "moves": 111,
+      "path": "UhghchJEJBJhJRJhYDdRcRMhJycjcBZxNhoAGRkSJxUxoANhNyNxMROBcUF2GEBxEBZycLMBRhaSYyYhYRkTlhkBoAlSVjlRkxdhOCOCglJGSHAxCXBhBhBhBxoAdjCBBhVhFhNhhiaKRhEBF1FhoAFBdBMBMhlhExISIDEjI2URUSWTSTFDhBaChRhhdVgRgRUnUBIHNXVIQmRhBhRhQRFjRhlnKW",
+      "score": 113.32,
+      "level": "easy"
+    },
+    {
+      "seed": 866,
+      "suits": 1,
+      "greedy": true,
+      "work": 111,
+      "moves": 111,
+      "path": "RxciKTcRcRcxgRIRghgBghcxRxoAAhEBICJzKBeEhmQhoAGRGVmHURcBBygIGCExAhARgzCBBxgBGCoAARAyNjYkIVdhUBUBoAFxgRJxIyKCQBQiRRJDYBYSMTQUGVlmSRATYhZBoAFBARASMRMVOBgygzeRdTN4NBJBlCQmmCORMBMRMBYyRhZCZxlikEmBlBlRkhUlNCWCBWUHURUBQFVhWBaDGC",
+      "score": 113.32,
+      "level": "easy"
+    },
+    {
+      "seed": 1122,
+      "suits": 1,
+      "greedy": true,
+      "work": 111,
+      "moves": 111,
+      "path": "dBFBhBeBMRoAGRFCFRFBExFBRVQ0QhJiJRkClBkxQySBchcReBmBchlxkhUoVxJcVhRRhkhSghhREhUVJDKRoAQhghKDIBMhURdRoAARQBQDkRKBJyZxeUNRYhVCoAQjczgjKHMEBVFBYRlxoANxExcyUxNxNBdClRSUKRMhMRJSMRAhYxYoZBZxYRAWCTYhYhEicRAhAhUrBBCRCBARQTkSMRgCgL",
+      "score": 113.32,
+      "level": "easy"
+    },
+    {
+      "seed": 236,
+      "suits": 1,
+      "greedy": true,
+      "work": 112,
+      "moves": 112,
+      "path": "RRQhMhAhchoAExExRRaBmBoAUxIBRRRxQBVDVCWBFBFhFRYiYxExEBVilhoANxOXRxRnY4ZENpYKZBMRAbMhMhFBMhgBkZkhkxlhWRoAYzExFJIxUhRaUbBhoAeSeDEBE7NcWBN2JhKWQRQGZCNhIzJVIxk5JBVFQolhI5IxYzKRglgxhChDiRmECIhxhxEBgBIFAxQFAWAhEGAXIBcrcBchcxchE3MK",
+      "score": 113.44,
+      "level": "easy"
+    },
+    {
+      "seed": 553,
+      "suits": 1,
+      "greedy": true,
+      "work": 112,
+      "moves": 112,
+      "path": "QBSRQxkiNyMhQxczFRMVEmQxNCoAUhaRcxoAJxKCSBOBCBhmoACRgBiRghYhGRIRGSMhMCMhghUBUBoAMBNxJxRxZxURI0oAchdFAhEhghOBQ2ZBVhWSlTWUllknIBZRZRKRkTlBNKWTlUQBSSYhYRkzkRVFeRB0IBcncRQVYRdBcRgShhghUhhhFVEhMjQREiISEjA3ASEDkBAVIDAkARMXBRZSBRJU",
+      "score": 113.44,
+      "level": "easy"
+    },
+    {
+      "seed": 36,
+      "suits": 1,
+      "greedy": true,
+      "work": 113,
+      "moves": 113,
+      "path": "QRURIRJBIBIBKBBzgyeERyhFR2FEIBghoAMRAxBSUzVhWREycxdZeBIBUqILVhcheRBRARBhhihRiRECFxGBUSFTEhMaoAUEYBNhNxORdigRNRoAMRQxkxcBchNzMRASQxoAQxRxRlSRFBFHoAaBZWU3MICJMiORkSGTITIRJCIBQDSYUBURdRdSYxlCeTl3ickhkhYplBYRYRZxZxdJBBFkY1WUmFg2OM",
+      "score": 113.56,
+      "level": "easy"
+    },
+    {
+      "seed": 257,
+      "suits": 1,
+      "greedy": true,
+      "work": 113,
+      "moves": 113,
+      "path": "ZBBBdBR0c1NGQ3cBRxYBNoaJgKdiYzeRRxoABiIRJxdCdhQjORBxYEhhhRgBMEoAEhgRhxghRxRxORlSUDZRNBMBYClimCoACBhigiRRJDMhcxcUmBkhkBgBYjmBkBWSoACRkCcBAalSGLh8CBIxQxYBNjVzWToAARBxRxVxWRWBJxIYJ0mCWRVBdck0OFMiIDEqFIExFBFRIbE8JBhLJRYRBjYYEKAaFb",
+      "score": 113.56,
+      "level": "easy"
+    },
+    {
+      "seed": 676,
+      "suits": 1,
+      "greedy": true,
+      "work": 113,
+      "moves": 113,
+      "path": "ZBZxcSlBGTl0kRARAxAhhRhxlxhROSoAVBUTNBBBBBBhJhKCdhdnoAEBQxoACBASAxEzOFgnJIQpdBFEQBhBKKhRJBIBoAJCKBJRSDSDOBGBGDFhUCcBZyFhZyEhQRQBIBECYRNiMBYhBpNBoAhCJBIxAxAScxR0RRYBYqJqkhkBlBmBabmMKRUiViBSVzVxUxUhk0cBcBdhRhFDASFTMJNhMBIDVkNhRj",
+      "score": 113.56,
+      "level": "easy"
+    },
+    {
+      "seed": 1031,
+      "suits": 1,
+      "greedy": true,
+      "work": 113,
+      "moves": 113,
+      "path": "QBSBRRSRVyUBVxWRdEgCYBJxQFUBZBZxRxZBhRGBURhSoAGBWBQBJBIxgkJFaBchoAkRQRRnYYExEhYRMiCBFCExURdhFxcVcBoAGRYRJhMBOTMBk1kRoAJRKUISeReRcxknSRQRVCYBZChxJoIBkklBlRkxaYkphDFUEHMTgyMocyNjNBMRV2CKCTCToABhBhAhRhJCUhdRdmNRNRFREkhRgKkBlWAcAR",
+      "score": 113.56,
+      "level": "easy"
+    },
+    {
+      "seed": 249,
+      "suits": 1,
+      "greedy": true,
+      "work": 114,
+      "moves": 114,
+      "path": "UxkRkRkRmBARCBaBhkWRVBliWRWBBRBRoAMTF0URgxKBJxlBkRcWeBOCMhNRNxJyKBUTMBRyIxJRSSSRRxBCoAFxURVxcDkBQBRTlDGVFRFxl1FxhReCeBR0cVhKhxhBgBKBORoABBMBhBSDJBExoABxQBJBhxgEEhcTUBUhWVdhcRBCNRZyaBZRoAFRIRIzAxARcRZxhhhhlhk2WUlFlxYEYXZBBEZxFnZ4",
+      "score": 113.68,
+      "level": "easy"
+    },
+    {
+      "seed": 614,
+      "suits": 1,
+      "greedy": true,
+      "work": 114,
+      "moves": 114,
+      "path": "UBAiIDRRQRlRFSSRRhFhdhdRJRFRdRBUcRURWRkTJRhBORMhMRORUyeBNTJyJBYkoAIxNyczlxQRURoAIRAhBBBRCBBRARVzUjYxZxFzdoYJlhkDCcGTYCdjZUZRlUFnFxOSoAkDMhNkEhchFRRRgRQigyiRoAAhEBMBNSJCZxgxgyhhBmgBCDWDVzkBlhSToAEhEBMBAzCBSBQzIyIyVhdRZSaHlxiah3dR",
+      "score": 113.68,
+      "level": "easy"
+    },
+    {
+      "seed": 1179,
+      "suits": 1,
+      "greedy": true,
+      "work": 114,
+      "moves": 114,
+      "path": "dhARCRAhGSEBYSJCchoAAxExFzFxJBKCEhKCIBExcFZxZxZBRjIRJBYkJkcjchB4cpAxExgFgRghhxhhoAARBWFyEhIyYxaWgxQBQURhoABRVCV4dJQ8ZxYhhxRhSBmBl4CRRxcSUBUBYBVBVhNVAzkFlxlxZxlhoAF0clIWITNhgxWRARQhoAExGBVxlxlykhRxJyIxU2ZxYChiMXAzMENBNhBpOBNxFHSJ",
+      "score": 113.68,
+      "level": "easy"
+    },
+    {
+      "seed": 577,
+      "suits": 1,
+      "greedy": true,
+      "work": 115,
+      "moves": 115,
+      "path": "VxUBkBFBQSEjoAFRARBzBBRyNBMhoAORNhBheRlzcZRxghoAJhQRRyRRkxoAJBKCaBKCJ0eFhrRiGBoAAhJSIxIxJBKBIBUDcBcDSClhQhSBGBgWE4FqEyFxFRGBJRVzWScXB5cqcBNxdCdRByYMAxIKE3ViBbWBQCmDCTUBkVkhlxWRkiZHYBJjYkZxYhZRZxBygHhhOKORMRAXkxMCg7NcghQngBgBcHCLhs",
+      "score": 113.8,
+      "level": "easy"
+    },
+    {
+      "seed": 124,
+      "suits": 1,
+      "greedy": true,
+      "work": 116,
+      "moves": 116,
+      "path": "UhYxYxNTJiJxJhRhlhFhQxZHRYYxkBYxRhRxJBJRVBlBlRFRIBUjBTVEFRoAWBaBSBJBeBMhoAMhYhYhQRgBNkoABBCCExlhoAVCRTUEA1AxAhAxAhUxExOaOSJDQFSIhpJxNBNRMhNRA2kBWSFScSRxdCoAAhSBQicRZxcyNzcmeBdBcBYKJ2aCRhUBkhiVloCRECEjEBMGkSEzEBMDgDh2KEgVCDgEhRFVhRBU",
+      "score": 113.92,
+      "level": "easy"
+    },
+    {
+      "seed": 870,
+      "suits": 1,
+      "greedy": true,
+      "work": 116,
+      "moves": 116,
+      "path": "QRQBQRQxEDUxhRGBmBJxgjJEhRhBZBaBQHgyZBaBoAJhFhFxEhExISJRJxZUMSAxNmE1MWNhFmMRORORWWUzVhoAoAAxAxNTQhQiEhQRBMoAARBRBxGSlDR0c2MXFpEBYKhhlhAcoAGBOBhThRgRghhxRxlxlxARCBAhUllZkBkRkhlBYkgRAhYhYxU7c1cBcRJzVEVhVhUhJWKBQkIFcmcycBUGcheBYycxgiEk",
+      "score": 113.92,
+      "level": "easy"
+    },
+    {
+      "seed": 105,
+      "suits": 1,
+      "greedy": true,
+      "work": 117,
+      "moves": 117,
+      "path": "SBGBCBCBaBAhYhcRdRdBoABxExMSkRkhCRMBNhE1QBZCWRVCFBUxExFxoAWCUBURGCFxOBkxmDkxkRkRNaORkxOSoAIRJRJyAhIEIBJBIBECFyAqOBORATBxILkiCbYBRiFDR0QXQxRhJjVCRTgiZHZRFnYYRnhJiRoAKRICEhoANRNRdRNxZRFxUVhRhxh2VyWBKBIBQBBDSEgXhhBjBxeal7iRSJh6kTlxcCcRAS",
+      "score": 114.04,
+      "level": "medium"
+    },
+    {
+      "seed": 972,
+      "suits": 1,
+      "greedy": true,
+      "work": 118,
+      "moves": 117,
+      "path": "aBgyhhhxhxNzYyWBoAZyBxBRMROTgBaBNhoAYzJSMkMhAhBSBBAxBRFRUXkRQShRKHMigqJhKBJhIRFRNRkUlhVllRWSUhZYkzlhkxYxVpVxFVEBFhFhUFQRRhZMRRRhSBdCdkeWoAARAXKRKRORVhhBGJcReRdhdBh7llQDYoCBYFBhoAGRlCkGUBgxgBKBJochOSoAKBIRhyhhdjc8Y1RhQDCWlXSSWYUxEyFjaR",
+      "score": 114.04,
+      "level": "medium"
+    },
+    {
+      "seed": 1005,
+      "suits": 1,
+      "greedy": true,
+      "work": 118,
+      "moves": 118,
+      "path": "YhaRkSSRCBYBaRiShRdRoAJBJiIxJxNiNxZ1ZRc4SCQxgzQxQBIBgBMCJBNRiRdBcxcxNzcEQzFBFjgRFyUTGEoABxAqI7JBZBdidiFhEhFxASARBRF0hxhkARBRkBmClVoAJyURYxAhoAiRoAAhUhBxBBFxFzNxlRGRMBQyQRJDQUQDRhljeXkYlxB0dmkBOUMMIBghgRaLZBYMUCdjdmFhUYVDVhBiUxE4VBJCVBlF",
+      "score": 114.16,
+      "level": "medium"
+    },
+    {
+      "seed": 585,
+      "suits": 1,
+      "greedy": true,
+      "work": 120,
+      "moves": 120,
+      "path": "cBCSlTlRlRhRkhchdBEhgBWHgoBygBBCOBczOEI8gGkROBORA3NIAxoAcCAzAhMUYhhBghUhUBVxWBdRZxoAdSUzUCkBIBYBYBOUGBQxZRZxNiZDE3GBFhEBQFcRR8oAASGTGSk2JxQhghOHQBQRBBQCNHUxoAAhNBNxRySYVhVxFxYSYxhBdYoAARBSVzkRk5lVlhMqNhQBgxaDgRYBcUc8EIAaILIZIRArIMAsQhICIRAS",
+      "score": 114.4,
+      "level": "medium"
+    },
+    {
+      "seed": 1106,
+      "suits": 1,
+      "greedy": true,
+      "work": 121,
+      "moves": 121,
+      "path": "VxVBWBdSFRBBBRBBCBJBOBIBNhoABBCChzgUARc0dBeRiRhhlDcBoABhBRRRFBUzUxhhJhdhgBhhWFFXU4FRoACBeBgTIxQBQHoAEBEEEBcBdhBoCJIRUxECEBYKIBUhISJBhKJxEiIzYRZ2hlkheXN1OCoACBBRRRQ8cxeFg3NRMRWEUhKCEyMDOBCDQFQxQxNCQzhMZBlRlJGRkSkBYHlROTkEWSljY1YRQaYhMlJnYYYRAU",
+      "score": 114.52,
+      "level": "medium"
+    },
+    {
+      "seed": 514,
+      "suits": 1,
+      "greedy": true,
+      "work": 137,
+      "moves": 125,
+      "path": "QxkxcxkBlhlxRxFxYiZBhBhhhxN0hxJzJBdBR1ByQxJhJhIBOSMhc4NpAyMDAkCRGBkUCRAhYBoABRZRhRdRJhJnFhQBQBUFUhVBRRVCVxoAMRNhZScBVzoANhRhAxIBEBFnURFSEBYHExIxIBQRRSchhBhBlhKRkioAFBEhAhAoVBU1QziRYBZxcSkikxFRJhURRRYhFhVBJRYRRhUhFRoAMCCDh0gicVeVKTJiEGFBZTVkVBlJScQBYF",
+      "score": 115,
+      "level": "medium"
+    },
+    {
+      "seed": 518,
+      "suits": 1,
+      "greedy": true,
+      "work": 134,
+      "moves": 130,
+      "path": "RRRRSRiRSBVDaRkEWRWBUhZxYRZRcicheRdRVDhTgxgBQHBxCBCBhzBBmDOSNRoACBCBiTIRNhVBFSMBOREyARMDNhEyExFxGRCTk5kDlhCTRiRRIFMsIxJBJhkkeSoAFhYyaHYxAxgIMVNxRxQhUBkxJCdjoAAhICMBNREBF2RxdIYRZDgxlBVioAAxgBgDMCNRIBFxkReSQxQxZBaSViCBhBCBQCBBSBBBoAMDcBFxAVKRUhUnaBZyhygCQBRxlykW",
+      "score": 115.6,
+      "level": "medium"
+    },
+    {
+      "seed": 252,
+      "suits": 1,
+      "greedy": true,
+      "work": 184,
+      "moves": 156,
+      "path": "VhgxhxgBgxaCaBYxYxExKBEBBDMGCXiVURIReSYRVhWBFUWVFRoAQBVBWRlCchdRcxJzcUAjdBFFEBQBRxQRlIQpJhlRIRkhkhBDARBRMDORoACRGRFUlTJhNhRhhhhxWIMRQzNENBcyoAExcxdRhRhZJRIySRSVAhZBZ1aCFhkXoAGYkJSRSBhyMRVBUDAjYBYSdTFzIRFxIRkiJhYRJhEiIRFhIRKRaSlDJhQkJBQRJBEiIRFBIRKRSSljJBORYkJhYRJhEiIRFhIRoAIBKDkRiUhiRhQBMBk1UhVjBkARcRcZExIxYLYC",
+      "score": 118.72,
+      "level": "medium"
+    },
+    {
+      "seed": 1113,
+      "suits": 1,
+      "greedy": true,
+      "work": 253,
+      "moves": 180,
+      "path": "ZRYRZxVyGSYRRhoAJhKRFhVhdhNhMhMhNhdkkSSRNhQxoAkFkxlhkxYCAYEJBKCBhCBxBxCBEEExAVFmFRQRaHJxUiVBRiRRVCVBdEoABBAhchMhhBgpVBFhcBcBcReBhyoABBByJxckeSUhURORk0NoQyRkFiiRMEhRgRgBiRWRJaIRYkJ1JRZSlUBhYhBhICAhJhAhCBaCBhhjGBYEghBhCBICYRAhKBAhBhhiCBaDFhgECBYRBhIBEhIBhhAhCBIRAhYiBhJjEhYEKBAhBhIRAhgiCBKDEhgEGBJhAhKBAhYCBhIRAhYhBhJiAhYjFhIEAhoANCCRkCkBYBYREiKDKBWBWESDR3gScYcF",
+      "score": 121.6,
+      "level": "medium"
+    },
+    {
+      "seed": 1153,
+      "suits": 1,
+      "greedy": true,
+      "work": 406,
+      "moves": 237,
+      "path": "YRaBYRFTGBhzlxJxmBlRNRMhoAFRIRISIRIRJxIBgRgSASBxARlhORgxaChjkioAQBSBQBBDAhYhgiURcxmBoAVBJBJ1eJdGSRdheBOBARUSNSlClxeSBxoABSUjVoYpUxURJCBRFCQVcRhhlhUCQjQBkCNCOSMhOBE8AlEMcSEzIZEqZ0NjY3YBIBARIBckFhYBJhgiAhIRMhFxIxQhcBNxJBAhIRMhkychFxcBJxCBchNxgBKBcxBxcRNxchFxcBNxIyhxAhIRMhGBIxQhgBOBJBAhIRMhghGBgBKBCRcyghJxOBchNxIyhxMhkBOBcyKBAhIRMhFxIxQhcBNxJBAhIRMhchFxcBJxCRIxcxMhkBNxgyCBgROBIxEhORgxIBMhJxAhIRMhcyFxcBNxchBxcRJxkhOBIyEhIBMhCRIxQheBkRNxGRoAUSFDFxR0CBBhiSiSaSYhMhc3IDJBlHlBBD",
+      "score": 128.44,
+      "level": "medium"
+    },
+    {
+      "seed": 628,
+      "suits": 1,
+      "greedy": true,
+      "work": 361,
+      "moves": 264,
+      "path": "ZRZBeBFhkRlBFCkBUCRVWGAUIBoABhBSBRBRUlWRIWIRJBYSYyYBYRELBBkyMldRkBkhQjViSRSRCRQBNBoABBNBGBeBgjWRoAcBdBByAhhxhxFxcGNxNxMBEFFBgYCMF5hBeMcRhRRUUWkRJCJkaVFpMBMBORSVkDIaIxZ6CBCRiRCBcKmCBxIBEhCRcBIRAhBxQCJxAhkBBBIBEhCRQBFBJBQyAhkBBBIBEhMTAxQBFBCRMBQRAxBBcCNBAxkBBxMBExCRcBFxNxciAxkBBxMBExCRcBFxJzeEAhkBBxIBEhCRcBFxJxAhkBGRgXeSBxIBEhCBcBIRAhBxQCJxAhgBBBIBEhCBQBFBJBQyAhgBBBIBEhMTAxQBFBCBMBQRAxBBcCNBAxgBBxMBExCBcBFxNxciAxgBBxMBExCBcBFxJzeUAhgBBxIBEhCBcBFxJxAhgBGBkXCRIBEhoAVxUxIxGRIRQBgheEg1BSlykhOICRoANSdRcSUUUCATBrKBKChESFSSkDlhFqAT",
+      "score": 131.68,
+      "level": "medium"
+    },
+    {
+      "seed": 527,
+      "suits": 1,
+      "greedy": true,
+      "work": 575,
+      "moves": 329,
+      "path": "WRVxWRWBSReSkmKHQBRxdSKRIRWDRRRxJBKBeCgzKRchRxhBgBMEoAdRBhYyEhhhoAExEikxQhcBVxVjFRoAEhQBQBJGKSEhJyZxFhFhdkdjYiYxJiYjZBFBURRZUqghiRgxAzBCBXBxCRAxBBYxOYEBlBkTGTkUlhOGOBMBNxMhaBQkMhAxBBcCNBAxBhQCNhAxBBNBExMhQCAxBBYCNBAxBhQCBBMBExRhBBMRAxYCQxBBBhRhFBMCAxBxQRYCNxAxBBNBExQCBBMRAxQxFBMCAxBhQRNhExFBYCNBAxBhcCNhAxBxYCBhMBQSAxNxAxcCBBQxBBMCAxNBAxYxFhMCAxBxQCNxAxBBcCBxMBYRAxNBAxQCBBQxBBFhQBcBBBBxMCYRAxBhNhExYCBhMRAxQxFBMCAxYBFhNxRhAxBBcCNBAxBxQCBBMBIxNhYTAxQBFBNxAxBhQRNhExYCBBMRAxcCQxBBBhMCAxNhAxQxFBMCAxBxQRJBYCNxAxBhcCNhAxFxQhMBExcxBBBxMSExYCBhMRQBAxNxAxcCBBQxBBMCAxNBAxYxFhMCAxBxYhRhNBExQCFBoARhQxYSaRGTlVlRUHUndBhRNiNhA4BDIICRoAMRAxWBeBchEiExgzhIJUJYYRYTkRkBEF",
+      "score": 139.48,
+      "level": "medium"
+    },
+    {
+      "seed": 973,
+      "suits": 1,
+      "greedy": true,
+      "work": 734,
+      "moves": 430,
+      "path": "gRhRAxUCBDoAdBeBSCdBoAExOCgjaBSBVBZxYBYhaBYhCCAhBhARYSgZBhoAhBhRgRgBBSBRUVIRMBOBNiORGYYToAGWeRaRYBkJBbkqCRQRJLI3chUBUBUxFSVDIyMLEBFRFxlyNhMBNRUCJRIRKRURJRIBJBFDMBQRQBQhQBIBghGBkSkBkxWRlClhJhlhclNxcydRJ1dmAhUBFRBxIBURAhBRUxIxAhBRMEJRAhcBAxIBEhBxMBQxIRAhcBFxMRAxIBEhJBAhMBUxcRBxIBEhCRcBIRNRAhAxNRJRAhAxUEIxAhBRUxIxAhBRMEAxkBBxJRAhJRNRAhAxUEBRcBFxIxAhUBNRcRBxIBEhUxBRcBNxIRAhUBFRCRIBURAhBRJRVyAhIxAhMCcjAxBRNRAxI0AhMlAxI2AhMnAxI4EhMJAxIRAhJRlRAhBxUEJxAhMBExBRIBMRAhAxNxJxAhAxIxAhckBxJ1AhcmBxJ3AhcoFxKRIIUBAhBRUxIxAhBRMEJRAhAxNRJRAhAxUEBRcRIxAhIxkxAhBxMEAxJxAhJxVxAhBRJRAhckBxJ1AhcmBxJ3AhcoFxKRIIAhJRlRAhCRUEKRcRAhMBExBRIBMRAhAxORKRAhAxIxAhMiAxIzAhMkAxI1AhMmExIHAhBxkECRUBJxMRAhAxNxJxAhAxIxAhckBRJVAhUmBRJXAhUoFRIJAhBxcxIxAhBxMEJxAhkBAxIBQhIRAhMBExURBRIBEhMRAxUBZRJBAhMBExCRIBMRAhJhAhJxAhAxIxAhcjBxJ0VxAhBRJRAhUiFRIDAhcmBxJ3URAhFRoABBARlBmBVBZBYqJbIRdBcYNBNChCGLUc",
+      "score": 151.6,
+      "level": "medium"
+    },
+    {
+      "seed": 986,
+      "suits": 1,
+      "greedy": true,
+      "work": 1188,
+      "moves": 627,
+      "path": "RxciEhYhYhIGAneRExNyI4OZNxJRckoAJBKFeBJxSCQhSBSBQRCBBRAxBRJSUVUyVhE3N7h8aCAhNBNxAxNSYBFhYyVjWBCBURECFRoAIRcRdRUSSRmChTYBh1oAFxZxMRIBKRlSUzWEkhlblRkBcIASkBN0NCg1hRgBKBgighFYCBiRKBoAFRRRRkY1BhAhISJiNmOFcBh2WDkhExkSFBQxFBMSExNBExFhRiYjJBQxJBMiIxNBIxRhMhUxBRYhIBBBIBQiJBQBJBBhQhVBNRYhIxMBIxAiIBAxIBJhNiYTExMBExASEBAxEBNhARUBRRFBMRUxBRYREBBBEBQSFBQBFBBhQRVBNRcxYRVhNxRRExMBExASEBAxEBFBNCQjIxMBIxAiIBAxIBNBAhUBQhVBSBCBIBAxIBMiIxMBIxBBAhUBBxQhIBAxIBMiIxMBIxBBMhUxQhVBNBIxMBIxAiIBAxIBKRRSOSkTExMBExASEBAxEBFBNCQxMBQxBCQBAxUBQSFBBRMSEBBBEBExQyNBMSExARUBQRVBBBEBAxEBMSExMBExCRRSARUBFBBRMREBQRUxkRFBQBFBNRAxARUBMRUxAxEBBBEBQSFBQBFBCRARMBNRlBExBREBQCBBQxBBMCAjIBBBIBQxAhUBMhUxAxIBBBIBQiJBQBJBNSIxAyMBBBUBMiIxBRQBAxUBQhNBQhVBKRRRBRIBMhUxkBJBAiIBBBIBKRNRCRQBCRUBUxAxUBhWkTMCAxCBOBExgCNBAxCBOBExQSgCBBCBGRSBgCkxBBCBSBFBgCCBMSAxGRMBgBAxCBOBExgClBCBQSBBhBGBQCBBCRgRSRFBkCCBQxBBhBGBMSQCAxBBGRNBQCmBAxBBNBExQCBBMRAxQxFBMCAxCRgSORExNBExGBSCgjkCBBCBSBJBgCQxBBCBSBJBMigCAxCBKROBgClBAxCBOBIxgCCBQiBBhBKBQCBBCRghWBZRSRkCBBBhRhJBYCQxBBBhRhJBMiYCAxBhKRNhYClBAxBhNhIxYCBhQiBBZBJhQCBBCRSRYxJBMiIxkCBhMhAxYxJhMCAxCRYhVhhRORIxkCCBMhAxgxKBMCAxCRORhBIxSBQhgxJBkCCBQhBBhBKBMiQCAxBBKRNBQCmBAxBBNBIxQCBBMhAxQxJBMCAxCRQhORIxJBhCkCCBCRQTFBQxiRFBGBOCkCAxCRoABRBRUzV4eJFxZxZBQiSRiakckxOFOBKDgs",
+      "score": 175.24,
+      "level": "medium"
+    },
+    {
+      "seed": 906,
+      "suits": 1,
+      "greedy": true,
+      "work": 1324,
+      "moves": 766,
+      "path": "VhYyYxOEgVF2cnYxgBghAiQhAhhhBRYCAjJUCBIRhSKBIxIxQhFCoAeScRchKDcxURYxaROTMkNhMBYxNiI0MVUoBSkHUzUBgEkBkBYClhOTk0RxoAGRkSYRgRKBoABhEBcREBEBFBkBmBcBUBFRIRgihCOBMBWSVBZSoAeBchAhUBVCgygBQDEhAUYBYxkxNVNUQ1VJRaJBQkRhQxFBFxRxFBUadCFRYRJhFxURYhFRFhVhYCBRcBBhUBFRATEBYRJhFxARYhEBFhBhZSEBFhIUVjEhcRFRIRMhFxURNRJREhcRNxQzVyFBIRMhFRQRIxEhFBJBQCAhUBBBIBEhATEBQRNBFRARQxEBFBBBQiEBFBYUJDEhURNRFhIRUxEhFRJRUCAhYBBRIBEhATEBURNRFhARUxEBFRBRUiEBFRQUJTEhYRFBIRMhFhQRNBJBEhYRNhczRiFBIRMhFxQRIxEhFBJBQCAhcBBBIBEhATEBQRNBFxARQxEBFBBBQiEBFBUUJDEhcRFRIRMhFxURNRJREhcRNxYzFhIRMhVyFRYRNhJhEhURNRczZSFhIRMhFxYRIxEhFhJhYCAhcBBhIBEhATEBYRNhFxARYxEBFhBhYiEBFhQUJjEhcRFBIRMhFxQRNBJBEhcRNxUzFRIRMhGBURIxRyEhFBJBQCAhFBASIREBgREhARMBFRIRAxEBEhAhJCEBEhYUQjFBURJRFhQRUhFBFRRRUCBBYBBRQBFBATEBURJRFhARUhEBFRBRVCEBFRIUBREBYREhARMBFhIRMhAhEBYRJhIxEhARMBYBFhIRAhAxEBYRNhJhEhARMBczYCBhBxZxFhIRcCAhBxGBYRJxcCAhBhJhEhYCBhIRAhYhFhgRFxYRICAhBhJhEhYCBhIRAhGBIBYBAhBhJhEhJRdRYCAhBhFxQTJhYCAhBBJBEhgRQCBBBhRhFBIRYCAhBhGBJhYCAhFhIBRhZyAhBBJBEhcTQCBBBhRhFBgRYCBhBxZxFhQRcCBBBxGBYRRxFBcCBhQRBBFxgRQBYBBBBhRhFBYCBhCBQRaBFBcRFhQRNBgCBxQxBBdBFxYRNhQCBBYBFhQxBBCBYRNhSBFBcRgCBxYxBhGBQRYBBBFhQBcBBBFxQBZxciBBBhRhFBITYCAhBhFxgRJhYCAhFhcRIBEhYRBhBxZxFhIRMhcCBxIxAhchFxYRJhIBEhYBFhJhZCAhBhJhEhYCBhIRAhYhFhQTICAhBBJBEhcRQCBBBxRxFBIRcCAhBxGBQRJxcCAhBBJBEhQCBBIRAhQhFBgRFxICAhCBQRKBEhcRFBIRMhgCBxIxAhGBQRIBEhgRBBGBIRMhJBQCAhcBBBIBEhgRBxQBFBIRMhchBxCBIyEhQRNBcxFxIRgBAhGBIBQBAhBBJBEhQCJhdhAhBBJBEhQCBBIRAhQhFBYTFhICAhBxYRJxEhcCBhIRAhFxIBYBAhFhIBZBAhBhJhEhQSYCBBBhoAAxBxExGLQxJhIxUxVkaWZxRxl3ebcxgMgB",
+      "score": 191.92,
+      "level": "medium"
+    },
+    {
+      "seed": 674,
+      "suits": 1,
+      "greedy": true,
+      "work": 2280,
+      "moves": 1104,
+      "path": "QRQBcRkRYhhRoABhYiZRYhEhGUI1NGoAFhFhFhBjAhARCRkilVJEISJRQVQ3JBIROYMhORcxeSoAIRURFTaRoAGBFKExFhhTSLgsU0VqacZXVJJSIxSKVEkyCRlxlRhblBOJBhBxBxYCZRNRUTUhhaULgBhRSHQxIxMkNhMROBcUcxcxeReBCBEBkRFxARIBBhEBcRJxgrEhARMBGBIRAxEBEhAhEBICAhASEBIBEhAiEBIDA0EBEhMWAhEBgRExARIBGBAhEBMBExAyEBMDAkEBExAxEBIGBHMBQhhBAxQBJBMhSBBBYBBxIxMBQhhBAxQBJBMhSBIxQhAhMBKRJBhBAxQBMhBBcBBhIxMBQhAxQBIBMhCBBBIxMBQhAxghIBJBMhSBCBIxMBQhgiAxIBkhKBJCQhAhMBSRKSAxQBkDA0MBgxMhAxQBOBIxQhNGAhQBhBIxSBBBYBBxMhIBQxhBAhQBNBIxSBMhQxAxIBORNBhBAhQBIxBBcBBhMhIBQxlBAhQBKBBBYBBxQBNBcxNhQyghOBAxIBORNBAhQBgBAxBBYBNBQyBhIBSBOCAhQBgDAkIBkhIxAhQBKBMhBBIBIxAxIBMCAxAiIBMBIxAyIBBBIBORgxAhMBNCIxSBCBMhIBQxAhQBAhMhIBgCAxAiIBMBIxAyIBKBBBNDQBQxAxQBMCghAxkBCBBCIBSRAhORIBQxAhQBAhMhIBIxNBkCIxCRBCQBgBSBCCQBgDA0MBkxOBAxQBAhMBgxKBMlIxAhQBJGgBAhSBNBIBQhhBAxSBJBYhJxMBAhQxhBIBQhNBAxSBMBQxIxAhORNBhBIBQhAxJBchJhMBAhQxIBQhMhAxKBJBMBAhQxIBgxAhSBOCIBQhgjIEAhkBAxIBQhCBMBJBAhAxIxAhMiAxNBAxKRghMBIxkhCBKRJCNBQhlBQxgBSBKBAhSRiSIBQhkjCBKEQhIBQhglKBJFQhMhAxSRKSMBAhQxkzMkIxIEAhMhAxIyAhJBAhORgxIBMhNCAxSBKBMBAhQxIBQhIBMBAhgiAxIzAhMkIxIEAhMhAxIyAhCBJBMhkxgBOBCRNCJBYhJxQhhBQxJBchJhQhNBYxkBCBNxQxJBchgBSBNBQyJhAhSRIBMhlBgxCBORIxQhMiQxIzOEQhgFAxCBJBmBAhgiCBKDAhgkSBIFAhMBQxBGQBJBYhJxQhBBcBgxSBJBQiKRJBhBQhBxMBSBAxKBMBQhgiAxIBkhKBAhMBKRAxJCQBgBAhkBCBBBQCIBMhCRBCQBgBSBCCIxMBQhgjIEA1MBkxMhAxQBOBIxBBMBMhAhMBICAhAyMBIBMhAiIBghOBKDMhgkKBAhQBAxIBghOBI1MhAxQBgBOBIxAhBBMBgxSBNGKBQhBBcBBhQBJBYhQxBBJhQBQhAhQBICAhBCQBIBQhAiIBMhQxIzOEQhQxIxQhgmKBAhMBKRIWgRAxEBEhAhEBICAhASEBIBEhAiEBIDA0EBEhMWAhEBExAxEBMCAxASEBMBExAyEBMDAkEBExAxEBIGAhkBCBBGQBIBMhSRCSQBkDAkIBghSBI1MhAxQBgBOBIxAhBBMBgxSBNGQxBBYBBxKBQBQhAhQBICAhBCQBIBQhAiIBMhQxIzOEQhQxIxQhgmIXEhARMBGBIRAxEBEhAhEBICAhASEBIBEhAiEBIDA0EBEhMWAhEBgRExARIBGBAhEBMBExAyEBMDAkEBExAxEBIGAhgBOBAXEBIRchJhEhARYBgxGBIRMhBhEBgRaBIxEhARMBGRIRAxhxEBEhAhEBICAhASEBIBEhAiEBIDA0EBEhMWAhEBExAxEBMCAxASEBMBExAyEBMDAkEBExIWEhGBAxKBEBEhIxAxEBEhMUAhEBExMhAhEBExIUEhgiGBKDgEAhA0kxEBGBMWCBEBIRchJhEhARYBExIRBhEBEhAhEBICAhASEBIBEhAiEBIDCEEBEhAhEBgGCBMBIxAXEBgRaBMhExARIBGRMRAhEBExAxEBMCAxASEBMBExAyEBMDAkEBExAxhxEBIGAhCBKBAhAUEBAxgiEBGBIzMWCBEBEhAhEBICAhASEBIBEhAiEBIDCEEBEhAhEBgGAxBGIBSBAhOBIBQxgyAhMBkxKBORNCBBcBQxBhQBMBQxghCBAxQBAhMiIBIxoAZTeCOBMBgUhBQCQUAUFRCRJRJTlSlR",
+      "score": 232.48,
+      "level": "medium"
+    },
+    {
+      "seed": 891,
+      "suits": 1,
+      "greedy": true,
+      "work": 3006,
+      "moves": 1383,
+      "path": "hRoACRAhAhAxBBCRGRkEmBQSQhQBSBchdhdBRycTZSoABxWBZRJhoAGRlCIxJ2IRIxcHB4dKMTElZxoAIxJGIRQHcRcSYRJhVBNSVDUUgRGLOBcxCIg6UCQFVBhjhBUBVBghgxCBMCNhFmOBMBMhCDRkNREBExFRFRYVGGhsBRJiYDYBkRCUkFkhlBORkyBhYxBhBxMDZxAxNxAxBhcDNhAxNhAxBxYDBhNxAxYxBhcCBxMCAxNxAxNhAxYCBhcCBxYxBhdhBxMCAxNxAxcCBxYCBhCBcBYBVhlRgxBxcxBxCBMDeBAxOBAxBxgDNxAxNxAxCBcDBxOBAxcxBxgCCBMCAxOBAxNxAxcCBxgCCBcxBxhxCBMCAxOBAxgCCBcyBxhxCBODhEQxNxQxSBdDOBQxOBQxRxhDSBNxQxgxSBdCNxOBQxcxRxhCSBNCQxOBQxNxQxdCgyNxdBNxSBcxRxgxSBNDQxNxQxOBQxhCSBdCRxSRhBdBVxZRkxNhSBYxgxNhOBZBVhgxSBgxSBZRNhaBNhZBVhSRZRgyNhaRNhZBVhdRRxcxRxNCQxNxQxkyOBhxOBNBUxZRhBRhSBdDaBRhaBRhRxhDZxRhSBaBRhdChiRxSBZDRhZxRhaBRhhCSBdChhRxSBdhRxZDRhaBRhSRdBhCaRRhaRRhRxZxRhljYEBhZxBhCBcDaBBhaBBhBxgDCBZxBhhhCBcCBxYCBhZxBhaBBhgCdiBxCBeBBxZzVhNRcxOBUxZRdhWRNRZxcDAxBhNhAxgzNEQxNhQxRxZDNxQxNxQxRhdDRxNhQxcxRxZCNhNxQxYxRhdCRxNCQxNxQxNhQxZCcyNhZBNhRxYxRhcxRxNDQxNhQxNxQxdCRxZCRhSBdBZBVhgxNxSBZRcxNhRxYxgxNhZxNhSBNBdCaBQxOBQxRhNhUxhDRxdhRxNRQxcxRxZzNhWBcElRYxBhYxBhBxMDZxAxNxAxBhcDNhAxNhAxBxYDBhNxAxYxBhcCBxMCAxNxAxNhAxYCBhYxBhdiBxZzdENhRxYxcxNhNxZBVhcxRxcxRxZRNhZxNhZBVhSRZRdCRhaRRhkyNxdhNxdBVxhRSBgxSBNCaCQxRhhDNhQxNhQxSBZDOBQxRhOBQxYxRhhjYEBhYxBhCBMDaBAxOBAxBhgDNhAxNhAxCBYDBhOBAxYxBhgCCBMCAxOBAxNhAxYCBhgCCBYxBhhhCBMCAxOBAxgCCBYCBhCRgBYBVhdRBxeRBxcxBxMCAxNxAxCBeCkyNxeBNxWRZRcxNhVxgEYxBhYxBhCBMDdRaBAxBhOBAxYxBhhjNxWBYElRBhCRcBYBVhkxBxZRBhdhBxMCAxNxAxcCBxYyBhdhBxNzdEQxNhQxRxZDNxQxNxQxRhdDRxNhQxcxRxZCNhNxQxYxRhdCRxNCQxNxQxNhQxcyNxdhNxNBUxdBVxNxQxSRZDdSORQxORQxRhNhQxkzNxMDAxcxBxYCBhNyAxYxBhdjNxaRYDcxBhBxMCZxAxBhcCNhAxBxYCBhNxAxcCBxYxBhMCAxNhlhAxCRaTcxNhVxhRYxVhdRNxWBkECRhRcxBxCBMCeBAxBxgCNxAxkxCBcCBxOCAxcxBxhzOBWRZRdhaBcDBhYxBhMCAxNhAxgyBxNzUxcElRBxCBdhBxYDBhaBBhZxBhcCBxgCCBdhBxhxCBeCBxhzWBcEBxdhBxCRNRYDeRAxORAxBhNhUxhRYCBhBxZxVhNRcCAxBxCBmDWRZRNxUxgEBhZxBhNRAxYxBhNiUxlRWBNRYxWRhRaBdjYEBhOBAxYxBhNiAxYzNhNDQxYxRhNiUxZDRhaBRhNRQxYxVhlRNxNBUxZRRhhDSBdhRxhxSBeCVxNRQxgzOBMDAxgxCBYCBhOCAxYxVhgDCBgxCBZRBhhhCBODUxdRZxWRNRdhUxVxgENxAxNhAxCBYDOBAxOBAxBhgDCBdSNhAxgxBxYCBhCBNyaBAxgyNhNCQxYxVhNCQxSBZRdDRhYxRhNxNBaBQxRhNhQxYyMDAxBhgCNhAxCBYCcxBhNxMBdhAxOBAxYyBhNjUxYEBhaBBhBxNRZxAxgzNhOBMCZxAxBhdjVxYEBhaBBhYxlRBhhiCBaDNhiRgDYxBhCBMCaBAxBhgCNhAxCBYCBhOBAxYxkxBhNjUxYEBhaBBhCRNRgDaRAxORAxBhNhAxYyNDQxRhNhUxdRRxZyVhNRdDQxRxNxQxkzOBMDAxCRcCgBORAxBxORAxcxBxdBNxNBUxZRRhSBaBeBVhNRgxVxZROBUxgDBhNRAxYxBhNiUxdRZxYCBhWBNRYBAxcxBhNiUxYDBhNRAxBxlzeRdDYxRhNxZBVhhRcxRxlxSBORNBdCQxORQxOBQxkyNxORNBeBQxRxhzWBZRdhaRcDBhYxBhMCAxNhAxBxNxdCQxVxhRNBUxdRRxZCRhZxRhdCRxSBZBdBRhaBRhliVxNRQxYzNhNDQxYxRhhCOBNhQxgxSBZCNhSRNBZBQxORQxOBQxkyNhORhCSBaRRhNBlCQxOBQxNhQxgyOBhhOBNBUxhBWBOBQxSRZDhSORQxRhORQxYxVhNCQxSBZROBQxMBUxdRBhljZxYDBhdhBxgCCBZyBhcDBxCRgBcBVxNRAxORAxNhAxYCBhYxBhCBOChDQxSBNhQxYyMDAxOBAxBhhikyOBORYDBhYxgxBhCBODhEQxSBOBhiQxSBaDVhdRhxoAGBFRhSJRUlVlBhBhhjZLdBYhSRkieRMhMhki",
+      "score": 265.96,
+      "level": "medium"
+    },
+    {
+      "seed": 287,
+      "suits": 1,
+      "greedy": false,
+      "work": 106,
+      "moves": 105,
+      "path": "QRARVhRRNhQxBBAxoAkSEjJUV1BhoABhARBBFCFzYCoABRBTZRZSYTNhlhRhVIYEZxaBJxWBoAIRgRIRIRIxgTkRCRlCchcTJyeWdmYnoAIBMBEBUBNyNBMREEhREBExMUgRKIIRgJhxCKMBMRUShbGKgLhxIRgRRyRTQ8NBRiRidneRcBdhFjdBFhZ1eWUEVBWRCUkHkBCYkJkBQD",
+      "score": 368.81,
+      "level": "medium"
+    },
+    {
+      "seed": 506,
+      "suits": 1,
+      "greedy": false,
+      "work": 109,
+      "moves": 108,
+      "path": "cRchdBgxoAAxcxUxWBdRVycTEkVxFSExoAUkECFxFBghBDARQVBBgSgBhxkxOSoAATBRUCVhFkQRkhmDORBToAQBdBcRFyFKRScFBHNRYBVkVjkhaRRoQRQBlTlBSSKSJSlFlxWVkGhRhUiRoAFCQjR1dWUnJ7OBaBARlBN1MiOBaJZRMRMhMhUWEoghIxdlkxIRIxIBYmZBQCEBI3NrYMBs",
+      "score": 369.04,
+      "level": "medium"
+    },
+    {
+      "seed": 654,
+      "suits": 1,
+      "greedy": false,
+      "work": 111,
+      "moves": 110,
+      "path": "QhSRRhaSWRmFgGB3coEhURFiFhoABxARCBeCdhdBhUUVEnZyoAWSVhhiVxljYnIYMhAhARBhRhhRhhgRARMRNhFikCaakLYxdikBGRYTZRdjOCMRoAWBOBlReRAhZxZTNhoAJxQhgBoAIRcRYyYxE0gBOIMRNhNBFCEkURkxmBkzCSBiMECVcCFxQUI3JqJrJxJBlHR5ZLSBEkCChEIFIxA1JRRV",
+      "score": 369.19,
+      "level": "medium"
+    },
+    {
+      "seed": 200,
+      "suits": 1,
+      "greedy": false,
+      "work": 114,
+      "moves": 113,
+      "path": "WBVhgiIzMUEFFxeCeBkRkhoAh1gxhxhhc3dBdhEBIBkRmBkhoAOBoAJCQDNRVydjZ0cFZxoABxIBIDcCJxJRJxNRExExcUOLgsMBNBEFMhNxNxlxEzEBMDGRgxgCgBQCSBoAcEBlCYMRMhhBA2AxQCRiFiEBlJAUBxgBCCQKBbICMnJ4QhQxJBQiJCSTklWcZadZlRBShSUjUBVhJoYSYxYxYRE3NqYLBc",
+      "score": 369.42,
+      "level": "medium"
+    },
+    {
+      "seed": 814,
+      "suits": 1,
+      "greedy": false,
+      "work": 111,
+      "moves": 109,
+      "path": "QxMiIDoAEBJRIBIBEBEBFhQBVycjeBcReRcBIESRJBkzlBhSoAJhKRCROBNUQxQjRhoAAhBMB0BRBRcFIyNDZxZzVjoACRkCUBJxJDORExYxMkoAAxcBEyZxYlNlMBMhYmJEUBV4YhYRZBYBARAhcrUBVBURARlBgBWBgiGFEiGBCBg4gShBghQkGDgEKJgakiCUcFcRlHmBGLlBBFKSkDkxAz",
+      "score": 369.51,
+      "level": "medium"
+    },
+    {
+      "seed": 744,
+      "suits": 1,
+      "greedy": false,
+      "work": 114,
+      "moves": 112,
+      "path": "cREygRoABhRhYTFkFSGBFhCBEBQBcBoAEBEhMBkBgBICJxgjhhVhmBgSeCoAARArJMRhRRgBhDSERhJkJxFyASoAlyAhGBGEgGkRkBgFAhCRcjkCmBkBORNBoAlyCBWBgjghJFMROBWRUiVjUBWRIIkiWRlRWSUhYkJYJxAsV4JBhBMDMhMRNhc8ORQYeUcxdRdRVycjYiYKlnYxE7EhRiJHYDYBQIBs",
+      "score": 369.73,
+      "level": "medium"
+    },
+    {
+      "seed": 422,
+      "suits": 1,
+      "greedy": false,
+      "work": 120,
+      "moves": 119,
+      "path": "QRFyczIxYxYxUhoABxBxJBJCdDQHBIAxoAAhBhGBoAGRlSWDgEeBcBeBJBKCVhoAFBSSQyEhFBJSQSRpRxRhYrBxMDMhoAkBYBZCVBUTFkIxIBBBJRJBZGBRZxdiYDNiYjBjZ0EDEBcXdBdhF4cJMBYxhhgRVzVhdTV0VBdUU1BBkDlRlxGSkTlRRTWVlGeRlSkBUChWgRaChjghhhgBQGgRMYMnMBU2MXE3MYMhAhE4Np",
+      "score": 369.88,
+      "level": "medium"
+    },
+    {
+      "seed": 97,
+      "suits": 1,
+      "greedy": false,
+      "work": 115,
+      "moves": 112,
+      "path": "hBhRNBUyUxQzUxQxgxVBSChDmBARYBoABBJBdBdhgRlRoAFDJBQFBGMRghgSURUSlRmBlBBCoAWRNRlSoAYRaBgiGCARYRoAEBGTURkUFBUBRSNRcBdRJBdBMRMRNKNBNRFTMhExNyYhYiExlRlBSXkIQBZBaRYBRhYyBDBhCBWBCRcDcBeRMDcxlzcUhThzWDhEJXKBcjJ1IxJhIBEFJxV3JBZCNChB",
+      "score": 370.11,
+      "level": "medium"
+    },
+    {
+      "seed": 1104,
+      "suits": 1,
+      "greedy": false,
+      "work": 114,
+      "moves": 110,
+      "path": "ZBgBgRhRgxaBYRkRCCcBcRoABBQSEjkRIUIxdhoABxcyFxJhoAEBMRIRYRFhEhQxFBFBQzSCFBQSJCKRgjSDhkhBSClCoAATURKRKUVxVxczRRJBJxeChjcidRBSUFoAURchNxIyJyUiUBVBcEVxWBZRdhhyg2UxNnEyMkOSNRNxNhBmNxRyRUYyYhAmBxlzkGaRAnIHAYkCOTkkkhkRlxByEjUl",
+      "score": 370.36,
+      "level": "medium"
+    },
+    {
+      "seed": 1058,
+      "suits": 1,
+      "greedy": false,
+      "work": 121,
+      "moves": 118,
+      "path": "UxUhURARICJhNyRRQRMRNxE1MmNxRRoAYjYRYRaBZxciEjWRUjkCKcmBlBBDAzcFchchMkcBAnAhlxeCSVQBNBAyAhEBEhQSFDFhJ7oAJRJRVzURNhBRoAMjRhRhSTKUKRCRBxEBUhgxCBECdCNxgyoAORMSmCUBWBGDIxIxQhZRJhchoAAxNyVxQBRiZTaEgFiXgFk4FBFBYSYhhhghgxAyghiRGSUkeUJ4RyklKWls",
+      "score": 370.53,
+      "level": "medium"
+    },
+    {
+      "seed": 449,
+      "suits": 1,
+      "greedy": false,
+      "work": 115,
+      "moves": 110,
+      "path": "QxQRQhUhEiFBIVOCMhYhYRURkhoAKBKEh2eHMROROBKBIBKRcxIRkTMioAIzMUQxFFYBUhoAgBQBeBgioAhhGRgRJhITIRghgRCBQBQWoAFBIRJRcRVCMBiRlSaRYTYRaRZRBSYhYBNhORMiSUA3AyBRBBlKAxIzVHVBVhAhAREoEhFBZCIaCRUBhRUiUhkikhlBkhGbkMcBcRcRIXchcRARcRIR",
+      "score": 370.75,
+      "level": "medium"
+    },
+    {
+      "seed": 774,
+      "suits": 1,
+      "greedy": false,
+      "work": 119,
+      "moves": 114,
+      "path": "UBUxOCgjgRNBOBNRRSoAYyYhMDdBcBVxoABBBVBiBRNRNRAxWJVEg6OMRWBBJBUnUhKKGBQElxaTl0gxaBZBhyBVSCSBCBQBlBoAJhkhhhQxWRUllSmBoABxdiCRkCORoAAxBDFBQVFWV3UxEhExJCSTQSEEEhFhYiViFBFRURhRiReIeBeYeSVxdSeReRJ0EiIcJhBkYqdkaXaRiRILJRKRArJMlUNUU7MR",
+      "score": 371,
+      "level": "medium"
+    },
+    {
+      "seed": 308,
+      "suits": 1,
+      "greedy": false,
+      "work": 120,
+      "moves": 114,
+      "path": "QxRxRhcyoABxFRFhNhmBoAJxeSkTkRlBlxkRFGR4NBNEMRcbQGSBaBoAAhMBcBUhEhkhghQRQRNBMhEjoAOBh1lxgChxRhdIcBcRlxYiORoAAxCUBpYKWREhkWkRF5CbCRaRBBAhEhCRBRlREBcaeSdRhxhRhBJUZDdhhxiReRZzYRZRaBaRNiMRITU6lVWWBRWTUhUhWRGTVhKBIxJRNbaDcjSGJEIBgrIM",
+      "score": 371.37,
+      "level": "medium"
+    },
+    {
+      "seed": 834,
+      "suits": 1,
+      "greedy": false,
+      "work": 116,
+      "moves": 108,
+      "path": "SBSBhTlRdRdhchcBiRSBhyWGVxCSGRJCAhBxoABBEBFhExGRQSoAVBBhdhoAOBExgyIRQhZBZDlhcBcxcFR5SRaTZCoAAxNSlRGBGCYRVkoABhEBE0MFIxgxg0dhRhIxQRQyeBBCARcJkRkVN0E5ISIRJiMqJLNhckhiKFIRMRORCak1mBElKGhYkBUZUhBRUDVBUBYJNmYLYRYhArkRYRQR",
+      "score": 371.79,
+      "level": "medium"
+    },
+    {
+      "seed": 590,
+      "suits": 1,
+      "greedy": false,
+      "work": 116,
+      "moves": 107,
+      "path": "RRQhSBUCYBgCaRlyeDiUllhxiRkSUROBoAeDhUhCEhNhIyeBeBaCoAVhUlNRNToAJRJWQhJDQkQUUYFBoAFVIRI1QRFDhBgBYhaRoAEhFxGBFBRydEhSkBCSBDBBBRBmhhCBAxBxBBgFExNTVHISYoKKQplEOWkHkBlBlRlxdTKaMhNBNRFSU1UBhaUrMWAyNzYCZGJBdkdheRCSYGFmYH",
+      "score": 372.13,
+      "level": "medium"
+    },
+    {
+      "seed": 90,
+      "suits": 1,
+      "greedy": false,
+      "work": 10965,
+      "moves": 1290,
+      "path": "QxRhYyhRhBgxYxZBYhiRCRoAFxGBWBFRRRQjKUBBBRQCFBFRFRSShTkXYxBDoAkkNzI1IyMBEBkRkxEpaBZxRxJKkRkhcmcCNCI4MpNxdieRJ6dLIxKBB1AhAxcGCXcRUxUKWBVBVhh0mIg5AxECAREhARICAhIRYhCBECJhARExARMCAhIRAhECAREhARgBIxMBYxCBNhAxEBgxARIBYhCBMCAxJhOBAhEBYRAxgCCBghCBICAhFhKBARAhckBxJ1dGAhBxR3BBdIBxR5BBdKBxR7ZBaRSRkCBBeRVxQBdBdrBRBxVxZRWBSBcCBBBRRRZBUCQRBBBRRRZBFiUCARBRZxFRUCcxARBRFRMRUCFBARBRFRYRNhUCAxBRRxdhNRUCAxZRMBURAxBRNRExUCBRNhAxUxZRURNRMBYxFiARURZRECARBxVhFxYRExYRNiYxMRYxRhFBQxcCBBBRRRZBUCBRFhARURZRNiECARAxExYRMCFBARAxExYRRiMCAxBBNBYxQCMRAxBBNBYxFiQCARBBZxFBQCcxARBBFBMRQCFRARBBFBYRViRRQBZBQRBBVBFRQCBBBxVhhRmBRxcCBBZxQBcRBBBxRxFBcCQxBBBxRxZBNicCAxBxaRNxcCkRAxBxNxExcCNBAxBxNxYxFhcCARBxSRlhFxcCARZxEBcxARBxFxMRcCBxFhARcRZxcxFxEBYRNiAxcxZxMCAxCRdhORYxMRYxFiYRExYRRhNBRhhBWBkCBRBxVxZRcCURBRBxVxZRFicCARBxaRFxcCkxARBxFxMRcCFRARBxFxYRNhcCAxBxWRlhNxcCAxZxMBcRAxBxNxExcCBxNhAxcxZxcRNxMBYxFiARcRZxECARCRdhGRYRExYRNiYxMRYxVhFRUxkCBRBxVxZRcCBxFhARcRZxNiECARAxExYRMCFRARAxExYRViMCAxBRNRYxUCMRAxBRNRYxFiUCARBRaRFRUCkxARBRFRMRUCFxARBRFRYRdiVxUBZRURBRdRFxUCBRCRdhhxSBWRkCBBBRRRZBUCQRBBBRRRZBFiUCARBRaRFRUCkxARBRFRMRUCFBARBRFRYRNhUCAxBRSRlhNRUCAxZRMBURAxBRNRExUCBRNhAxUxZRURNRMBYxFiARURZRECARCRVhGRYRExYRNiYxMRYxRhFBQxkCBBBRRRZBUCBRFhARURZRNiECARAxExYRMCFBARAxExYRRiMCAxBBNBYxQCMRAxBBNBYxFiQCARBBaRFBQCkxARBBFBMRQCFRARBBFBYRViRRQBZBQRBBVBFRQCBBCRVhhReBZxSRcRhBkCBxSBBBdBFxdhRxQBZBQxBBdBZxNiQCAxBBaRNBQCkRAxBBNBExQCNxAxBBNBYxFhQCARBBaRdiFBQCARZBEBQxARBBFBMRQCGRARBBFBYRNhQCAxBBZxFhNBQCARAxExYRliNBMBYxMRAxQxFBMCAxCRRhORYxMRYxFikCARBBFBYRQCExARBBFBgRWBQCBBBRRRNBRhUCBBBRaRRRUClxBBBRRRZBdiUCBRBxVxZRcCUxBRBxVxZRNicCAxBxaRNxcClBAxBxNxQxcCNRAxBxNxYxRhcCBBBxWRlhRxcCBBZxQBcxBBBxRxNBcCBxRhBBdBZxcxRxQBZBNiAxcxZxMCAxCRdhORYxNBYxRiZBQxZBVhNRVhhRkCBxWBBRaRUBcBlBBRBxVxZRcCBxNhAxcxZxRiMCAxBBNBYxQCNRAxBBNBYxViRRQBZBUBZRNhRxAxBBNBYxVhRRQBZBNhUBAxBRNRcxNhUCAxBRaRNRUClBAxBRNRYxdhRxUCBRCRdhhxGBYRExYRNiYxMRYxRhFBQxkBBBVBZRQCBBNiAxaRMBQBlRAxBBNBgxeBQCBBBxRxVBRhcCBBBxaRRxcCkRBBBxRxZBFicCARBxaRFxcClBARBxFxQRcCFRARBxFxYRVicCBRBxaRVxcCkRBRBxVxFRcCVBBRBxVxZRcCBxRiBBdBZxQCBBCRdhSRZBkCBxQRBBdBZxFiQCARBBaRFBQClRARBBFBURQCFxARBBFBYRVhQCBBBRRRZBdiVxUBZRURBRdRFxUCBRCRdhWRZRURZRFiYRFBYRVhhROBYxFhgRWBlRZxRiWRZBQxZBNiYxkCBRNhAxUxZRMCAxCRVhhRGBORkCARAxExYRMCFBARAxExYRdhNxMBQxMRAxcxZxMCAxFiARMRYxECNxARAxExYRRhNBMBYxFhARQRZBNhExEBYRMBYxg0CBCRiROBNkkCAxCRoASSkTmBCBKBEkeBNBYxVhhlKRkRKREiIRGRIRciJxcRJxEiIRoAIVARRxRRUyURlhiRiRYiFodCFxMTFRFhISVhEhFRYSJREhFhUSFRJhEhYSFhURNRYhFhUxFRISEhJREhYhNhISEhGBUSKBYxEhFRJRMhUSFRIxEhUhNRISEhFhgSJhEhGBYSUxFRIRMhFhURIxEhKBEhNRIRQhYRIxEhFhgSJhEhGBYSFhIRMhJBEhoAcxcSURgRgxNTU0MFkhlEYxYBEFEyICIxQ1NJQL",
+      "score": 598.08,
+      "level": "hard"
+    },
+    {
+      "seed": 1132,
+      "suits": 1,
+      "greedy": false,
+      "work": 10158,
+      "moves": 107,
+      "path": "QBCCVxlhlRFBoAYRcRdSBRARcRCBCBUUWSmDkBoACRWRUxkTNycDJRhxaBoAJRUiUioAORVxoAaRUxWRKRKRI1JhKBFheBCBlZWZlqJRgkaTZBaROZYxMCMhI2MHYxQCJhOSNhMBdicxZ0dmdRNxdCA2hxgBg3gDKBgiQzRRBFRmgBhhRhRSQBRhBiJiRxFREBMTFXGKFhGREBgLljdiFh",
+      "score": 703.6,
+      "level": "hard"
+    },
+    {
+      "seed": 369,
+      "suits": 1,
+      "greedy": false,
+      "work": 10053,
+      "moves": 104,
+      "path": "QRVxFSFRdSYhVmhBgheBoAVxVxURcDiRWBdRchcBICIzhzoAJRNRZRSRoACRORCRQRURRhSCQBMFYyBhBRJRYCoAMkKFJxFxGUFyFBQSoASSFhcRcVF5FBFhljgBkVaWlshmKBhUKBKRElYRJmYHApEBVlURZWBigChBJKAlBBkDCUklWckhBhdqFxVxMhNxOBkxOSI8lDSEeEh6",
+      "score": 704.9,
+      "level": "hard"
+    },
+    {
+      "seed": 162,
+      "suits": 1,
+      "greedy": false,
+      "work": 11149,
+      "moves": 104,
+      "path": "gRhBhhhxMRkRQyRhhxSBoAdhJhGRUBoAGRFUlSchBxASEDgBWHgIAhMRIzMUoABBAxRjZUWVJRoAGBkhk2oAVBJRchcxJzIxIxAxYBYBYBYmaRYxc0eUeBeROKFxGRIXgcEBkIaBAhARFSNXIyJRUCCDaRmDcClxURVhURlRkBkBYBRiFCSDdCQDQhRhMUNjMBEENhOBhiVhNhJi",
+      "score": 713.77,
+      "level": "hard"
+    },
+    {
+      "seed": 280,
+      "suits": 1,
+      "greedy": false,
+      "work": 12923,
+      "moves": 118,
+      "path": "QxQBMCgBghhRhBExoAIBJCNBIxKRJBSVGRFxcCcxExEhoANhMlNhMhNhNhKHhYUpFhExGRIbIBQhlCoAZRRRJBKRBBNBlycTQnSBFEoAAhkhMhkYkhMhkBkhkxlRFZSRQFVLoABxcSFTRxSLg8VEV0USVBVBUxQ2ZRYRdmZRVjZEhhZSaRaRdhlzWSdUdReRZRchJiJhgihxWGgXBYCEYDBoBxBBFICBOICRWYYIApJ7",
+      "score": 716.73,
+      "level": "hard"
+    },
+    {
+      "seed": 126,
+      "suits": 1,
+      "greedy": false,
+      "work": 13646,
+      "moves": 121,
+      "path": "RRQhUSYRkRUxWRUBlyhxZBJSMiUTZRYBoAQBRygBgRATVhhRUSZChRaBRjoAAhCTkkRxRxJ2BBIBoABhRhSRkCMBEBWBBGBhMBoAJxdCYxBhBihhIBoAEhJSZRcRkxCRASkClhFkCSaRNiQBZFhhCBUEWRWRlWUnlRkBQIIKKRQmJHIBUBQnKIEhFHFYGBaBGBUYKBEpAcMSMBMRIZNBNBgzMUMRARcBeJF2cReBCBdBlBdBFB",
+      "score": 719.48,
+      "level": "hard"
+    },
+    {
+      "seed": 840,
+      "suits": 1,
+      "greedy": false,
+      "work": 13972,
+      "moves": 108,
+      "path": "SBRRRxZRZBYxaBgzBBAhlhKSJBIxcydhaTJhoABRUyNjRxoABBQiZBJDZENxeCeCoAFhMBMIOBgimBCaoABRIBJTFRNRNRMRMBOReRIxJRJRFSkTYhoAKRSROREhFkZVhRYCZxRiFBFBFxRyFBFRJSExk0gRAjUKAxg2mLiRhBCBhyARkilGZCkBKVkmUxRaWRUhUxKXlZcocRUacBchAiMi",
+      "score": 730.23,
+      "level": "hard"
+    },
+    {
+      "seed": 1085,
+      "suits": 1,
+      "greedy": false,
+      "work": 14517,
+      "moves": 111,
+      "path": "VhURYidBcBchiRoACRCSAhCRAhCBCBaRYhkmmCkhmBFhIbRxlBSTkkYCaRNhExoAoACBRxcShCoAVxBxEBEDJRZRRhoAiRlDR0YRYSYRZyF1cckRFiFxFxGBRzcZeCeRSRSBcRkTgVhxgWhhgRQRiRgBYDkCJBIBIRUhJpKBKBSCMhJCJhVjAiITMBMBg0MVMSNxRyMhMRIRUxNSMBUDURURAWFYV5",
+      "score": 731.4,
+      "level": "hard"
+    },
+    {
+      "seed": 60,
+      "suits": 1,
+      "greedy": false,
+      "work": 14453,
+      "moves": 110,
+      "path": "SBeBKBWBCBUxdBBRFBUSVBhGhBMCNhoAaRcRoAeChDRklhBhFxoAcDdhCEhlWSFBKBBxQCRhljoAOBgEhRgRghFiUSFEcxGDoABBAVFGQIQFNBNSNBQhVzMhc0dBN1A2N3c8gBKDAikxlhOSQyFBJ0MiIUJxBxIBAhICJhBiEFExFxh2URBVkEkBkhMBkxkBUGYFaTRiBlY8lkYGYBYBYhIDYBEB",
+      "score": 731.72,
+      "level": "hard"
+    },
+    {
+      "seed": 908,
+      "suits": 1,
+      "greedy": false,
+      "work": 15316,
+      "moves": 116,
+      "path": "RRSBhyNxYxBhBxRxBRIBoAJxSBVhlhoAUUkCkBAUBBAychJyoAEBEJFRVyQxQioAARRhQRSRYSUxgxhBGFExoARRQBgRCCBLARQLcRZBBsRhYSFmUScBlBeTdkZSBxlVkBlxaRaRGTFRFxGRkXkRORMUNSMTYxNiNyNRBRMBNxRxcROBUxWBdRmBUyJxdCJRIzJhBhQiIDJhBjchICYoIZgbgCghhRFbgxA0gxIx",
+      "score": 732.62,
+      "level": "hard"
+    },
+    {
+      "seed": 154,
+      "suits": 1,
+      "greedy": false,
+      "work": 15368,
+      "moves": 112,
+      "path": "RhgxaCoAOROSlUoAYCYhYRYhAjI2MXEJdSUToAAhJyNxhxVBWVoAJhZSUDcBFRgRQhRSQRQxYxYBRhRRoAExVhZSYxVnWRSRRRhBSCVCRSVDhThBKBUkhUgBWEBSBmJmKBJBIBKBZGQrcBODhKJsUiNTMBBxF3BRUENRMBNxNhR6ExFRNRExGBEBFxchcxeRUDI0AaBxARgCl0kRk3khkBkBkhkRcGAr",
+      "score": 735.61,
+      "level": "hard"
+    },
+    {
+      "seed": 799,
+      "suits": 1,
+      "greedy": false,
+      "work": 16429,
+      "moves": 110,
+      "path": "URUxVBVhYSRiZDQkI1ZBYxchBRBRAhoAORURdhoAAhICBDAhCBBBSFgndhmBkjcBoABRAxmBkBkhEhoANBSCSBRhQSSBQxGEAxcxIRdBoAZRdhdRRRRRJhJDghIzJBJhJxKRh5BxY1gygShxhhdBBhZDgBiRCRgRYCYiBiEEFzOLE0OZA0FhczkhkBWWFREhGBknIbEMMENRNBBEY0MFOBUVBVUY",
+      "score": 742.73,
+      "level": "hard"
+    },
+    {
+      "seed": 798,
+      "suits": 1,
+      "greedy": false,
+      "work": 18394,
+      "moves": 118,
+      "path": "URlRkRYRlhYiBhARoAORMRkzN0MROBOBBBARoABRAxFhFkNiAxMCJBlBlxE1MVE2cSBzEDFRGRoABxAzGBSBIBJhYioAAxExExaBgicBdCkBURoAAxQBVBlBlBFxExZRYIYRZyYxYRVyhhgzhBaBgUCMgBOHhogRgxIxKDIVKRIxYoAxIJVjWTBZSXUKVBBaNIMEN2Q8VLFMZDIRQkNMhDQ0lMdMN0J1cmR8chEhJ4cJ",
+      "score": 747.05,
+      "level": "hard"
+    },
+    {
+      "seed": 497,
+      "suits": 1,
+      "greedy": false,
+      "work": 18158,
+      "moves": 110,
+      "path": "SRaRGRFxGRGRcCMRoAcidRkhlGJEIRkhQrUSFEkRghoABBGRJhQioAFkJhhhchBRRxmBoAeRGRCRRRZBhBoABBARBDMRYhYnJpYrJcUiUyUhQlBBAhQICZQBRhlaSRBCBRdRVxJSRyIBAhKCUDVxl3VxkhKRcilyZCZBYBYxBERnFjgzaLOHgIhBKCgjeDhUCIhZMCIzNEQ1MmI2MnMBMRI3MYEK",
+      "score": 751.34,
+      "level": "hard"
+    },
+    {
+      "seed": 857,
+      "suits": 1,
+      "greedy": false,
+      "work": 19567,
+      "moves": 115,
+      "path": "QhQxQRUhRRkhJkYFAWFIExJRBRlhoAJyBxckEBEBVxNRaBoACBJREhMhUSZRYiRRoAIRAhAjNRNjORVCQDoAWBQxQxNDAxIBJhYCYkoAIBIFYRhhYiYRlBlhSRkjlBlBkhAncBGTkkSSkTBICBCBUBWXVBJEUhURYSNBNSMROBIRAxcBRxcieBeCKCchBxcCcBeRFJGCATKBEGgTGEgmhRiRhRRZgBIGOSiRGR",
+      "score": 754.35,
+      "level": "hard"
+    },
+    {
+      "seed": 313,
+      "suits": 1,
+      "greedy": false,
+      "work": 18695,
+      "moves": 108,
+      "path": "QxSRkCNCWBWBWRUBkCcBcBhTNxgxOCA4MpgDOBA0NFgyoAWVIxYxlmRxlRoAAxJRSRRYSRSROSJKoAGBEyFxGBcygDmBSBJhoAIBMBoAcicRhxBxkBlxeVeSlxSRWRlTUEQBFDITaBdiJBKBWRZTVhYTNhaSZXaRWXhTgEUDZRaBCHYBCCBRCBKBdRBhCRSRIBAhJiEHFhEBMFY0ExUzMLMC",
+      "score": 755.27,
+      "level": "hard"
+    },
+    {
+      "seed": 822,
+      "suits": 1,
+      "greedy": false,
+      "work": 19462,
+      "moves": 112,
+      "path": "VBJBlBWRVhiRKRgxBhoAQlAhBxYBoAJREhZRYjMhMhNCNhMBBCQVoABxCSARGSkVFLNBExAREyFxExIxhxUBZRYydkoAGRkilRkBoAAhJSEhFhVDUiRUUYlhkUlBSCkRSRQRQBkSRRdBdheRRxeDdhlxJmJBUiZbKTIxUscieBGERxcScBMCNBOYGSMRMBYBJiYnYRIXZBAogLGJgKgRhSBaghQighEh",
+      "score": 755.92,
+      "level": "hard"
+    },
+    {
+      "seed": 587,
+      "suits": 1,
+      "greedy": false,
+      "work": 20423,
+      "moves": 108,
+      "path": "QhRRYhZRRhlRAhkhAhYioAhCQjRxUhAhcidBFBcRFiFBFxkRoAEhNBgxhxoABxcCNxoAIBkBkBOBYxBkkBgCUxKRURUxoABBEBkBECFBECFBGRSUMBgxQxJBZBVxASBxBxUEBUMHMBUFORSVNBkxUxlBUBBRMDNxZ1hhhBBDgBgxKCaSY0hieKN2c3BxckcSchR6dbIIIBIRIRMXKRiaIBYD",
+      "score": 762.88,
+      "level": "hard"
+    },
+    {
+      "seed": 334,
+      "suits": 1,
+      "greedy": false,
+      "work": 23662,
+      "moves": 113,
+      "path": "UhISRRQBQRNBoAEhGUFxGRlmYnYRIJEiNxdDQ0oAARECIBJjKBYUJhoAJRKBiSoABxcCFRUiIzQRoAMBcxkxUxcxAyAzAyNjAxRRdRJxIxAhIBAiCRAxWVExhRcCeRcxCScBcRRxQRQyQhkqUilTlBeRlykhkRMYElGRMVMRNRNBcSNRZGkyWXVxUBYCUhAkhhYCYhFoYpgShRgRIaiRgxhxR4c6WRiRCS",
+      "score": 772.06,
+      "level": "hard"
+    },
+    {
+      "seed": 1135,
+      "suits": 1,
+      "greedy": false,
+      "work": 25102,
+      "moves": 115,
+      "path": "QBBiYjIEVxVhiRhxCFh2iRgRWBVBUhBRCRaSoABRJRYRZRZBNRRioAQhFBhBZBARARMRMhUReRkCcxdpdhF2NioAYhgxgBoACRgBiRGRSRlFYBKBICKDUhoAKBJDJhKBVxVxhXKBJhkhGRmCSUkllmmBlRWRlSKWkHEjcTVyFUcTSWBIRRQBkGVFQ2FEFRcRGSFRcXcxdhBjViMIE3MYkyNENhBoOBGINBNBJD",
+      "score": 775.8,
+      "level": "hard"
+    },
+    {
+      "seed": 363,
+      "suits": 1,
+      "greedy": false,
+      "work": 26637,
+      "moves": 117,
+      "path": "iRORkzMUAxoAgCMBNSEBFFEBUDWBlBZxZBVhJBoANRRRSJVzWRhac0oABhWRoABhVhUrUREyMTCBBJIMBhFkFhhihzgBYLBRAxEBoAJxJRNBAxQyR6cMdkVyeDdicBcBBycDdReBOFZXYSN1NRFTNBJBExgaJRErKMGRIRaBNhYzZRYBUCEBIRJRIBYBQjRhBJQKNDQ0QxIzRxFxkSkhCalslykRkxlRMZIRlxVyhx",
+      "score": 779.59,
+      "level": "hard"
+    },
+    {
+      "seed": 858,
+      "suits": 1,
+      "greedy": false,
+      "work": 25972,
+      "moves": 108,
+      "path": "RxcyMjcBBCORmCoABSQxdBkBlBeRFBFBdBhBhThRSJQhoAVJBjURdBECFhFhBjURoAEBECeRlilhkykhKSKBoAEhEhFhBhMRoAEiQxQhRRVCVxVBkRKUlFlzKTKCJ0JRkjhTKUIRKBKBgTeJAhkEAYQHMSOTEyNTNSkzMUMhWaUhZRlqORA4NpFkRhZSJjYUFkYVZRZxh7mBeBgBEFBnaIhZ",
+      "score": 783.59,
+      "level": "hard"
+    },
+    {
+      "seed": 193,
+      "suits": 1,
+      "greedy": false,
+      "work": 34771,
+      "moves": 114,
+      "path": "SRWRaRiRlFSGUBAyCBSBRxhJQ6AxBBoABRNRJhIRMiIDMREzhhoAIRVhoAlhJhJhEBgBNxoAFBgRgRhBBBAjZRcBoAARYBJhJkFigBMBNRYzZRYBaRiRgBBXBkdRBxFkIBOEY5ExNiNRBRIBUyUBBSEBFRExExFhUXJRUiVBNEczdhNzc0cSYUcBMEh0cVB2cHl0kxGVkGkxIykBOUkVSalLQsdFQGBHQYJM",
+      "score": 804.57,
+      "level": "hard"
+    },
+    {
+      "seed": 916,
+      "suits": 1,
+      "greedy": false,
+      "work": 37435,
+      "moves": 117,
+      "path": "lBJhIRoAMBMhAiAxAhchUhBRUCoAQRYRcRJxJ3hRlRoAAxQxoAGBSBKBgkCBBhCDBRaCFxMRNTYBoAGRKRIFBWAykklhIFKRIxIBUHGVQRQBQiQBUFVBUTRSQhQxVDNVU2URAXEiFxUhMnYSEDEhGBOCNBQUkXlhKRhkMhY2lilBOXloAzYMFsRhYSJhYiYBcCFycUchN0eBF0cVeBg5hBgxIzhxgRF2RxCCgDhxBz",
+      "score": 808.93,
+      "level": "hard"
+    },
+    {
+      "seed": 1019,
+      "suits": 1,
+      "greedy": false,
+      "work": 39295,
+      "moves": 108,
+      "path": "WBeBKBgkI1MWEHBYBRRRRxGBaRoAQBUBoAOBSBgkgygxI1NpNxabcCoAJiIxIxMDMBIBMhNxIyNDEBRkVxGRYXYRkSQhQxoAFRUSMRghoAZycDAkYBYRJ1QCRhCEB3ZyMBORUBUxlClhlslhkSMRkxkRAVkBkRYRFiFxh1GRFRhRmBgSWBhyRydjdicxcRdRBkISVCFVU2ARBhFhAxIxMKBL",
+      "score": 819.31,
+      "level": "hard"
+    },
+    {
+      "seed": 333,
+      "suits": 1,
+      "greedy": false,
+      "work": 45150,
+      "moves": 117,
+      "path": "YRiRoAUBURURUBkBoAGBoAMCATE0CRJRZRJRRRQxoACRGRaRAkAxCBBxJlKRKBJhJxIRKRARCRIRhjQhoANhMikBKTIBQBkiKSMmMRNRMBNBJWUIARMBkjCRkClRZSJjchdTlxZRYReSByc0chhyOFhncDgxCDgECEgFhBhBSEQxQhQxdBAlcBcxRySRFEAREHYYGaExI4YhdiExEhYjFhFhUYNRUGFYVJVhJlZYWJ",
+      "score": 825.11,
+      "level": "hard"
+    },
+    {
+      "seed": 881,
+      "suits": 1,
+      "greedy": false,
+      "work": 51623,
+      "moves": 111,
+      "path": "QRQhSBQxKCKBGCOCgJB6crdhdhdBYTgxGEgVEGFBhBFxURNSWTk0EyeSURURJcJREiITMnJIMhNxYxoAJBRioABhCRlSWDh0cVEmZyoAoACRGRURlTORchoAJhKSlTkyExcxYyRhdhczeRAxWUghhxhBhhgxRiOBNBOCaGYxdhYkZRBRAnYhBxBhCBGDAhFTQCQxR8kWlDkhQjlRJRBSkRNSUTFaVr",
+      "score": 840.74,
+      "level": "hard"
+    },
+    {
+      "seed": 1150,
+      "suits": 1,
+      "greedy": false,
+      "work": 52003,
+      "moves": 107,
+      "path": "UBZBiRhBCCoAFhJhZDYBYBYBEBcRlRlSkRcRcBJxJBkhBGiRoAOSNhMRMhKCJSJRhjWEUUUBoAIRIRCRMBeRWRaBaVNhoAAxOSkTeReTNxoACBBjARAhgiJUECFEgBmBlTkCkRMRgDGbMRE1GBOFgxiRGBEBEhghAaQFSRCGgGBnQBSBQ7QjRxRhBhRhNMYSV4hRUiURUBVhdqciAhJ7Jx",
+      "score": 844.23,
+      "level": "hard"
+    },
+    {
+      "seed": 1095,
+      "suits": 1,
+      "greedy": false,
+      "work": 61087,
+      "moves": 116,
+      "path": "URUBhBoAWRURUxUxQxSCgTEFOERRoAJRUSVxEjghQhkxeScBcxRRSRSRdBVxdScBJ2oAARQRRRdRdnKBmBJBMhJyoAkhORoABRYBMBcBExKBhCQTQBRhlhdBcCYDYYl4lBkBlxN0lhICJhJBJBBJCCMhMRAxBBCBYDaBB0AxUyJSYBYhZRZxBRFjUVZUMFMRAVFBhFMBNBdFExGBEhOBEhgVg1hRNVghUSgRIUAR",
+      "score": 851.88,
+      "level": "hard"
+    },
+    {
+      "seed": 655,
+      "suits": 1,
+      "greedy": false,
+      "work": 77378,
+      "moves": 109,
+      "path": "VxUBdiYTkRYBkBlBoAFxlxYhYhhhgBcDKDYiZxlhoABBBFB0SHdVUmMBoACRCSARWRlFRWGCGBoAAhghGBGVUhMhExEBEhUnBSUDURNCOCmGeRNxMBoABBRSORiRgoKJhRgBUEQDkDIRcRRxlDeDORMBcCcBQFeRRRchhUQBRxRRNRYxZBBhZSYxYxEDFiATIIJDIBEEJxdCZCMjIEKRWaJBBE",
+      "score": 877.13,
+      "level": "hard"
+    },
+    {
+      "seed": 186,
+      "suits": 1,
+      "greedy": false,
+      "work": 79861,
+      "moves": 111,
+      "path": "YhGBoAFiYjKUCBkFoARRlRkxkhkxRRQxRhVEoAIzEhQRQlQBRxMkMUMhIRYxJBKBWBoACBCCWBKBBBQCoAYyMDWRWBUBMBgyOEOBgSOBIxIxMjIEMhMBcBdBUxWBUxOCg2KBgjhBCMSDSBBIgFAWAxYChhaChiaDYhEpBjY0AhQIFBdilyCZl6KRcBcRgTlykheTcheRcRARlVUmEBExAxEhYiEhQh",
+      "score": 878.45,
+      "level": "hard"
+    },
+    {
+      "seed": 851,
+      "suits": 1,
+      "greedy": false,
+      "work": 87160,
+      "moves": 112,
+      "path": "RhZyZBJRYhoABRUiFRgxlxkhlRJUoAEhJyKSczMENCURoAMSEzUxVoWBgycxkxBxBFQWoABhFRUicBoAFBYRIRITUhFRGBExeBczeDFxdCcxdBFhhmUSVxURcSBRByAhAxARBxARIzN6ghMBN5MRMhOBURkxJTIRJBkRlDlRdZkxkxQ5gzhRKBgihxhRSBSTBBQSQiYpRRSBQxY5hiYDdhZSYBkDYBUF",
+      "score": 885.31,
+      "level": "hard"
+    },
+    {
+      "seed": 1014,
+      "suits": 2,
+      "greedy": true,
+      "work": 120,
+      "moves": 120,
+      "path": "QxYxVxUBFRlBGRExkylxlhlhRhGRoAEBNhUxVilxEBFhMjURVxNUoAKRJUNxQhYRJiIRciV1hRhRIzIRUmYXiRODJXoANxRyQRNBQyNTOBOBNhCBZCZEaBYxlhSWmHSRRRkzlRBBMEIxJxdCB1cmdheRoABxZxaDhUgceDeRORcxkzhngRhxoAkyExAhUBWFhWV8dhFCISRjFDY1JxJ2AjASBhBRNVBxAxFhYJAqQ0SDOJN1",
+      "score": 114.4,
+      "level": "easy"
+    },
+    {
+      "seed": 1204,
+      "suits": 2,
+      "greedy": true,
+      "work": 123,
+      "moves": 123,
+      "path": "VxWRkyNDmBkhFxBhR0lBCRBBZSYBkCJCaRJhoAEhUxJCYhBhNyoAJhdReShxORMBMBICUhhRoAdhhxhSghkxOSNBMRgxFClzGBZCYSUToAJxQRdCBxlxR0BxdEdTUUeBcxE2WCoASZBBKRIyJiYjNjOWCCCTcheRWRcxUSQSQiSRgDKDI0IxgVUhWBlSZ0FnaaaRSSQzRhRRdUQRFEFGBDCEBBgFWIhJCGEBEhEhGBgogyQ6NsghAh",
+      "score": 114.76,
+      "level": "easy"
+    },
+    {
+      "seed": 1197,
+      "suits": 2,
+      "greedy": true,
+      "work": 127,
+      "moves": 127,
+      "path": "UREygBlxSRQRIRkSoAJBJxdiVxcidBZDFhUhWRVxRWoABRVilhdhIBMROBEigSODhkoAOSOBMBCScheRJyJSByQBlGRnQRYYYJNBMRcSZydlcBYWaRZRAhGahCghSCcxoAMhMBlhKCUhJkUkI3MnIYksSRFIExUXFakRoAQhQpQxSBdhCBMCMBExIbMhExFREhNRchkRkxlRkRmBZSKEAlBBBRBBgEhSaGgoFiYzhCeBgSgzgRgxA1UJRTQBED",
+      "score": 115.24,
+      "level": "easy"
+    },
+    {
+      "seed": 1780,
+      "suits": 2,
+      "greedy": true,
+      "work": 3038,
+      "moves": 1596,
+      "path": "RhkxaSFhVhVBUhghgxcxGBFxARBRECFRUTlTU0YRBjAhBBhCEFB2NIORiRMBNhhhMRAxNyYHBnYIYxRoBIYpQBRRJhAhcBKBYhBxIBUhdRJhAhVxIBghJRAhcBKBUhdRBRcIVydTdBVDFxARBRFRUyARMDAxBRNRUSAxQFBBBRRRUSBBFCBRRTU0BBEDARBRFRVCARBRFRRSNEARUUIJElARgBBREBIRCBUBJRFRUyARgBBREBIRMjAxUBJRCBMBUhAxYBBRMBIxBhgBMhAxYBJhCBMBIxMRYRAxgBBhMBExCBYBFhNhAxgBKBEhYiARMBIxBhEBMhARUBAxEBIRBRYBEhARUBJRBhEBIRGBWBARYBBREBIRgjBhUBJRCBYBUhBRMBIxBhUBJRNRUSAxgBBRMBExCBUBJREiMhARgBAxEBIRCBMBIxExNSARgBAxEBIRQlBBMBIxCBQBMhAxYBBBMBIxBhgBMhAxYBJhCBMBIxYxNSAxgBBhMBIxUyCBYBJhNjYUAxgBBhMBExCBYBFhNhEiAxgBKBaCBhMBIxgzCBYBJhNkUjAxgBBRMBIxCBUBJRNRUSAxgBBRMBExCBUBJREiMhARgBAxEBIRCBMBIxExNSARgBAxEBIRCBEhQBARMBIxUjBBgBBRQBJBCBUBJRRRUyBBgBBRQBJBMjAxUBJRCBMBUhAxEBIRBRMBEhARgBAxEBIRKBGBhCARMBIxQjBBEBIRCBQBEhARUBBBEBIRBRgBEhARUBJRCBEBIRExUxARgBBREBIRYlBhUBJRCBYBUhBRQBJBBhUBQhBBgBBRQBJBKBSBgyBBUBJRNSCBQBJBVDQUBBgBBRQBFBCBUBFRRREiUyBBYBMiBRQBJBBhgBQhBBYBJhCBQBJBZBQyBBgBBhQBJBNCCBYBJhRjYUBBgBBhQBFBCBYBFhRhEiBBgBKBaCBhQBJBhDCBYBJhMjRkAxgBBBMBIxCBQBJBNBQSAxgBBBMBExCBQBJBEiARgBKBOBAxUBgiJRCBEBUhARMBIxBREBMhARgBAxEBIRCBUBEhARgBJRCBEBIRFBVBARgBBREBIRQjBBUBJRCBQBUhBBMBIxJRNRUSAxQBFBBRgBQRBBUBFRCBQBFBVBBRgBKBEhQiARUBBBEBIRBRQBJBSBGBARUBBBEBIRYlBRQBJBBhUBQhBBMBIxBRQBMhAxYBBBMBIxJhNhaCAxQBJBhCBhMBIxQzMUAxYBBBMBExBhQBFBNBEiSCAxUBgiBBMBIxBRYBMhAxUBJRBhMBIxUxOCAxYBBRMBIxgyBhUBJRNTUUAxYBBRMBExBhUBFRNREiAxYBJhViBRMBIxYzBhUBJRNUgjAxYBJhCBMBYhAxQBJBBhMBQhAxgBBBMBIxCBQBJBNBQSAxgBBBMBExCBQBJBEiMhARgBAxEBIRCBMBIxExNCARgBAxEBIRUlBRMBIxCBUBMhAxYBBRMBIxBhgBMhAxYBJhCBMBIxYxNCAxgBBhMBIxQyCBYBJhNjYUAxgBBhMBExCBYBFhNhEiAxgBKBaCBhMBIxgzCBYBJhNkEhARUBIxYlBREBIRBhgBEhARYBJhCBEBIRYRFCARgBBhEBIRQSCBYBFhoAFBKREiORQyJkMjhRhxARUyURdSmDkxoAFxFCdilxWRViKBKVJxaFRjkYkBgFGYITJxZ4JRJxJxKReSORgiB3oAEBORUxJRRRSTghZxBilVBBcBoAGRQRSRmDkMBsIBJTdRMhOUWVhUUZcRcHAxMRAxExEBMREBURAxGBARMCAxMRAxBBNBFBhRSTAxkzBBNEQlAxI1IBMhIRAhBBNFFBQxRxQFNxEBURGBARAxcyhRBBNDAxQ0BBNFIBQhIRAhAxQ1ExNBMGAxEBURGBQBARBBMBEBhRARFBARQRQBAxECARExARBBFBNBSTARkTBBFEQlARIVIBEhIxAhBBFFNBQRRxQFFxARcSBBFDARQUBBFFIBARQGAhIxAhMhMBIxMBUxAhOBAxICAhIxAhBBJBNBhRSTAhkjBBJEQVAhElEBIRExARBBJFNBQhRxQFJxMBAhcCAxMhAxIxIBMhIBUhAxKBAhMCAxMhAxBBNBJBhRSTAxkzBBNEQVAxE1EBMREhARBBNFJBQxRxQFIBMBAhUxJxOBAhAxcyhRBBNDAxQ0BBNFEBQREhARAxQ1IxNBMGAxIBUhKBQBAhBBMBIBhRAhJBAhQhAxIyOTAhkjAxI0MVAhElEBIRFBARAxI1QxMhNxMFJxAhciAxIzAhMkAxI1EBMRFBARAhMlQhIxIGAhBxJxNxAhAxIxMSeTAhEiEBIRkTAxEkIGARFBARQRQBAhECAREhARBBFBJBSTARkTBBFEQ1ARMVMBExMhAxBBFFJBQRRxQFFxIBARcCAhIRAhEhEBIREBURAhGBARICAhIRAhBBJBFBhRSTAhkjBBJEQ1AhMlMBIxMRAxBBJFFBQhRxQFEBIBARUhFxKBARAhcihRBBJDAhQkBBJFAhQmJBIGAhEBURGBQBARBBIBEBURgRAhFSARQBIBUhARKBAhECAREhARBBFBJBSTARkTBBFEQ1ARMVMBExMhAxBBFFJBQRRxQFFxARcShRBBFDARQUBBFFARQWFBEGARIBUhKBQBAhBBEBJBARQRAhEihRKTARkTAhEkI1ARMVMBAhAxE2MRFBMRQRQxFBQxVBMRSBFBQxVBMRhBFxRSNBExMGARQBcBAxBBEBURMBUxExARFBARQRQBFBNSAxEBURQBGBARExARMRMBExMBUxARBBECARFBNRARQRAxEyhROTARkTAxE0MlARAxExIRMCFBARIUIBEhQhQRAxBBNBExISEhIxEhFxJxNxeTEhkjFxJ0dFQhIxQhMhNBIxNBUxQhOBIxNBUxQhgxJxNSQxJBQUEhMRcRExFxIRMREhJxEhchExIyOTEhkjExI0NFQhJxQhchIxJBUhNBQVKBEhJxEhchcRExISEhIxEhFxJxNxeTEhkjFxJ0dFQhIxQhMhJxJBQUEhMRcRExFxIRQhFFNBQHhRARFxARcRAxEyOTARkTAxE0MlARIVIBEhJxAhAxE1cxMRNBMFFBcBARAxExARBxFxciARISIBEhBxECIBARAhEhJyARcSAhEjIRoAARARNxeSeRaRZMKRITiRGGGBOROBSCWRVjlpaT",
+      "score": 291.52,
+      "level": "easy"
+    },
+    {
+      "seed": 100,
+      "suits": 2,
+      "greedy": false,
+      "work": 122,
+      "moves": 119,
+      "path": "RRQRRRSBUDYBYBgCYhNhMhNxkRBokBlRoABhRhVhdhFhVhCSgBoAIBSRZxdSNxNxByoAZIQZEKhhQhUBFBoAaKVhVjUhFhGBJiUhVhFidhExMiNhExExIUcBRxQRASNDoAJhYiYSmBJTMRMRgygsgxQxIBIyJRFSJxKRIBJBBTcBdRlxghhRmBlhkyAykCCBCRAhCRAhEjgTELMbFscYV1c2chMmdRV3BbWMVxlzecGYlJ",
+      "score": 370.6,
+      "level": "easy"
+    },
+    {
+      "seed": 1474,
+      "suits": 2,
+      "greedy": false,
+      "work": 129,
+      "moves": 125,
+      "path": "WBURAhQRQRRRSRlCkxJSIBkheRdBcxdhJidBY0RVlCJxIxJxYhoANGJhIxNiNSRXExNSRyMhNBUyVKWVoAmBOROTBxdCRjYUeCIxoAYlJ2ExURURhRVjoAcBkxCSoAVxFxFxZxZxNBNiSCQxlROTkGgzmKlhYnJnaYaRdhcSVyhbUBgFhiaDBxgEGDcTGUgUFZhhhhJxUqRRZCBFBxBhECFSFRFhlVSVFBFBEBQCAWAxBhJqE2UJAqJ7Ix",
+      "score": 371.37,
+      "level": "easy"
+    },
+    {
+      "seed": 1517,
+      "suits": 2,
+      "greedy": false,
+      "work": 151,
+      "moves": 125,
+      "path": "SBARBhAxkBWRJxAiJTYCVkJhoAYBeBgyoAIBQBQRRRBTVllBIxIRASkhkikxUhVBZGoAFxcScRRhUBNRBioASXExF1dWFDhBmIgpgzFBNFFSghgBMCFBAUoAAhBzKCIRMhkhUBUJdEchcRdRYRApJaUhgjIFB2hRhxeIVxlRkxKSgoJpkjKEQkQxBBYKZCaSJlZWNiMhNjU3NIdhE4GBGBYbNpaaYxcxF8KBExMUYxMiQ8lMMBICSBOBGE",
+      "score": 378.56,
+      "level": "easy"
+    },
+    {
+      "seed": 665,
+      "suits": 2,
+      "greedy": false,
+      "work": 155,
+      "moves": 128,
+      "path": "lRlBlRIBlRiRkSRiQBGDSRQRQRJBYilhKToAIBeRKBJRKRdhcxOCcheRCSoAIBJxdSSRBSaRFhZSAjBxBxoAMhQRBBCBiShBgSGUoAGSURIxdBRylDkElDkhFUFBJDSRcTFUFBgSmDCVoANhMiMhVhV0WUWBWElFkLiWiUhTdVJ0OROBMhNBQmhCEhQzYxgxCLQBkRhMhxV1ByCBQMYCZBZBYBVmMBNFcyZ4aBVjVDUhUhVxZ0YxhCFBA0UxEzYx",
+      "score": 378.92,
+      "level": "easy"
+    },
+    {
+      "seed": 952,
+      "suits": 2,
+      "greedy": false,
+      "work": 164,
+      "moves": 131,
+      "path": "SRQhQhghUhWBdRBhExVCgChhOCGRFxQSoABxQBQRURFTNRcyYhYDGDEhlCYRhjoAOBMjchQhkxNSBxFBYRIGMhNBoABhJBEhSSkzQyhBJDdBZyZEaBaRKSGClllhlxkRkxA2MRI1QlNFIGQsIxJBWRFTARoAAhAVEmEhCWMBNRJZULAhCBgidhARUFFRWSUVdUcydheRiTB2SBdXgDhBiTBxdBBxRxoAAhcDA0UhQhQiiREBGVYRYxBhYjVnWFmHkUMWE7",
+      "score": 380.75,
+      "level": "easy"
+    },
+    {
+      "seed": 1469,
+      "suits": 2,
+      "greedy": false,
+      "work": 291,
+      "moves": 128,
+      "path": "aRYxZBiReBYhYxdhcBeBoANRSBQCQxQREyExkxKReRSBJBchEBmFFxMYE5EBoAFhQxhxQyJBoAaBRhYDBkZ1ZBAykBASMDmBIBlhlRFToACBKBKCEigFCWlnkBkBdRJDIxZIIRYhJiiTh1B4ASBxZyQYBhkDCRkxCRMCoAgxkxlxaBgCVhRRhCRlUTBTU2JRJBQiSCNJOROSNCAzARNRkTFYYGJiMhNxg1MGhBghhBULFbJSVkBcUBUBcDVxVhBl",
+      "score": 412.89,
+      "level": "easy"
+    },
+    {
+      "seed": 1934,
+      "suits": 2,
+      "greedy": false,
+      "work": 482,
+      "moves": 130,
+      "path": "iRARBBZBURlSkBoACRByeTMBk1oABhCCAhAhJzEhJCNBkxiTeEQ0kEoACREBMBRxoAQRBBIBcheCdBdhgTeBFzoAFhYSYSARURJRZBmBkReRZydmkzmBdBJyJBIBKBJhlhOUMBNkN3MhRiNBQiZDR0aBUhNxMRQTJFNRYxhkgRhxaFRoJBSSNBEiEhg2SBg2gxiRSRgBCCZIFiGRWRkWiTknGHWRRYQRFCRzUZUhWRUilSVDUBUBIDQjVxN3g3EKAaFr",
+      "score": 444.5,
+      "level": "easy"
+    },
+    {
+      "seed": 285,
+      "suits": 2,
+      "greedy": false,
+      "work": 800,
+      "moves": 186,
+      "path": "UhBxhxhxOBUxlRUCUhQhQhUBRRQxQRUxhCaBhSGBoANxQRZBZBZRlhlRBhJRJVoAQBRkFhJBJBBCMhMhITAjBBNzNxMRR1ORORAxBBAxI0JhBhEkUBVFoAUicheZJ5ZRNhNkBBGBOCQSUUWSCRcKAhKBAhghISAhcER2Eic4N4c5dBcBYBdhYjEBgSCBEBFRBRgRgCgBCDgEBxUCBRURBRcBFxcBFxURARBRcBFxcBFxURBRVxBREBURBRoAMhVBRSlRBBUEFBISITJzYhhRgCCBYBFhgRCBYBFhgRCBYBFhoAGRFolyMhhBhhkSOZJSYqZBAxBZQDlKkxU7RbkRFFIbGRkSEjExExMScTBzdGcRcSITEMEB",
+      "score": 459.26,
+      "level": "easy"
+    },
+    {
+      "seed": 432,
+      "suits": 2,
+      "greedy": false,
+      "work": 657,
+      "moves": 138,
+      "path": "YxdhZyczeBSBhzdUghgxghgBkhExEhaBoABhBCBRAhQDRRFxFBlRSSlTkBiRSBlilBGREBGBMRoABhNhaDhkZGUhCSAUBxBBVEICoASRQ8QCWBVjYUV0WBWRVxCTNxUxUhAiMHNhlqIyISISZBZBNTNhORMhcnlxgzCRoAVBVDQGQxCXIxNjFBdRl4kBiRhDaElhCRoABRAmRRVzNRgxYBYBkBkhKYJ5MkcKJ1JiIxJxR0JBArcLdSh0dFI8JBQnEBEkUUFJkYEMMcI8QZFq",
+      "score": 462.62,
+      "level": "easy"
+    },
+    {
+      "seed": 1051,
+      "suits": 2,
+      "greedy": false,
+      "work": 739,
+      "moves": 126,
+      "path": "QxMSBRAxAxKRIBIxMkNhdhJ1JhNhoAKBKBYRAhBSFRoAchaBoACRghhxUhRRdCVxSTZxYjaRYxI0ZxYBZBZxFhQRoAORMGlyMRoAGBFygShBgBIBIRkRiThBFGmHCTAXE4URWReTl5ecN4g4hRhhgRmBlCBClhdqBxlxgBdTaBaRGRFEASEDFhGBFBgSWFUUUiNZMhOBCDUKURQVVxUxgzkTRRNFR2SRQhRxFzCaZBcGcBdRUCQCeBKGICks",
+      "score": 476.84,
+      "level": "easy"
+    },
+    {
+      "seed": 516,
+      "suits": 2,
+      "greedy": false,
+      "work": 828,
+      "moves": 121,
+      "path": "RhgRFSAxAhEhIzARoAJxIxcjZzBhlBlxoAUhoABRAhRxkBICEhKDJDKBOBIRRUSRSBSBQhMhcSoAcSFTWUOSUkWSeUMRQxYxARGEoAkBFxYRYRgRCCAiVBdRdBeBaBh5gYKDJmY4aBOIGMIyaBZxlyhihBSCVCJRUkJUUlNTQzhDQkJJkhiRSKRRdBdRFxMaELAxBRMCNhViU1AylRUCNYg6VJlRObksGSFRGRNBVCaVGRCSl8",
+      "score": 487.96,
+      "level": "easy"
+    },
+    {
+      "seed": 566,
+      "suits": 2,
+      "greedy": false,
+      "work": 878,
+      "moves": 128,
+      "path": "ZBVheReRZyhhGBIRJBVBJhaDcjchkjkxSUYxVBAxkFeRVxdRlyKXoACRYBB2cXQBSRBiIBAikDBkgxoASRkiVxdSUzgRUiBhARRRoAAhIUhBGFg4gygxIzUhhRRioARRYRkxYSAhNCMnMBEkUSNRNhoAIxIEeBkRAVMCMiQBZxVhWDg1lRGVFCMVEIGSGYFyB5YTQEBmZXdsZUhBaCZBNhNxOBg0IyEkQiNHMhYhFRFxl6EhQYQRQhcjURJREqIL",
+      "score": 488.7,
+      "level": "easy"
+    },
+    {
+      "seed": 1077,
+      "suits": 2,
+      "greedy": false,
+      "work": 1018,
+      "moves": 127,
+      "path": "dBVxWRdSkCATmBkRMhE1lxWTlEJiWRoABBYBmBkhUBVBdBJyIBIRgCAUdDJRIRcRcBcRYSQkZxaRZRYBBkBxNxQzoACRExUxJBUxlSoAORIxJVeRZxWGEhoABRZRgxkhGRE7GRgWVzoAEhGXlYeRgxUJUTRRBJQ6NMVBSDRWQRRxYRVmNVc0NhlikElhJiY1ExgUICEpFBFxMXMRcShhiSghCCCVMBAiARARQRBReSdBeCaBQClJgWhRFWhBBC",
+      "score": 500.51,
+      "level": "easy"
+    },
+    {
+      "seed": 1957,
+      "suits": 2,
+      "greedy": false,
+      "work": 1233,
+      "moves": 134,
+      "path": "QhWRZxRhdSeRlTkBMBMBiRFBFxFxEhFBJTQhoARxAhFRUSaBQRRRhCSDaRFkYVZxJyJSZRZxJhIxoAFxElcihxcIVxcTeBhxcSIYJxApCRoAchlxkSlCSTRxZxZxhxB0EzoAExMiQhaBYhMDKFNhoASRSRYxYBEBJBUhhhSBgmdBeBckYhljkxmEOTSBlEkhUhlxZzMhNCgxCDBENiIxMiMBgISKE4BKARCRBhAhUBUXUjFacaWchcVBBBOJhcSMUhYjgBgBghAi",
+      "score": 511.76,
+      "level": "easy"
+    },
+    {
+      "seed": 951,
+      "suits": 2,
+      "greedy": false,
+      "work": 1364,
+      "moves": 130,
+      "path": "QxQxkxBhFRFBIRMkNhViOBMhJGYloAEhJCNRQzhxhiNUOBFxExMRgyKGiXIxGBoAKRKRQBSGZBJhRTQRUTVBUUMhoAMBghgHkReRJCUhKCYhoAAxkhlEA5QVgBmIgKiSWBoAIRJyYRYBdjZHaRCSeCJxUhVihSeEdBlER8cxdBBLIBaDAjBxAxFxEyQyZxNnQRQigjBBAhCROZCRkCmBaHgSWDUhEjUxBSVjE1YUEFMYEqcRcDMBMikhGKFBFBhKAZGK",
+      "score": 521.76,
+      "level": "easy"
+    },
+    {
+      "seed": 895,
+      "suits": 2,
+      "greedy": false,
+      "work": 1547,
+      "moves": 124,
+      "path": "QhUhEhWBdhZyNRRhQhcjchSRcxdBCBIJA6VyFRGBmCIRKBIRQSaBIBJxYhZBaRZxFloAGRUyKRoAEBgRoAJBIRJxYBVhECRyhBlREiURoAFBYhYCRiZzNBhBNRdUoAARAVhBg3hiWBRSR0BCBSkheVZDNoAxMChigxk2aSWIlDkxIykSATBBCRAxMBNRRUhpghAhQDVHYpNhNRUyFclSmBaRlikBgBkBSKSBeCFycEVzdkNydjJ5YpAr",
+      "score": 535.06,
+      "level": "easy"
+    },
+    {
+      "seed": 268,
+      "suits": 2,
+      "greedy": false,
+      "work": 1614,
+      "moves": 126,
+      "path": "kxURUxNToAcCcBQBRhSBFBcRWRZSkyBVAxYBoAExQxUxIxIxIxKRIxkyMqYBoAIBUhU1MWMhlRNTNRRhAyBiBxYEaBRiYjaBoAkBoAJSVDUhVrAhOBARBBQFSBQhUhUhJIYsCahDBRCRkLORUxNzNhRjkxNSA8IxECYlYhdleSJ2c3lzWSckdBlTlhlBBCEBhxOIhaMhiRhxgyFXYWEoExkROTmEEiExEBExU3MZEqgVKMgRSDBDR0hEeGgX",
+      "score": 537.34,
+      "level": "easy"
+    },
+    {
+      "seed": 714,
+      "suits": 2,
+      "greedy": false,
+      "work": 2013,
+      "moves": 139,
+      "path": "AxCROSOBORl1lxSRQhRhQhVhlCAhAxUxlRoAkBlBAShhCRBxIBoARRRiEhSCBBMBoAZ0MhIyEhJjZUdlaWkHSBBIBCGDFBcRECoAAhCCeBGRFhNRhEEBFRoAlRUCdRBzBxEBExkSSRRUlyGSmDYRaSFhUYVlUzkyhkWSUhURYUYZZRZBNCBRYBYRgTgShjhxGCRkRRJBhjgBQLgBhxeEcxh1IROGNzFxISJxIDMhOCCEYzJiUiUxEyIDcoMXNBZGcxeRdBBDJ5KBeaF3c4MpJq",
+      "score": 548.27,
+      "level": "easy"
+    },
+    {
+      "seed": 592,
+      "suits": 2,
+      "greedy": false,
+      "work": 1960,
+      "moves": 122,
+      "path": "UhghKDkRFyUBNRNBIxUyoAVxciNxNyMiZBoAMCZSZBYxUjVhkRAUoAEBQBeRSSoABhUBdhIRMRcRRxWBhyoAKRVhWRORdhJRcicHdRcxBYIGI1AmRRJHKBIBSIZDdRJxQkhKKEgleCN3Q6JFMsNxF1FkEyURVhFSEhGBgUgxgkhhhBdFF1mEAVYKBLEGMjYyNiYTA3BhBRBBAxIDRRQhUhlRkyEzaRGRkkSRkSkhkBlRUigFCakb",
+      "score": 555.34,
+      "level": "easy"
+    },
+    {
+      "seed": 1207,
+      "suits": 2,
+      "greedy": false,
+      "work": 2282,
+      "moves": 129,
+      "path": "QxQxchKSmDAhBBQCoABhYiZRZBYBQCCFoARRVichFxFxcDoANhMReBdheBBhCEVxgHGCoAcxcSdhCRAnMSNhYzRhSRSBBxBxcCBzoAEhARSRSBiTCBgChDGDh5hEKKNBNzMTc8UxOCNxMRgSlVORIxKRMhKCJTlSYhIzKBJxUqWBJbVxVxWRR4VBlSliCSmDlBGZkqWTJLgGghlUkBkRMTaSVkYFljgBYnYjYxBhFVEBEBEBQLExFRZSc4V4J6MqJL",
+      "score": 563.77,
+      "level": "easy"
+    },
+    {
+      "seed": 135,
+      "suits": 2,
+      "greedy": false,
+      "work": 2373,
+      "moves": 131,
+      "path": "SRBhJhRxRhoACBNBQSSBRxdSlxBBARcCoAIRBxECgRSBoAEhghQhQhVhJVkBlhGRlDkBoACRMRgRWBWIgrIRGEeBQhVhKCoAgxFxYRYyZzaBRhQDaCYxYjkhiSJGJBJhhDkkkxlBkBVBZSaRYxkxNjYUVjiXiReVghdhiRKFgmmBCVcBdRcxF0FhcVl1I2CEB1BhUiGZFBEhEBMGNhFBGRQRFyURVhhUhhWFNGg2NHOReSMRNBNxJxNhdBJidhFCNBZIBo",
+      "score": 565.88,
+      "level": "easy"
+    },
+    {
+      "seed": 438,
+      "suits": 2,
+      "greedy": false,
+      "work": 2411,
+      "moves": 126,
+      "path": "SBNxNxVBUxUxVxhyoAMhNxoAMBkBCToAQxIBEhEBJSdRlRUFSBRhoAVhhxJxJyYioAFREBZRdhcTdSeRNyckcmdRcRcxcxZTYiJzKBeDUmUxRxRRdBF1GRQSQBQxc1RRhVGDQxFBFxQRBDBBBoARCBWHJXVJUBVxNxJBJRUiIDMhNRczMUY5hxhRKBgigxIyWBZRYxYhgyCDAyIxQBAikDkhCUk4lRkBhUGVcRFSkWCSBRJTkDCTlkEHAXFo",
+      "score": 569.98,
+      "level": "easy"
+    },
+    {
+      "seed": 959,
+      "suits": 2,
+      "greedy": false,
+      "work": 2866,
+      "moves": 137,
+      "path": "VBVhhhBRKRViWBWBAxJBIBJRJBJxNBUxgjhBJDeCeRaSchdReRFxEBMCMBIRMhcxNyQ3oAAhISNRghWCFThEYRNIAhFylhoAYBUhCWBRBRARlnoAGRMRAxYBYHdROCMBIxKVQhoASRYRZxIxoACRBLeRciFxGSgRgxhygBhxKDAhgEgBQIUBWBVyBxNSEzQFJBIBQjRRNUExFhEBQRQxkyljKTklSRkGlCWXkYCYkhQCYjZSNVlBlhFpYRaBFiYTKJmBeBZxE0c4RxcEcC",
+      "score": 578.21,
+      "level": "easy"
+    },
+    {
+      "seed": 12,
+      "suits": 2,
+      "greedy": false,
+      "work": 3051,
+      "moves": 137,
+      "path": "SRkSUBWBgiZBQiQhdBoAGBQBUBUBdhVxFTFBRicydheBcBBlUEY6aRRRSBZBZRYhhUFhQRhBhxoABhgBgBZSVzVGGBJRoAgRgSURFVYRRhJBICGScRZCFiGBFhMRAzEBBXByBxlzaTkkARBRMEBloAEBFxByORQBSSVxgBIRoABhFhFRKRJnUiiRgxMCYaaBYlRhSYCSAhByILIBIRUBJRJxJBNKOCQ8MRYRc1VxMmNBI2MnMhAhQBAyICkEeVFzMTchkXkRmBkhKJkRAU",
+      "score": 583.38,
+      "level": "easy"
+    },
+    {
+      "seed": 820,
+      "suits": 2,
+      "greedy": false,
+      "work": 3152,
+      "moves": 130,
+      "path": "BRJhQhQxRxZyhBghghhxBxMBoAFhIRUhJ0JBARNRQSRhoAQBQhEhJDQkUBkRYReBkxAzASaThSgxBBBRIFkjoAWUIBgBoAdBJRJEMRNRQ3eBAhECoAkRNRNrUChBIReRcVF2cKhyBCKBYsRkdEeRcxBzAWcElyCUkFGWmLlxKRVzWRUiNRWCVBBFUBdTcElzCVkGWUNSNBMhNxFzF2NxMBQBNBk1SWFBcRFzGBEhFBAoeDZFYhYRFiZTRYaRlIaBOFgc",
+      "score": 589.88,
+      "level": "easy"
+    },
+    {
+      "seed": 740,
+      "suits": 2,
+      "greedy": false,
+      "work": 3510,
+      "moves": 136,
+      "path": "eRFRFBiRoASBSCKBZBYxMiQyOTMRgVeBoAAhAhkhUhFxQBUBUyoAMUElORNBkxJmAhKWknkjliWBWRhRoAUhVCVxNBQ0eSoAKBWBUxZBYRYoBhCBOCGSEhGXQidhdRZxNmczh2mHeXcxg4cRRxBBUBAzBRICciBzBhNjAxIDcjJcEhFRGBAUGFICIBIxkpJ6YjYHdqZcJUKRYhUkZRaRFhYShlgRaGiXhRhigBMCSClIGTgDSJQRk1SRkUKUIxknlhhqkRIXkxAzOalb",
+      "score": 595.56,
+      "level": "easy"
+    },
+    {
+      "seed": 944,
+      "suits": 2,
+      "greedy": false,
+      "work": 3880,
+      "moves": 123,
+      "path": "chghJTgxJhOCoAJhKBJhdhdReBCBARNRY0aCGCWDU0URSBkRlhCRBxkilhlhoACBARFCURaCUxQDgkoAZBRicxBxBjUBoAFBJRoANxcCQRhhKBIVIxJiJxIRAjCRByBxEIFxAYMCY0NmMRNhgyRhQxQxNRdRhxg8gDGBUTEEFBEhYpZYMhkyKRExgSgxkiWZWBVBUhghZRmKeVdhcScidRNSg6YiRjlGlRQ3VFRWQhAkYEBXASIXMn",
+      "score": 611.3,
+      "level": "easy"
+    },
+    {
+      "seed": 53,
+      "suits": 2,
+      "greedy": false,
+      "work": 4718,
+      "moves": 129,
+      "path": "YBAiJjAxcBAiAhBBcBSCQxSRQxcxeRchkhYkBCYBZxoAoAAhQhaRkygBgjhhWBGREBcRdilhIGkxKRKUhyhBKFlHoAARCWlXJBZxeSV4JBkjkBYFZBlhOSMTMRgRKEoAQhZBYBICdhdalxkzCUoAARAlNxARBzBRRxRTlBhhEDQTRXQSBDEGF1ECcbFBNEQ4ORNBFBMRMBJGYhNhV8gBEyccQaVKhaU7RbV8JSWDFbIRIBYCdsV8WRURFSBUgECXUH",
+      "score": 624.22,
+      "level": "easy"
+    },
+    {
+      "seed": 1329,
+      "suits": 2,
+      "greedy": false,
+      "work": 4567,
+      "moves": 120,
+      "path": "ZRhBBBBRdRVxoAIRBRNRaBZBZRdRhxoAeUkVEmKHIxgYeBUhURYRgSURoAVBeRchJDMhYxUBJiKREhJCFEASBRYCoABRcBcxQhNCB0oAVhUyWDcxYyFxUjWBUxSBVhFRFjViiXghCBEhFxN3BRBRBhJRMENxMBMRkHQ2VDSVJEJxKCJxZ3NngiZYJjYkYBgChBRqQRQiRjSBSRORQxQBkJhCiRlkWYlpkRkxkxkBc6khEkQi",
+      "score": 626.85,
+      "level": "medium"
+    },
+    {
+      "seed": 1526,
+      "suits": 2,
+      "greedy": false,
+      "work": 5258,
+      "moves": 131,
+      "path": "RREhExFxYxViYDVBUBVhhxGBlhKSKRCVoABSkhGRMRODAhAhIBoAIRcRVBUDURhBZBCUQkBSARgUOBMBoAOBdCVhJRNBYSoAlxORMBIBmCQCNBFBOBUxVDdCcDZxZRoAWRmCl0ZxNxNxYzNjAxYEA8BxZxQBSaiSkGgBExEikTFkFpECJjI0IRMlI3IxUxJRJxJhNpkheSdTkzlxkxgxhTRReCV4RSSBOFGCQRSBg0ghCDUCB5cqcRARZ5NkYVdqchcRgU",
+      "score": 632.22,
+      "level": "medium"
+    },
+    {
+      "seed": 1829,
+      "suits": 2,
+      "greedy": false,
+      "work": 6115,
+      "moves": 141,
+      "path": "ZRaRORMRYBYRYhUSNhoAFBkRkzMkNBFzOBAxkxlxkhBxQDYhlhSRdCB0QjFBFidoFxoAQRRiYDYskhkhAUWBgCBzUBhRRhRhBCCRoAVxFBIRKFIRgmMBNxZBoAARIRJceReRGTcCdjV8gRhRoAaBBhlhljASBxEDBUBBCBKBYJZSJSIBhkhhiRWSSBQChCgBGBhSKBIxEyJRciRTSRCTQxQyV0dGchkpcRcROXmIVyRWhZMBkhFIGBGBEBeDGBkBCDUbVydSVzVxh5URYRZENBMCIB",
+      "score": 639.57,
+      "level": "medium"
+    },
+    {
+      "seed": 467,
+      "suits": 2,
+      "greedy": false,
+      "work": 6010,
+      "moves": 136,
+      "path": "YxYRNSeRYxYhVjYkUBBRViUBUBIGIBJREioARxSBGBIRKDciJzc0JRViZDYSchRzdkdBlBlySRoANhaSlzcEeCAVUBUhgjlSlxlRaUklRhFFSXoANBgxg2kxgBQCVBcxknSSoAFBRSIxZxgRVzUDMCRRQBhBoAgyARKBmBSRQRMTNSNBQxOCE2lCkSeRcTdCeBCBkBBnVzNWGXFRYYFsZBcTNhg0hROFI3JBEjFRFxEBMIFRBSBHgHB6CRILcrJsAsAhKCgDAUCRWUFU",
+      "score": 640.76,
+      "level": "medium"
+    },
+    {
+      "seed": 864,
+      "suits": 2,
+      "greedy": false,
+      "work": 5954,
+      "moves": 131,
+      "path": "aRYBYBYhdhdBUBkCEhoAUyhBQSoAAxcxARQhSSljoABRoAARMBBDoACBmBIBCCEBWRlCORWRWBeBSDUBJRIBIyKRGRYBYRYhaDKCJCQmYhQhllkhEhYGJrhDlhkhlhGSMjNWU3YydReRNyhxRkRhQhZFNoEyFiljEhExA3QGEBNbORFBUbNRORkzMkAhQBE8hBhxSBhCeCFxgThBJHJTQqWFJcEjBYIUEkIVKBGFUZFZUaUBAmBBBBBxAhFKQMclN8eBch",
+      "score": 642.74,
+      "level": "medium"
+    },
+    {
+      "seed": 1638,
+      "suits": 2,
+      "greedy": false,
+      "work": 6233,
+      "moves": 124,
+      "path": "VBURYRFjaEURkRJREjGRGRFhSSSRCRRRNRQxk3kRkxoABBBhYCBjiRZVcBdhdRh1lScWF2oAJBNBQjFBYBYhoAJxcSRRWCcRoAaBBhZCARQDJBIFQhcReXdRkoWSUxExZxZxFiGRoAVpJRI4WCWEWBlhOZeRNTNRZRdiExJ1JBIxNDN4BBA4ASBRJxIBMqY8NxOBOBJ6AiAxAREGYSEDECICkCgagihDSJhqhBgRISgBcKZ6ecWGg3NI",
+      "score": 650.72,
+      "level": "medium"
+    },
+    {
+      "seed": 1415,
+      "suits": 2,
+      "greedy": false,
+      "work": 7481,
+      "moves": 128,
+      "path": "dRdRhBeBCRoAcCgDgRcRkBhxoAaSUBZRRhdhByQhoAQjI0KCAhFBMVF2cXFKgTlxoAJhORORWRNhFxSRaToAFBRSIxBhhRgxWBhyhhGEFRgUGVYSYBZ0aBaReWlscRNzgxdUNiNheBeElxWVhVloWYNRkJUSVyOBNROBCLBXBRECk0mDCTk1kRkxIxAxCBAxkBCRkSIBKREjGRFzJ0FxVxJRNRUBVxccMBNSAzIBJxR7QBQxYLQhJSSBmCUFWBCF",
+      "score": 663.85,
+      "level": "medium"
+    },
+    {
+      "seed": 754,
+      "suits": 2,
+      "greedy": false,
+      "work": 8736,
+      "moves": 135,
+      "path": "aRhhhxNhJhYkKFEBZBFhcSJxMhkyKSMjNhOBBiKEYlFjIVoARxdiciBxBRFRBxBRARNBNBlxkzWRUToAYBMBMTgRF1F0lRkykBMCkBE2ExgRg0iXKBoAQRYhVhlBiRgyIyoAQRNBgxQDlhGSgBFiIRUheBFzMWoAMhExYxURkRQRUBUxVhWBVxWRSSNRBCBRIyciJjMic0VzJVcschcRdhdReRcxchYnVmhSZ4hxaEYTYhQjQRQxQRQBkxQxcxAlASUCA0EEB1IFCJ",
+      "score": 673.08,
+      "level": "medium"
+    },
+    {
+      "seed": 347,
+      "suits": 2,
+      "greedy": false,
+      "work": 8432,
+      "moves": 128,
+      "path": "BBARBxcBkBJBkhICeRFycjchFxcSoARxcyYRlhlikRKBIUARoACRkCoAlRkhMRNhRhQBaDaRoAExVhJRWTl0clBRMCgxoAGBEyaBGBJhkhkhMjZDaUaRaBZBWRZxBhCUGRBFEFFyFzZxcXh1gUBnEMGRBhFxgBiRhhVhgRiRmBiSgxhBVBVBJcYqdRViUBWBBSWTMFc2J7YiIDQsJBdLKRMnMRMBOBQBAVSRNBE3N4SCRxdKlCSRl2hEcHR1QBcm",
+      "score": 674.04,
+      "level": "medium"
+    },
+    {
+      "seed": 1219,
+      "suits": 2,
+      "greedy": false,
+      "work": 9973,
+      "moves": 139,
+      "path": "QBhhJhYjIUIBQBQhSRKCIRAkkRAxAhBBCRoAchSRQCExGXVhFBFhhhISoAAxOSlzcEghFREjRRoAFhcRcBUBVhhRgCoANRUiSBYRARORNxSBoANBRiOReRBxUBgBViRxBHCWiRAhAhhCEBEhEyYVcxZSaRBhaSEHMUczcxdBlDWTRWdBeBZDmBN1MRAXMBNxV3NBgzgBmBmBZRhzgBaBNkUyVxl3OSJUk0lBCRlCkhMkaUYxYBdrY8U1UhlVkxE3gRkRIRI4IRI1IRASJVBRRS",
+      "score": 682.21,
+      "level": "medium"
+    },
+    {
+      "seed": 621,
+      "suits": 2,
+      "greedy": false,
+      "work": 9737,
+      "moves": 127,
+      "path": "YxZBgRhxNyJhJhYjQiVBQyoAdheEaCgXiRhBhhF4MRlCkRaSkDkBlxKBoAUCNBIHKBIRUhURVxCHlRlRVDZxBTGTFRoAkRaRZRVCJhEiQTSDRyhEoAOBgbhhRhRmchdDeRR1cnSBdJoAlxKRJXICKUeSghghEhGMkXKROBExExEhFhJjFxV4OTVBlWcacheRdRNSMRNBMBNBORhBKBAkARAxARMBA1BRUBBSBhNlECUSATCRkHQFFDYLYpBrZM",
+      "score": 686.92,
+      "level": "medium"
+    },
+    {
+      "seed": 908,
+      "suits": 2,
+      "greedy": false,
+      "work": 10447,
+      "moves": 136,
+      "path": "QhKCOBWRGRZBBRoABhZCEBaRZRAiICFRFRURoANRVidhFRIxQhQDlBaUoAIBYhVhBioAEhORQRhxURViUiJUlSkRl1kBoAMBMhSRBCUBWYlYkCgBOBYxZzVpaLhBWBlTgyWEZSZRlhlBFDgYFakxAxhBgxhRgxQxSIWBFSQTQBMDEEFBQSSBeDeRdHVyeTFyISIyJRIxJBhFKBCEIxJhB2AjB0dRVyBDBRYCBjAhMmczdBVxlEYjcCFyMXAyMDQ4NJMBQJORMRkSITcj",
+      "score": 687.8,
+      "level": "medium"
+    },
+    {
+      "seed": 23,
+      "suits": 2,
+      "greedy": false,
+      "work": 11169,
+      "moves": 135,
+      "path": "QxQBRxdikRJhJxJxEiQRQBlBoAFRWCIxNSNycjJlIxRxRxJBoAFhhhMRVBVDARoAEhcBEBgRoACRORNRkzWSlkZVU2URJRUyWRlSKSJRUkeRRRSRNCSVJFAiIyEyMjMBMhknSXOBQBk6lBGToAeBgikRkkKHORMKEyFBGRiXZBk5eRcTeCdhJrBqFkaaNpcxeBYKg0GBExYTYhNoY5ZBBrVBZchShjKBgigRCBCRgCAzCRAjIFUSghKBAmQFNMA2ARBhIWFpMGCHgZ",
+      "score": 694.06,
+      "level": "medium"
+    },
+    {
+      "seed": 1944,
+      "suits": 2,
+      "greedy": false,
+      "work": 11567,
+      "moves": 129,
+      "path": "ZBYxYhZBhhhRCBZRUDVhEBFBFRdRR0BBoAExhhoAhxNxIxAxUxAUJBJxQykBoAMBSBiSdRkzoAJxdiaTiReVkaZxBhBSBxNxQxGboAKRJRYhaSeRJycqcRNxYyhhKLeCgDgBECMiSBdBhBJzKBIRIBEiEFFRkVkrmBEmQRBBUCIGWBBWUpdTV1UhYhNUEyMEUXWRKbkRVBkhCXAhBRARkIkxOWgxWBNTOBORKCc1STNGSHMBA5QCRhQxYyaRCSFJRa",
+      "score": 700.47,
+      "level": "medium"
+    },
+    {
+      "seed": 303,
+      "suits": 2,
+      "greedy": false,
+      "work": 12366,
+      "moves": 128,
+      "path": "kBoAeBBxkSWRUhVxgigRaBoAIBc0choAKBNRMUoAKRkDhRSBkxkRUyWCUxVhNjUxkxlRBUoAEhF3JCRjdISJhKZ0cVUBUWY1YRRbSBGHQhkRkhSRSBSRQRMVMhYxBicRZzKSckl0WLZBBhZydiZTeVVzJaJRNSJRJxKRaRJhAigLJDZBAhQBhigyghUhhRgROFIzMUMBMRc1AjBxCRBhFokYMGE6QTVBNbNRNRFUgVGGFhNhEBEhFBgmJKAXFYdR",
+      "score": 706.78,
+      "level": "medium"
+    },
+    {
+      "seed": 118,
+      "suits": 2,
+      "greedy": false,
+      "work": 12748,
+      "moves": 129,
+      "path": "lRJhoAQRFCYBURUicxoAARAiITkRlCZRYRIDoAAxB0CRYxlCFhUBlBUiWBGHgZCCcFgzhBoAQRVBYRcRmBQjF0oAQRQTAREGF6EhZBYSlBYxlhlhaTRlVBUhSElDSEQBSRQBZGYhFjEBYDdrcUZ7ecF1gUgkFlExgxODcWeRZ1NhORNGMhc1VBVxdSZxdiB2cXCRgVSBBBgChBJ5IUghhhJjJBIRJxKBByMmUyNjI3QiMINhA4MJc8MhApMRkSlhhi",
+      "score": 708.8,
+      "level": "medium"
+    },
+    {
+      "seed": 1659,
+      "suits": 2,
+      "greedy": false,
+      "work": 14167,
+      "moves": 135,
+      "path": "YBdBcRhxghAyBBNCoABxBxIBUBURMBkxIxQxVBVxSGkBJhFyURNUV1RRoAGRkSJBIxQioAExIRkRlhMSghhxoAdjFhcxeXUhdUcicBEHhxoAAhIChBhmSCgjiRghJWSReBcCEBBSBRAhRxQRSRISKBZHYVUTaChkGMCEQHRhlkBIcBFxGBmImBWXZUBiV5EBkYCRYIZxkCaRYhQoFoFBgRFyURRRJBkhKCJRNRYpRhZCZRNiAygCOEOROBMBECNRhVRSMhciZyecJ8",
+      "score": 714.43,
+      "level": "medium"
+    },
+    {
+      "seed": 1694,
+      "suits": 2,
+      "greedy": false,
+      "work": 14355,
+      "moves": 132,
+      "path": "UhWBgyKCdhlhBBhDghhhVhUBoAEhMBRRVChxgBICGRGBFxURNToAFhdRlxFRcCkhoAAxAjA1JkRhiRoAJxNxNoEyUREyFRMSWCcDoARhaCYJaWknFBEzgzKIkRliWRNTVmBaBjJSgqJLIROEgVIxJBlCkxkhkhUiJVIRUVARYJArBRBxBxBhNikxMENhMRNRUSdTeRdSeReBKLB0eFNxQERlVCSEQhZGJhQnRxVDY4ZRZxRkZIYxE0aBZBBEmCZxh3KHhceM",
+      "score": 717.24,
+      "level": "medium"
+    },
+    {
+      "seed": 766,
+      "suits": 2,
+      "greedy": false,
+      "work": 15285,
+      "moves": 126,
+      "path": "hhWBWBaChVSBlBmBGBExMCQylxEhYhVmYHoAYBYheBoAGRZBJhMhJCQEQBUBiRiRoAQhaBgyhxgEhBODICgkIVJhdiVxJRKBoAOBiSkzeRBxASYBJhoAJhYCRhdBaSMRkzWRQSkzlSCTCVlKSbBRCRkRkBBWARMTOXOTE3UaNYNBFLOReSJxJhJhdShhcxdhdRcRVxVhARYHJRKBGCAYcCCJQhBDAhARBxBRcSBhEMEzFWAcEhFhUYFJJjNl",
+      "score": 726.14,
+      "level": "medium"
+    },
+    {
+      "seed": 1868,
+      "suits": 2,
+      "greedy": false,
+      "work": 18074,
+      "moves": 151,
+      "path": "cxcBdBZBYxaRAyghgReBBxkioARhYSFjJBKCARoABBRiUhNRFhFRGBJSdRoAKBgiMBNxQRZBWRoAMBQRZRASkBQDYhNkgxSCQxQBICJzQxQBMBkBkxkxaXaEkYZRlBGckRkRJhAsIRKBOEYRgTEoBhIJJxMhQxNyNBMhMRNBAxCRORlCAxQyCROTQCAxBBoAAxAlQxQRFyECOTNxAzgBiRhRgxBCAxYxZREBFhEhYhFhEhkklxJxQiITk0cmcSVyUxZRdHcyN3Q3dIcCUCWCUBNYWKQ4NaUBEGUhUBUxI3UxAx",
+      "score": 726.99,
+      "level": "medium"
+    },
+    {
+      "seed": 1295,
+      "suits": 2,
+      "greedy": false,
+      "work": 17834,
+      "moves": 127,
+      "path": "QxcxURVBJBlxOTVxWBFSgShhWDIxQjQhI1KBGDGBQRYRhBk0lBJRoAFRQhJCgxNSaRoAIBKBUBYBYxYRFSdRZRBkMCYloAkSKRlSGTlENhWDoAAhICYhUhAjFhFyEhgRYSQxlBoABRCTEBSRSGQBSFmBOBhkIBFEgRhimEeRkCSUhMhheENxY4ZRYRNpNkdichcyN3AyARMDc4chdBMpNBMBNRg1UFNWVrBaIJRRArkFA2BBAhUhBRMGBHRYUZ",
+      "score": 738.79,
+      "level": "medium"
+    },
+    {
+      "seed": 72,
+      "suits": 2,
+      "greedy": false,
+      "work": 19458,
+      "moves": 131,
+      "path": "dRARAhJCQjlBKTUSURVBoAFxNRNBgxWCVxVBlxlUoAZxZxYxYxFxgxckc0N4RxoAQBkBYBoAEhIySReRUBaBaBoAAhcBYBFheRlCNxeCVxdacxQzRSVhV0dVdBB0BUhTBRlTlBkxlxkBiTSDhWgBOEU5Nqg1QxhRiRWBRSRRSBVDJSJRI0lRKBJRBSQEBFBxAxAhBBFxFDYRICFjEBGRSZIBJhGBEBdheCcEMRA5IBAhMKOBNBNBMRMBQCISg1aFhWOGgY",
+      "score": 743.94,
+      "level": "medium"
+    },
+    {
+      "seed": 1956,
+      "suits": 2,
+      "greedy": false,
+      "work": 20675,
+      "moves": 134,
+      "path": "lBBBCRBhkCVhIxMSVhVxcScRoAAxYBhhgBYiYzgRGBeBdhVhVxoAAhIyITQRMTcxcSCVQERhJBJBFKoAAREyNTVEJRJRYRRlhBB1JBJRUUUBghlRoAYRlhchAhNBYoYxc1dhFyoAAhJCYhcxeDZzJpJBYqYxdDZBlhlFORlylRlRORcylykxGRcSN0UxVyURgUlxORNRI8NhMhErBhghaCBhgTaCgESGg3WCiTFVEDQTJBEmFBNHEBFBIWQClEQVQRQCcBRxcXFY",
+      "score": 747.45,
+      "level": "medium"
+    },
+    {
+      "seed": 1781,
+      "suits": 2,
+      "greedy": false,
+      "work": 19733,
+      "moves": 125,
+      "path": "eReBchKCIRJBVBBxUhURlSeSoAEhMBZxRhhhgEaDeSQjAmQBQBRhIGoAARMhSBSBlhNBkzMUkzlhmBaDZSIyoASBRxYRdiZDoAUBURFUV2VhVxJxlhByKBMhNROSNToAkxkzIRIUJTQBlBKRJRKBhSMmORMRGXGUFSExQRGTkTWZNSGUExGBFxUZhRGKh7WCgTmEhUeCiTgBIGgxYxQhRzZDYRFkBoBRcMBYMDeRJxAUBBARBxFFlECReT",
+      "score": 748.7,
+      "level": "medium"
+    },
+    {
+      "seed": 893,
+      "suits": 2,
+      "greedy": false,
+      "work": 47764,
+      "moves": 361,
+      "path": "SBdBExQSOSQxRReRcBgCghghgBYBhBeBoABBB2cnCRBhAxdhJYBxCRIDKBKRIRGCGTkWkxKRCTEHoACIEhYRYTQRQSlhljKSgpiUI6YFRiYjYxYhcxdRhRFIFhBxCBeBhiBxZyIEAhJxAhchCBKChjAhcDBxCBeBgiBxYEJyBhZxBhdhCBaCgjJhZxBhCBcheDJxgEcBJxBxCBciBxhxCBeCIEAhKBAhghBxJydjAhYEBhaBBhhhBxZycjJhaBBhBxghhzKBcEBxhxCBhhchCBdhIEAhJhAhYhBxJyeDAhBxgjhxKBcChhBxIDYBAhCBKBZyAhgiCBcDJjAhBxJxeCAhgiYEBhYhBhJhBxZyeDBhIDAhBxJxdiAhgEYiBxchBxJxCBeChjBxIDAhCBKBhyAhYEciBhYhBhJhCBaChzBhIDAhCBKBhiAhCBKBaCMhExgEARCBGBhiARYSYBFhCBECYBARBhFhaCARgScEBhYRBhFhBxZyeDBhEDARBxFxdiARgEYSBxcRBxFxCBeChjBxEDARCBGBhyARYEcSBhYRBhFhCBaCBhEDARoAQRdhghhzZyECISIRMhmBoAUxAxgBKBJhQxSIcBEhlBk3oASRkykBRxNDOINRg5N7NsdrYRcxdhcmNyAyNlNyMBMRASBjEFFkCWBUkJkRackRlxWWUxhaUbNSE8UTUxV4URUyVhUBURIXBqJhk2UxQz",
+      "score": 752.4,
+      "level": "medium"
+    },
+    {
+      "seed": 960,
+      "suits": 2,
+      "greedy": false,
+      "work": 23350,
+      "moves": 136,
+      "path": "lxkxIxoACRJBUBWBJxUhWBSSRRQRASNRoABxYRgBKBJCkxUhRToAJBZBKRYBFhoAAhNhRRhBUyUxU2UBkBlClikilRkxkBgBGRcRcRoAkhlRhRaBCBAzSRRWlBeRN0ORiRGRUZRShDhyhRFZgBMGgRgBOBISIUIRJRUhRUSBGHNDNyBxOBMCkBY0ljMlg7aFaRJlKSYmNsOBZxNhORc8cxdReSeRdBFBlHcxFxMRE0QXGbFBFxGRFRFBJGAbcDBkEMAyBhBhhmAxU2kM",
+      "score": 756.8,
+      "level": "medium"
+    },
+    {
+      "seed": 1527,
+      "suits": 2,
+      "greedy": false,
+      "work": 23037,
+      "moves": 131,
+      "path": "RhYyVBdBZxkhkhYhZRRjVCVBUBBSARBBdCWDAxBBCRcBdBlSlBkBJBKDKRJBoAAxURFSoAJBQCVBdheReBFxoAJRhRGBeBdBQSF0GRFxARoAFRBhBzgBMBMhQxdEVylxoAWEdRCRORkzEBQhJCBCCDmBECFBBCJBlBeRdXZRIBJRJxkiCRIDJhRhRRkiGRMVAzMFNhA1MINBORNRCYlLFVY0VoMFOBYZYhg6CFIzgJgBMDgHgxhxhhYydiYDBqabFpaMls",
+      "score": 758.47,
+      "level": "medium"
+    },
+    {
+      "seed": 458,
+      "suits": 2,
+      "greedy": false,
+      "work": 24750,
+      "moves": 132,
+      "path": "BxFxFRcTGEARkRmBkhJyoAGRNxRxEBFyoABxGRcSSBVBNhURdVoARRRiJhJhhRhSRRFBoAeBgjhliRkyRRZGYWWSoAExgBgBgheBgScBeShxeCdhhieBN1EyISMjc2F5FhFzVxMXNxE4N5MRNxOBKHIxIxIRQxAhECQIQRSBaDljJCJBIRQRkjmClykRMTKTkUYlYxaRYxQyhiZDaBZBYxA4FEA1Q4BBBhIFAnBBCBYBWBlRUUVHFbdcVBhDUBBTIHV0N4A4",
+      "score": 764.07,
+      "level": "medium"
+    },
+    {
+      "seed": 233,
+      "suits": 2,
+      "greedy": false,
+      "work": 26373,
+      "moves": 137,
+      "path": "cRkRKBOBcxcBcRoAGRJhVBdBRThBgDgRMRYShhghhhAjSCSBRhZDoAAhJCdBMBkBMBoAcRdhJxUhoAUxaRNioAEhKSYhBhKSIWMRNxWRUhVEUhVhJiJRKBaEViWBJRghIygmghQkhhgRgzNldhcROBQxOCQRQxRUSESReRNCNRORGRE8ExkVFXkSeRAxARgUBEQGA3iSlGlykxabJreSkDCTkkiRlyaBYxZBYxYBYhUodSAiBhBBBhAhEqEjFRFBFRExAxhBRUQmYiEhkh",
+      "score": 766.73,
+      "level": "medium"
+    },
+    {
+      "seed": 451,
+      "suits": 2,
+      "greedy": false,
+      "work": 26814,
+      "moves": 131,
+      "path": "SBQRWBCBcBchcRYRYRASARZRNBoAGRMRkiIDRhUxSCAUoAMhSRRRQBNCMRORgxoAQBQCdRgRiSFSJRkjORYxdBJ1IydWdBdBZDZBVGJxMioAeRZxaBhymCBhBUgDgUWFkSKRhWoABxBlEBYWBiAhBRgBgxgRQxSRSMeCcUIRJhIzIBJxKRUiVmWBZXZyVphTUFWCVyURdVUmZaFpFkFpFhNjGREBEBMBNiNxMjkilikTlBJLUrCYEEB1kJkBgClhlxZ1Nx",
+      "score": 771.54,
+      "level": "medium"
+    },
+    {
+      "seed": 1475,
+      "suits": 2,
+      "greedy": false,
+      "work": 27448,
+      "moves": 123,
+      "path": "QRFCWBRTV0JRoABxEhUhNhaCMhgjhCoAARFCYBAiBBoARhCRAhchcxNSIzOEMRc3dhRhQzdBRUoAExFSJRVkUWMCkxBTlCeBgCaFiaCDhFoAOBgSaBgShBNLgRQICJAxUBBCUEZUNiEzgJWFVydTcRVEVBFDgVZyFRGBFRMUJRKCMhNhlhlqYxYxkxiTk0aBaRlikxE1lxB5SYICkZSSQxQRURJDUiKDQkIHKBYiIDIBKRErI8gFCZ",
+      "score": 778.34,
+      "level": "medium"
+    },
+    {
+      "seed": 1709,
+      "suits": 2,
+      "greedy": false,
+      "work": 28438,
+      "moves": 124,
+      "path": "QRIRZxFjYUGVoAeRMBMBoABhKBURoAIBKBIxJBchdhoAJxFxGBMTMhQhZBRSFFFhEBMRgCCEhmoAJBMRgxhCKDIBYBYoYRZyURJZaBYhVsJSVjlRlxVycmBzcUJ2dodhlxacGVMiUxVhUxJSUjdSWTZxNTMhAiByUDA0BhRidUBxBBcCFCkaF7FCBDkFGRccdRAWBRkClhiRlylBJCBClRciFWgEgxhBgxI2WGgXSJSCRhSBFnQBRRBV",
+      "score": 780.78,
+      "level": "medium"
+    },
+    {
+      "seed": 1112,
+      "suits": 2,
+      "greedy": false,
+      "work": 31778,
+      "moves": 136,
+      "path": "cBCCKBKRFxYRFCoAIxYxWBhSg0dhhRSBhSgBOHoAKRQxYxhhljoAKRJhOBGREBkReRkzGSASoAAxQBQhdBQjVBaBlRcRJ1oAQBQSSRQBKRQhIyQRATAyAyJBIxAxBBBRNRAhBBNFcBclIGcilxaRVjUyBWlDlieSkUchYqdRiRkygiaBZyYBJiUoFXEEQTSHRxE0EhlBkBMGEDMSAzEDGRWZVxBzUDUxlbUcRRVCNXOSODNRNyE8UZYyYRkSRiMTMhEjNxMBZzcJg4N5",
+      "score": 783.35,
+      "level": "hard"
+    },
+    {
+      "seed": 543,
+      "suits": 2,
+      "greedy": false,
+      "work": 38924,
+      "moves": 168,
+      "path": "RRVCVxVBoAZyeDIRMhg0gxhBAxcxUxVhURhRoACBNBOJNBQDJBgrgBgBZBVhYjJjOBMBoAGBQhoAAxAxEhYhGBURURVxgSElMTBBEFEBGREBIYkikiKWKBKRKBJxZxNhOReUZ1ZRaBSCVBQiBRUhBRBhZBVBBRBhVhBRVxZyBRBhVhEIYSA5EDMaA3gCBTAxIBBhZBFhYhQBBhYRJhZBEBBhYhNhIBZRBhYRJhUxEBoAYhdhcIeRJyYihheDcBdBcBJEMBchdRFRlyksaRkilhCckhEpSWgVF2URRSBCcGVjFSAXAxQ0ZEkHlRgzGHUURWR0B3SBGEQxQhU5",
+      "score": 785.18,
+      "level": "hard"
+    },
+    {
+      "seed": 1882,
+      "suits": 2,
+      "greedy": false,
+      "work": 32536,
+      "moves": 130,
+      "path": "RxkBkBYBIBIRJhNBNxkxkhYilRMCMhQiORoAoAARGCWBCBGReRWRNxYhAyUiVhNDoAFBFCGRNBWRBRBFcRgxFSIRoAIBQhVBdBORaRYRCCmDoAcRgBkxOSNClVkkiTYxYSNhaSAyAxQzBBARAhMGBXIGITKCUsAmhUIBIBUlWSUyWBVBGGFSEiECkUOSlWYxaRFlUWlSeSdjdRZYchNxg4h1hRGHgYhhghQkhRhxlSVEQVcYdBQiQRQxYxBCICAzARQT",
+      "score": 788.79,
+      "level": "hard"
+    },
+    {
+      "seed": 362,
+      "suits": 2,
+      "greedy": false,
+      "work": 32410,
+      "moves": 125,
+      "path": "aRUhoAARGSEhGBARiSJSRRMhoAAyGBSBQxIxQhFCExhjhhJSdheRoAKRORlaExGBNHSYQDQxQBKRiShRJxcycRB1CBBhUMBxUzZylhGSkDWUURNXUYVBJRoAORBBJBJRYhchoAFxdiQxIyhhdiFxgyGJSRBBISJhBjIxgKghKBUhBaYKYygxYVhxOKMRcRZxMhNhMRVqUhAqUBWCOBc5dRcxcBIKZ8YhJjAsYEkiaRkDkFUBkRQSJCQzdM",
+      "score": 791.44,
+      "level": "hard"
+    },
+    {
+      "seed": 493,
+      "suits": 2,
+      "greedy": false,
+      "work": 34389,
+      "moves": 126,
+      "path": "YxchcRlhQBECcRlxoABRchMhgxoAAzBxMEQxMEIxNyMBFRgBoAJhMhOBUhCBgTAhMBAWMBYCgxoAUxFxF6IRKWcrJRRRFyJBMigxCBAYBBgChxBjBBgBJCIRIxIRQ1BCQjNHNxl3dikxoAAhaBWRhyhBSCR4VDUBdaJyU8VBUBURVhJTQlRxNMV0SBdIdSdSeRZRZ2aBZRBSIFYiZRYxZBFSE6UbGBKClCExGBQbmBkhmBOBkxE8lxB2ibks",
+      "score": 795.94,
+      "level": "hard"
+    },
+    {
+      "seed": 880,
+      "suits": 2,
+      "greedy": false,
+      "work": 36063,
+      "moves": 127,
+      "path": "URiRlyKBNhOBaCkxOSlDORoAIBNRWSmDFRZxoANiMRRhVhJhhRchZ2YxoAKBmBORlCUREyFChDeBeIoAIRNRhRiVRxk2oANhMWEHYSlhghhBiRghQiR4VxUTkRc6cReRN6eRWDUBgDWBNSA8cBcxeRaTNhYyYRkTZBRiQkJER1RhQRlENikxiRKFEhOBEyQVFGExARBCcFA2FyFRgRFSITIxKBQyBDAxCBBRCRUjRZUaJUKBmClRYCdiaDZSBT",
+      "score": 799.44,
+      "level": "hard"
+    },
+    {
+      "seed": 320,
+      "suits": 2,
+      "greedy": false,
+      "work": 39603,
+      "moves": 132,
+      "path": "QRQRRRghMBNxiRoAQBSBMBYBKBURNxUyMDMhgzWBlROUWCURZRVhSRYydhZCoAGRRRlCUSUhYhZBORliBRYDdhoASRQlkXmBgCGICTlEkRoAOBMBVBYhCSExUhUxYxRiSEdBZzdUdhJxoAhxKBkhYBZRdleBcxaFIzQhBiAmcBchJ0KRSRJCIBIxAokxGREkkUSSBBEGYSBnBBlDSVBBBRkGOXY3MYEBEhgrEBA4NaUcExNTgCh5SBhTgCKBgSmIgJUHUEEC",
+      "score": 804.58,
+      "level": "hard"
+    },
+    {
+      "seed": 1452,
+      "suits": 2,
+      "greedy": false,
+      "work": 43981,
+      "moves": 133,
+      "path": "QhNBMRNBOBMReBOBJyKBCBBRAxoANRdRFxFDMRaBBhBhAxBhECoANBMRURUTFGcRZxUyoAAhFBcxeUcxgxhhIyQCdBYCNiQ3QSgySESTSBoAJRUClRlYhRoACRBjNhYlJGQ3IxYhaDASICSBNJRqlCkhlRRzFDFRUTNSIyIRFWcTEkUXWBVxWRZ6JVMikylhOSE4FRAUAxIDCFEFkjlhCVcMh2mGhXeHcRITgrhbiRCcgBhhBhaFJrZ8hmYHlsaRWbYBEFYxQz",
+      "score": 813.06,
+      "level": "hard"
+    },
+    {
+      "seed": 1516,
+      "suits": 2,
+      "greedy": false,
+      "work": 48641,
+      "moves": 138,
+      "path": "dBcRARgRWBRScxeRRxgygRGBaBZBRhkikRgRhikRARoAFRJhaShxoACBFBJhJSExdRdCoAQxlBQjNioAdBoAJBkRYRZBdBZCYhYSY0EzYhaBGCARgkhSliOYlrlRI0SWRiRSQBQhRhSRaTNFNiNxOSYyNDNhAyCBYBBiNjIxIBMiKEYjIHksJRMhZSA3BiMINRIyUmRYWcJHUhWRRXFCFScSlxNyA5IBKRYiFoQSFDGRMZE6EBUKEhhUKEUXZYURVxdTRzcEV0cVeBCFOKib",
+      "score": 818.97,
+      "level": "hard"
+    },
+    {
+      "seed": 1837,
+      "suits": 2,
+      "greedy": false,
+      "work": 45714,
+      "moves": 120,
+      "path": "kBlhmBFxEBcScheBCDYCBDCRORg2NXUIGDFBgUiRcxNSoABRBpZ6YhBhc7ZyJyAhViRRYDVhoAIRNhISchUhWThRoAMRgRcRdFIRRWAhAhUHhhhBJDmBVyVxhSKCoAEBKRJxRhSFSVQRQxIxoARhlhURVxVzl2SRZDhRmClEmFhSdaJRJBKBJxZxYhlhYDYCaCNhGSgTYRFiGVCWcDMRQxQodCdjNiEyMTNcNBMBYHEDJJNB",
+      "score": 824.23,
+      "level": "hard"
+    },
+    {
+      "seed": 1784,
+      "suits": 2,
+      "greedy": false,
+      "work": 49459,
+      "moves": 128,
+      "path": "eRgRNRMRMhMhcxgxhBWSYRoAKRIzAxkClCliWRZTYBJhJBNFoAURkRlCmBlBkhEzYRchaSaBliWURUhBoANkORGRFjGTiRKRNxQhoAExMidhBxUhoAQxFBSCRqRRQBYLQxQhNCAxCBAkmCeRJ1cISTQhBJUClTeRcRdBchBzBBZCECFBEhUjhWSBExYYJmJBJxQhJEkhWXFYVBFxJRgShihBhhhRJBUjJ0NxNCJSMhY8MhUiI1JBJBBCBxFykHA4",
+      "score": 826.1,
+      "level": "hard"
+    },
+    {
+      "seed": 877,
+      "suits": 2,
+      "greedy": false,
+      "work": 51920,
+      "moves": 134,
+      "path": "VBYxdRkBlBhBBiQENCMhQzZDJSkhkhaRoANxNkMRZFlBaBoAYRBhcxkRARAUhhoAWSkjeBWBoAVzVCUxVhNiYlJGJ1khaBJiUxGRYUJTBhBBCREEZBhihRgSSBgyoAaTSRNBODFxNhIxNjY0MlNRhUAxcBhhSLZBBmBBECkVSTORQxRnVGRZQBRRQBBFFmEFFDJFMhkRIyUhdBcrh7hRhheMBmJ8hBUhcBeRFTFhFhQSFjARECEhYjBiIVYkIFkmOSkTKXkIIRUT",
+      "score": 826.82,
+      "level": "hard"
+    },
+    {
+      "seed": 851,
+      "suits": 2,
+      "greedy": false,
+      "work": 59941,
+      "moves": 153,
+      "path": "RRRxExYRJxoAQRUxUyMUNSMhQhoAIRUBJBIyQSYBFichhhCBoAKRQRaBQxIBRhlSlRJBkhoAJRRRRxghkxEBlBaRYhaRaDoAAhBxARCSEyEyGCYRaRZBJFKBKRSXQhVxFVgTEFaBNiFCEhGBEBFRZTkcOSMBNiMROReRkXlxlBiROCGXMRMBNhMhgjGBVjgygzhCYmgSeBcCRzNGgyhhhBhRhxl3FicRcBVxVBdSWKVDBTBxUEWCVxNyUxWRFRUyKWcmgsR1BFcWchF2cXchBIAhMDA0YCNkAzIDAkBBJEAxk5EHBo",
+      "score": 829.29,
+      "level": "hard"
+    },
+    {
+      "seed": 1862,
+      "suits": 2,
+      "greedy": false,
+      "work": 51669,
+      "moves": 125,
+      "path": "ZxYhciIUNBORYhaBZRQiNBFFEBkSeRNhoAUzBBSCByAhBhBRNkBxEBISoACBJhJSJhUjBCMRYTJkJhRiQxSVQiJDchUCUxoAZxZBSCJBkRECURhTgSASCBVklWU3mBlSlBeTF4lkKRoARRIRoAExFiRhRlURRRgBQxRREyGRKRFFFxQVBCBRkDOTMiE2FRdTcqMXOXE3MIIxNSNhhigxQycBhzCBcEhyaMhxgRgBMCMSMRYRFlZ5B3eIhp",
+      "score": 831.68,
+      "level": "hard"
+    },
+    {
+      "seed": 1457,
+      "suits": 2,
+      "greedy": false,
+      "work": 77706,
+      "moves": 192,
+      "path": "cBchYhkhJ0oAIxJxJxZRZxJxIxkxkBlRlxJRBxYhoAlRNRARQRBxciIzIRAioAUBdRdDiReEJxICcmcxchR0JBQyZBYhoAIRQBFCJnhxEhIBQiJyAhIRgiISdCghIBEiICEhKBQiJyghIRAiISAhJRdCEiJSEhIBQiJyAhIRYjdCJTEhIBQiJyAhIRYiUjdCIVUkFVUBVhURVBUhhCkRCRiRhRhxVxBRIFEnEBEBYTVhJRWRJRkioAkhaRZSYxlkcxZ1eYdheUBxiRhhJhchhxhRKCJnNjEhFkFRMROSEyGBFhNjkzQRSXZISJRhZBNkExNUQyMWORMRU4FXBRIBMZE5MaA4UJWRaUBLMpcxBSQMBBAxE6gJKJAaBRhaGKhM",
+      "score": 835.22,
+      "level": "hard"
+    },
+    {
+      "seed": 937,
+      "suits": 2,
+      "greedy": false,
+      "work": 60577,
+      "moves": 141,
+      "path": "aBaBaRYRhDSUJhJRIxYCghhhgxUyoABhExFSkRJhdhiRoAYxdhlRYiYxZTJTdhoABxBxYBMhMjghSRNBaRcDdBFxIWVBBTdiB0oARxcWNRYxgxCBBxQxlRkRkCaSkjk2GYIUdil5lBlRGbBTkMiSCMCBoACBiSSBMBcxdqMXaLBhBxBRMEMSORNicxViJxJhKRJxh7NyOBGKOBOBNRWEVyhWEyGBEBcEkRKREiExkVV4WbdYU6RRhBUyURUhNSUzR0RxNDVxQ0QBYDRxF2JjQxc4Z4",
+      "score": 836.3,
+      "level": "hard"
+    },
+    {
+      "seed": 35,
+      "suits": 2,
+      "greedy": false,
+      "work": 55798,
+      "moves": 124,
+      "path": "VBIRQCoARxeSdhmDgUghoAQRYxdhQhSBRhZFR2BxMiNhZCYBoAAhGRISE0FFFCFxEBJCVBMlByZBaRYxAxcEhRSBFhoACBBWCReRgiEBASQRMROTcYcBgDgBaBoASBZBBxB2EBE4YRRsQCMJUBBCBhEGNhQyNDc2FxcCUXZRlhOXmElRkhMBWTFXISIDMBk0KWgmmHg5KHYhJTIxJhJRBRgoFSWTUBJZVKZRghA1UCNWV3cYcBICF4eZ",
+      "score": 838.94,
+      "level": "hard"
+    },
+    {
+      "seed": 279,
+      "suits": 2,
+      "greedy": false,
+      "work": 58694,
+      "moves": 126,
+      "path": "QRFyFxeEQRcxIRJRZRFzFhGRKBYiRhJDUTURhRNSAxoACBNhYCcRcDgioAAhB2AheHdhJTYiQhNhMiEBkRkxoABhaCoAIBQBYRkxNCEyQSoARSARUDBmZ3FiQhQ0QBGTZFYRaBFkMVFpGBeIgbghhjhIhFgBhBghkjeBmBiTlEkRCRmClhlxdiNyE8UxVBBBgCkRkReDB0dlBxOTNxMROBeCU0VBWCUyY3WBGDWRiYIXKRJnEnIYIBYLEoKJ",
+      "score": 842.08,
+      "level": "hard"
+    },
+    {
+      "seed": 196,
+      "suits": 2,
+      "greedy": false,
+      "work": 65402,
+      "moves": 136,
+      "path": "WBVxUxciJDR0MSEDQRQBMBhCaRYRZRZxhhiRGToABRBmWCRRZHBhBRaDCBNRMhMhNROBQqAxFhoAIxIKQRFCVBchoAYRVhcxARBrAhJyRRgBoABhFxWBBhcylBEBGCExKBYxFhYTRhoAGRliEjFhGBhikRlRGRkikWkxeTVyVhJiEmI6kUKRMqIRJxAhJyEhcSAhkCWRUBlSaZNhU0BTQBNFE2NqMTdkeRc1dRdBZEN3g1eIVmh5hChlhRhhJhgRUSQhBBSTJDR0IRMW",
+      "score": 845.63,
+      "level": "hard"
+    },
+    {
+      "seed": 1281,
+      "suits": 2,
+      "greedy": false,
+      "work": 70186,
+      "moves": 144,
+      "path": "hxoABBCRQyNDkCJxoAEBQxaBmBNiMhdRByoABBAzExSSUhkzoAIxJyhBBBBBNCMTURVBoAFhNRgBhBgzExEkExcRczeBhSeCdRhzeEZyYBhlgRFSUFJVhBGBGBFRdUEBFhkBNkCZUMcReRKSEhFxcSdRBxICJxUiZ7BjBhIDEiMZURWBRRATUCdbZ2NhOBc3V8VxVxRSRzVCQ0dFQnSERhJpJBJRQiRxlCCSMMMhUhEzkTSTiVeBGEMUkWacJkY1lsOVYxJhYiYBkGiWGGgHmHg4OZkKCakr",
+      "score": 847.44,
+      "level": "hard"
+    },
+    {
+      "seed": 1714,
+      "suits": 2,
+      "greedy": false,
+      "work": 71683,
+      "moves": 136,
+      "path": "QBRRBicxoAmBoAAhMBMhMRAyAhCRBhBBNDBBkiFiMROBORiRMBoAUhUhhhaCNhNRVyhTmBaRU1oAJhIDI2EhVBKSghICoAFRUiVBVxVBWBlxkiARcjlRKTkWlxkRVxRTSSQBZBVDZCJVJhJRKBIRATkDBXIBkhkhchFSFhARGSEhkSYiGTEhkjaUYBYjQCGRYRaRZBaRSUWSdSRnRhQBhhGBQRRhhDGBgUeCdhlihzOROHk3iYkZhRiRgxdEdReRSXJ2cXdRchAlEHBY",
+      "score": 853.56,
+      "level": "hard"
+    },
+    {
+      "seed": 666,
+      "suits": 2,
+      "greedy": false,
+      "work": 72923,
+      "moves": 131,
+      "path": "YRYRdBgBhxhBkBAjoAJxI0NlMRUxVxoAExFiEjKEJRIRKBGCUyNUcxQxKBJBZTEhoABBGRGREBFReRIRoAQRoAghhBARRyZBgBhxhYFxFRlxkxlxiRhRdSc0kyWRljiRlylhlBmBkROYAxgRlJOCExOSQ5FCNBY1NGMRkSMhEkcTR2AxaRRhdHQCczcCdRchdRUkRzQhQRUTdTRxRxlxVIdTV0WRFYU5AWAxBhCBBRCBQICJYIZRZxF2ZxJxMhUiIDIBkB",
+      "score": 857.88,
+      "level": "hard"
+    },
+    {
+      "seed": 1749,
+      "suits": 2,
+      "greedy": false,
+      "work": 79024,
+      "moves": 139,
+      "path": "UhUhdhlhWRUBlSeRNxcydRhRgRV1hRODMBoAQBYBYDUxdRSRNCA2oAQhRjlCeRc1EhFBEhiROGNXgHSEJCEhEhJUgkJ1oAFxEhdCZxZzSTQTSRklkhBBA4AhCRYhoAYxdhdpY7aRZBYhkhlEBRIDJBlieRlylxCUBxl0CRAhYCBjAhgBmBgiaDgHFhFzKRoAECIxOCQhRnQBFBFRNbUBWBBcmBUMViJhkhcRNSg0iROMA8MBILNBlBICIzKBcpcCEBIaJRZaJBFqNDQnIIaLhs",
+      "score": 860.34,
+      "level": "hard"
+    },
+    {
+      "seed": 649,
+      "suits": 2,
+      "greedy": false,
+      "work": 76550,
+      "moves": 129,
+      "path": "KRJxORMhMBOROBQBUBYRhigxgxmEoAITWRlSlxcyAxkBoACBhiGRlyBCBjJRMhNxZzNToAFhZ1EkaRgRoAAhJCJ1QjIEoAAxFhFhMCVBUBWRSRJBYDeBdWeWdHBzeFaRVqYBdhdBdhcBFBGBEBJxYjZxR7JkIBEhGRURBXFCJBEhUaVxRRdBVyURBVCRZUBhBRcClTORg2BzCRkMkiGcSTdDQUQjQBZBSCQBhCCBQDSRiSCDgUgRgxWINYgRITKTOT",
+      "score": 863.24,
+      "level": "hard"
+    },
+    {
+      "seed": 1418,
+      "suits": 2,
+      "greedy": false,
+      "work": 79241,
+      "moves": 129,
+      "path": "ZBaBJBJxcyFxVBhSeCNToARRUSgBRhRzdEoABRVihhORIxQhQlQRSROSMhcRcxZEoABxASdChBNRlhhiOCORIBaUZSoAhRkxAhhzoAQxgRWBUyhSVmVjlRhxmEU0AxIBYqYxJsglJhJxKBKRUhBSZSYBBiARAhBRARBxFkFhGTFTUWIRUDNRNxUyRxNGQKMEMiNBQ1FaAUEFEBEhFBZFBmchdkJ1dGdTeBdhl1iSkHkhCXkIkxc2aRJhkikBICCbkc",
+      "score": 866.22,
+      "level": "hard"
+    },
+    {
+      "seed": 1200,
+      "suits": 2,
+      "greedy": false,
+      "work": 85732,
+      "moves": 138,
+      "path": "VBUxOChjghgBghkhlBUxVBBSWDlxlBlBhEBRCBUBBSCRBBdBcBoAZRBhBRgReBcBoAARNBVhFSYCoAciRxQCWRWFlSZRFhUVBDcCgWdRoAKBSBgTRTORORgBoAiTGREEGWE2GBEhExFhFxFxEhITknJKJRMhFTKSIUIxKRCUEEA1QLCMJxQhdBJBQSCBYCFiZDlnSUYRVjlYUZZUBkBCCRMBNxAxUFVElRSXUCJRJBlJYlaRCSNik0SbNFORWRcyZycTNzQ1OGeUJ1eGl3cI",
+      "score": 867.92,
+      "level": "hard"
+    },
+    {
+      "seed": 95,
+      "suits": 2,
+      "greedy": false,
+      "work": 83008,
+      "moves": 130,
+      "path": "ZxiRRxRhoAUBJRZBdhoAchkhoABhCBcBhycToAGRFFQWlylxVxE3oAJREhExARYxZBYSYhYzZxhBeCdVhzdleBdBhCWIgZiRhxZ1ZBBBkBlhRYdHcRQIFyFRGReSFBJTgRWMJxAqASCRBBcBNEAiMCBzCBAhUBlRUjhRmESXQCSBSRKTiVNHNxIxmGlhRoNCORg2N3mCORY4ebN5NRMRNBcZQzUyhSVDJSMmUzNTVkJXYkVoI1EsIBYJIRkbNlaXKRST",
+      "score": 869.65,
+      "level": "hard"
+    },
+    {
+      "seed": 280,
+      "suits": 2,
+      "greedy": false,
+      "work": 87986,
+      "moves": 130,
+      "path": "hhNhKBMhMhMBgiRxoAFBFxOBkxlhNSNRSSQxoAKBWBchoAWBiSOBcxEhcCcRhkhyCCoANhdhZXV4AhExAhSBYxoAdBc7eRVxdicxeBWDFRECFhFRhlYYMhYxZRZyYjYxcyFpRzZJYBaRhhmCkiSaQRARkDlBJHJBIyIBczFzEhlxKSYiIEgjKVJygTmImBJhKRIBUBAhWTRYhKQrVJQKhxdEZxMjEzURFRUSURdUkTlBJEArARAhQKA7BRAhFXMLAcEM",
+      "score": 874.68,
+      "level": "hard"
+    },
+    {
+      "seed": 1802,
+      "suits": 2,
+      "greedy": false,
+      "work": 94184,
+      "moves": 133,
+      "path": "RhQhSBQxIykxkxoAUSGTQBRRaBGBMRByUClUJhlBlhBiUFlRWSoAGBcRMRYBRheSFkEBoACRCTBmJhJBMBWBJhQSUBlFoAFRJBiRkCeBRiUSoAORQBSVQRYxJhEiYjEieBl3iSgzKYMlNGMhNRMhMRMBYxYRZYYkFkExIcFREBYJVphSUDYbYxZRYBQGYBAiJDBiELViBcARIBAiBBlIeYR8GRJyljcDNxMBcyNjdhcRdhhhgigyghCEgFgRgBYDJjY5BpYbNr",
+      "score": 878.84,
+      "level": "hard"
+    },
+    {
+      "seed": 1941,
+      "suits": 2,
+      "greedy": false,
+      "work": 97839,
+      "moves": 134,
+      "path": "gRBxJxBRBBCBSBORAxBBIBIxQhEyEBoAFRQBQxRRFRExYxZxFhGRaSQRoAeBURFSdBlxlSCRQCSBEhMRoAGBmBFhMhQxgzURUFoABxkxSRVBJxoAU0ARAqJMQSFFEBZBYhNlNCgxgRaFlhmEaCYhYxFhcRcxByARIDJxIxkxlBGSIBkTlBOVc1OIFzmGcUcycDgGVxcCF0gReFdheBCCUBWRUxVxZSdhZyZRRklCQzZFQqhZgBJMIRNrNiMTNxMhQ8ASEnNxV5JZ",
+      "score": 881.56,
+      "level": "hard"
+    },
+    {
+      "seed": 181,
+      "suits": 2,
+      "greedy": false,
+      "work": 93111,
+      "moves": 122,
+      "path": "RRQxZBNiMBQyQBNzUCCFVhcUUBVBFVcRJBJxMhMBJyJRJhhmhBgBhRoANxMhUBiRExoAZSEBgBA1oAKRliYzMkCRJVIydRlxhxoAcRkxkxliWRWRRRlzkRMToABiGRQBEDUxeBczGRGCYTFkMFMnORNhBlEyExA1FxGBKIEhhhhhkklxZxeSkTCDBBJEAhAxCRYMZxYBaReSFzc0cCcSIzRmSRJBQiQ0U2lWVndScCchAkEiJ5eK",
+      "score": 884.43,
+      "level": "hard"
+    },
+    {
+      "seed": 1601,
+      "suits": 2,
+      "greedy": false,
+      "work": 99753,
+      "moves": 129,
+      "path": "iRNBoAQRJBKRaRYxoAGRGCGRKBhEBhcxlGoAUxZBgBgBhBkBOCQzoANBlxoAKRcBeCVxcCVxJRdSeRcxIxIBKBaBcxFxcSdRJxIBMBNTMENRhUeBUrVyBZCRUKB7gCBzCUIMCBYBQhSIJBAiCRgMBxFyGSEhcmEBARMRORORhxhxZxVhUBUBhRWCJZV6EjFRMRGCMRZzVxZRlhGRlbkxWcaSmElBRihIZzMSQzNEkxeTR1QxRxJzAzNFSWkKkRcaB6",
+      "score": 886.12,
+      "level": "hard"
+    },
+    {
+      "seed": 1986,
+      "suits": 4,
+      "greedy": false,
+      "work": 605287,
+      "moves": 157,
+      "path": "gBkBaRhhKBGBIRIxJBFSoANROSMhNhiRSBRiRxhBOBgiSCoAVxWSWTKBKDJxkmkkUhJcWRVhNRNBNhJhkjlhkxiUCRgBhzlGgBiRoAORYxZREBExoAYxBhByATBBcDcBhRCFAhQiAhBBMSg2cGB3YSoAdRcohRgRcRaRcxeBchZBcRCBCBaRZRZSGCIaUkZSlRFrRRlilDGRFkGESERxARYGZxB2MBMhAhQBQ0EyURVBFSARcGV0RTBGYBZRRnQRcVZ3RhhKQ7VmVBURVilRCRIRQhJHEnQXFJIZcpKKibF6EhKCSJIRYZFbcq",
+      "score": 1027.34,
+      "level": "easy"
+    },
+    {
+      "seed": 2224,
+      "suits": 4,
+      "greedy": false,
+      "work": 621466,
+      "moves": 160,
+      "path": "YRdhchkhSRVBdBdhhxhhWBMBgyNjGCFReCNxg1ghUCUhWRNWMBSDQxRxlDhzlBGBkhoAVBBxUmAzEBEBFRGRYRNkoAUhoAYBNhcxhxcioAMhNyVxVxVBJyEhOBBxCSCRBiAhcBBScCdFVyBTAhgigxgBgBCDKIAhCRcEJDZCKYoAWBUjkhlMRqQxRRZbRRhSc0eRiblxkhSRBBN0B0ICUCSSYheKhoFRVxhSlCZYFxeCZyZTaUZRJlIRYmkVWRZRljZ0YxRyI3VhZSZBJhKReWVyJRIRJxF2QShyQhSTCSIyOcORFkJBYVQSIxMCAUFc",
+      "score": 1028.23,
+      "level": "easy"
+    },
+    {
+      "seed": 2000,
+      "suits": 4,
+      "greedy": false,
+      "work": 627401,
+      "moves": 155,
+      "path": "VBIRJhNxKBKBNRkxJRkhlRlBcheRcxBxCBmCCRCBeSZxBxBBYBZxEBYBYhZRlykBGRGRFBFhEBR0QBRhZCRTNSNxOBNhIyMTQxoABRBSdRdhoAZxZCRTciAxlxGRoASRkDEBaRaBURJRUWWEUiI0VzUDMFUBVhBSCROCeDUDQRWRoAcRdRcFeCcRWCYhZRh1hrgRCJoANBMhNhhhiaKSkBeVNxIxghQSOBgyKCiUgBJBMihhgxhxBzEDgRgBBVhhMRkBEFdTGRF3YTQCSBE0cYN0VJdVeSGZV3F0ISgicBIDEiATIDJBFD",
+      "score": 1031.4,
+      "level": "easy"
+    },
+    {
+      "seed": 1229,
+      "suits": 4,
+      "greedy": false,
+      "work": 671255,
+      "moves": 166,
+      "path": "aBYBNhcxWBWRkCEBcxcBMTOBIxWBUxdRVylBRSZCRjQxY0QxSRJBZxIRJhgRIxgxiReDoABhkBAioAaBFhkTlRKBNhdBJjKBkhoAFhMRNxBRUiVCUhSTQiZCNBoAaBFhFlSRVBZbFVEhUlFxFRoAExFRGRgRiSSBRxQUORQxVBUxIRJFIxEmMUOBdjNxBxCBGEBxkBSFYzIHQhMUOUNBaRCTZRlsglg0SBhCaKOENhkyGUYTNkEzMUNhBkASBSAyARIFIRAmI7IxcBIRcTdCByARhUYkgyFnhhODg0hRlUkTgUE5gxhBkSiRhhRlIUeShxcScxARkzNl",
+      "score": 1032.19,
+      "level": "easy"
+    },
+    {
+      "seed": 1113,
+      "suits": 4,
+      "greedy": false,
+      "work": 940436,
+      "moves": 246,
+      "path": "FRdRiReBeRSRQReRQBNBQiJzYxYxJReUUSUyVBVxVBNyUBE0FRFRFxFBgChBgRhhaCZRoAgBgyeBoAlRBzmBlYCCUJlRlxKRArcJlyKclBKRAqoABhAxBRCBBxIBgiSRKRoAgBgUgBYjYBZxGVFhUDFRCScSGTSRGROBI0JRYShhchRxJBOEYxUBlhgkaBBRFigRKEYiiRUBGBdhYRJiRxFBUhYSJhBhBRZRECgRmBGRcRRxFBgkaBBigBUBURZSGBIUCBdhgBRxghZBFkmBgRKBCBYkFhIUGRYRdhRxZBAhUCghhRFhJRaBFjIRURhhAiUBWCEBdRoAFCQDJBchJjcRNxczN0ORMBNIOCMhNBeUNxAxVBcBB0CBeEMBByMBUhMhQyQoRSMiAzBRhUODk0mCOEkyKSMiI7AhBBNLdCU0ZUBxYBdhlyCSkhkSMkaUlFVodSFzIIQYA4cjYIJjMoA4SSVCQlhElSWEhiRUFoU1",
+      "score": 1033.73,
+      "level": "easy"
+    },
+    {
+      "seed": 1325,
+      "suits": 4,
+      "greedy": false,
+      "work": 641152,
+      "moves": 154,
+      "path": "UBcRMBcBNhQxgRURJRKRIxghaChzgBSBhiaDZxliaTZBUyRiUhSRoAUxlxAxBBSSBCAiVxBBAxBxBRBRlWmBkBGRoAURUnoAJRQhQxFBEiEBEhFCGBFRZRRkSTFBEhk0oANBNFlBmBiSghgBIUhBlEKBE1MWQWVhJyIRoAEiQRZBYhYWYRlhKUlFGRVyQRJBFnUhZaNhU7VBNcNRNhNykxNTOTUzNkUxNSUyhRhBJBdEKBeBeTdRcRVyl2SUdJchkkhxKFdDcEeRcheBaEKBhkYWGISTMTlkgoFDKYAlAhBhBDAhloQm",
+      "score": 1033.75,
+      "level": "easy"
+    },
+    {
+      "seed": 1309,
+      "suits": 4,
+      "greedy": false,
+      "work": 802717,
+      "moves": 199,
+      "path": "RRIRMhYxNSZRdhYiZRhhdBNBgxdBhRhxoAlhlhAxBhhhAxAhghCBCBoAlxkBmBWRNhOSMRNiJhJxYlMBRhgBMRQBk0KGoAlhlxCCVxBhARdDcSZxhyhhYCgFeCKRJhdhKDIRoAJxIxBhoAJhJBJRJRZSEBNhZFZRZTBSBnQFQhORBGiRYIGBFlNhOBSHA5dBZxUYUBFZYHkxkCaRFhAbEMEBEBMRGCkylxBxEBGRFhARECKRhqUrBSEBgxgRgiQhhDhSiRSUWCKBQjZMBBkGJjlhEhBmMhRiMCcRIBZCdhFhKRAjRycDRxSBQRQxCDSRcSIDMhQxJBEjUSWRORUBWSUBFSkVWUUyE1URkVWRUxcxcRUxgzcieBZxkRgTKFYRdiQRYIZBBphIQJ",
+      "score": 1034.62,
+      "level": "easy"
+    },
+    {
+      "seed": 1568,
+      "suits": 4,
+      "greedy": false,
+      "work": 751347,
+      "moves": 182,
+      "path": "ORCReRcBgBeRGBFRZRoAWRWTZRZRYRaRYRJhJBKRghKCKRJhiUoACRAhCBAyaRBhoAIxKCJxARAhaBZTBhkBmDlVkniToAFxOBcSVxWJhbhxoAgRCBWBVsCRASUCNBUxkyUhVhVxlxl0BykBkRlSARkBlhVilRkhciVxGRcWdhlhdRhxOFeTZxE5YTkTiZhhgBdShxlpiRiRCCOJSBkCIBghCBJBCSiRQhgLkBmCCBSRiRRxRRBLMDNRMBYJMBNxNRQ7FIExhSGBFCFRlCFxGSExcTlyGUUTWRORFUU4lWcEEBRxhRZyZBdCdhOYRiSCQxRhSBRxZzl4eBdRJxJBUiNBdSWJJ1JhhqRjYEAlCFeF",
+      "score": 1035.26,
+      "level": "easy"
+    },
+    {
+      "seed": 2359,
+      "suits": 4,
+      "greedy": false,
+      "work": 652652,
+      "moves": 151,
+      "path": "GRQRJBIRWRJRchhxciSSeRNxVChRgxBhCBCReCSCRRdBNyRSSRNBOBMRORE0CBEBoAFRFRhhYSEzg0EhgUhBZBaRkCaBaRYxVhoAgBOBOVoARSQCNBRSCTNjQxZEFhZCZCFhJBQVCCIBIxUTJhIRJxIRJRk6FRIRkkoAcRchVxUxdSkxcxdhlhkElxlRkRlBOUNLoAYxIxkhkUkBZRRRdBZCKDJFWTVBgjNyiRWSJTUmBREFEyBGIGEhYRAbATkCBTGTASAxU2lXV4NWIRUZUBVhNkURhRWCAxMDg0SGhngyMK",
+      "score": 1036.75,
+      "level": "easy"
+    },
+    {
+      "seed": 917,
+      "suits": 4,
+      "greedy": false,
+      "work": 757673,
+      "moves": 180,
+      "path": "QhQBORiRJCgRJRQzRxhBghJyRyZxJBKBaRKRYhBioAOBNDNReROBoAMBMBZRNBaBhiEBeCcCh0CCoACBQBoAgSgBgjaRkCBUiRcBcxhxeJeRV0UBclVhdRdhFzEhQhlDQEExQxSEGBFhVhhRUCkBeTFxILEhGBOBExoAOBOSNieCORMRBhAbBBEMkBBiCRl0ljBhBRExFBgSiSVCWRFSgRmFhGmBeUhxZBIRJRJhCBIxMCgxGCQhcRJBhyCCVhMBUhcyBxMCExcRByZBEBgSRhJRKBSBQolFkRkBIJkhlRlxWTVxlUVFWBQslBZRUCWRUBURWRhzFCNBYGZBBnYac0lCZ0dFZxRodjZENEQR",
+      "score": 1036.78,
+      "level": "easy"
+    },
+    {
+      "seed": 774,
+      "suits": 4,
+      "greedy": false,
+      "work": 684086,
+      "moves": 158,
+      "path": "cxJhSRhxQhKSCBaCCRaRWRUxZxVxGBFxBRAxBxEBIRGCKBZBRiSBGRUhZTRRdmdBdhNyQxJiNCMRkhcTMhmCkUNxQykxkRASlBWRkCaSRhiShhWDVBoAghNxdCoAgxoAQBZRRRFBkRZRBhiRBBhDdCcBhxaCJhKBQCQloAUxVBdBeRJxJXICJhghCDBikSoAUBUqMhlxkhKRFRgxQRBBgoSCBBASOCkSNBKYhlmJCRMBg7YlNhFoMSIVMhNxgxKBgihRZaiRYUZDVmlyBDiRGEkTeUdhcRExQ6FjgUlHWERaZESFUMNcA8WBUhgq",
+      "score": 1037.46,
+      "level": "easy"
+    },
+    {
+      "seed": 432,
+      "suits": 4,
+      "greedy": false,
+      "work": 655206,
+      "moves": 150,
+      "path": "WBdRRRRxFxCRFBFxNxCRZxFhFxgyaCaBBhQCIBg0hBGBZCkTZxlxWRkiWSWBVBljAhCTBBMENCBVMBeBNxgyhCoAJxIRJTQBNBNzMRORgxghKSKBJBIxQiQVlDdEoAJBISEjGWARk3CBARCRUBlioAZToAQhhBgxOCNhARQyOaoAYReRYBaRZxZBkzlqhhhigBaDg0lhiRdikSeRcxJxICdSIxJTWGWRhVckWFF0BlECcWh2OBOVc3F3kUISkTeZSBQhdhcBhiURRxEENMRYZIVoRaRxZ6QxVqY7CYAhSRKU",
+      "score": 1037.59,
+      "level": "easy"
+    },
+    {
+      "seed": 2626,
+      "suits": 4,
+      "greedy": false,
+      "work": 629193,
+      "moves": 143,
+      "path": "lRRhJBIBaSYxdhchcxRSlDZyR0oAgxgBhxGBExEBEBUhBUgCKCJhJxIxRxUmJHoARhFBgRJBhDYSoAIBYhUxICYyYhZxVBWRVhVhFRFjJhWSUhWRaRFRFhAUdRBhEEoABRhxBYgRWcBRhxCBAhmFARNReDoARxaRlSdiJxeSNxEheScSNyMiYzhhOEaHlkiXSBSRGUMiMSOBNiRhJEMhkRSFARNBAhMBNBg3JjNYc0JxYklhZDlhJlEhFhkBlhGSMUFFkSFzcYV6RaISBBUMdcdRdBRSFa",
+      "score": 1037.66,
+      "level": "easy"
+    },
+    {
+      "seed": 2262,
+      "suits": 4,
+      "greedy": false,
+      "work": 855780,
+      "moves": 202,
+      "path": "RhRxhBgBOBYiMRaBMBaRRiYDlikhcCMRdBSSUhYzdhcxlCgziRCCkCeBlxURiUKBUhoAgxgxNmExQhQzEBGRFSFRFBGBNJoAhBgRUxYhVBdRWDRToAgxgjAhQhQZcRcRF8BBIBEikRGCWBFRIXJSKSZxZWoAYhYhkxoASBlBKBkzmBUhKElRllJBJhcBICKBdhJxOEA0IxKRAhICQxJBAjYIglAZBRhnBiMFI1diJzRhkhNBYxKRBhMBN0BxkhA0QxdBcEeTCUJxaRNhMEYBRhlBchk0lzN0KRRxBBA0QxdBcEMBN0A1RxFZcFghCIARgJUYdTZxhheBZzhjCKEKYcgWAbBhFrUDVhBUBRARBRRSFBZBMVOBNCMiUzWBNUNBNRUqUxFFRbWBeDNBSSia",
+      "score": 1039.1,
+      "level": "easy"
+    },
+    {
+      "seed": 2169,
+      "suits": 4,
+      "greedy": false,
+      "work": 706223,
+      "moves": 160,
+      "path": "QRZBYRKBIBYRgiMRhxAylxaRlilhhxhxiRODMhAxUhUBWRMSURVhJlIREhNRNhcicRcyeBWBRRQRURQxQhdRoABBWBUhBxBRRTZRBBMBByoAAxCBeBhzJxhxJSGBIxGSMSNyQBhBoAeReEgVhxGFJBlCoAOBgsOBMCJimBIyEhFREzeBFyFSIRNVU5UhBTZyoAgxWHeDQRVkBBhLRzAxEiEBFheVBhARcEFyGCFRCEEBZxFhlmQBGBRyNBZxkyOEGBYhkBMpaRGRlTYmlBkBlxmBJYRyaReWdhl3YiaDWIUzdbIyN1dmV8dhhcBkdhaM",
+      "score": 1039.29,
+      "level": "easy"
+    },
+    {
+      "seed": 884,
+      "suits": 4,
+      "greedy": false,
+      "work": 709293,
+      "moves": 157,
+      "path": "hhWBZSNRRRBRRhSBRhBhEBmBkxGBCSARIBBiMSMhAhEEFxUREyMTMBU1liVBUxdRoAmBlhlxFhmBFTFxhyKRJhICJxIRckV0oAcRlxNhcVmBSBKBKVIRQRRRdRdBlFcheBeRKRchoAoAARGSdhZyoAIBASQhcBZCcSVxAyZSGWEhJzVzcIRzdUFBEnUlJBNDl2WRURlSSTcWhxSBhyaBYxZxgxhxhxghhhhBaCaCJhNhNCgkaEYRIUYjJjgldlaJZxZRhqCIMBUzg5k2MHiRaKVhUyI1g7hShBApgBhhNrF0FXBUkSARIJkScW",
+      "score": 1041.06,
+      "level": "easy"
+    },
+    {
+      "seed": 897,
+      "suits": 4,
+      "greedy": false,
+      "work": 734902,
+      "moves": 163,
+      "path": "RxBBRyBBYBYRASlxCRBxhxOBNRoAURUCoAURVBUBVBWBlROSOBNxlTlikxlxoAOSMhBxYBhhgxUROShShBhigxoAQxQyVBWCQSJRgjSRRhdhFzkClSoAGBBRCCFyQRCRBDMDgDcDZxJhghJVKBJBKBAjFiEBUVkRlBmClRYCaSJkFBYWZFljgkBiiRgBWDBVWJCWeBKFKRGSIxIRJxEjAhYCFhkTaVaRVilcdXcxU3ZTdSZxYRNnE1ExcxcRByEiGRcUJzEkcVR2eIlxeCdReRRRJHN4Q4ObSUdJMRFWY3l0MXeDchF3VqRagjSBJEaKQlQhcn",
+      "score": 1041.37,
+      "level": "easy"
+    },
+    {
+      "seed": 2064,
+      "suits": 4,
+      "greedy": false,
+      "work": 1038676,
+      "moves": 249,
+      "path": "ghAxCRARQhQxQBdBlyVhlRCSBRBRhRECQiFBYSFDZBZxhhoAlhlSlBFhFxkRNhgxUzhBoAYREykRgxOEOFMROReRNxOBNhoAgRhKVBoAIxWRKSUhRRJSIylUoAEhcRRxVBkxlBkBSSl0WZUxk5WSVBUxNUgxSCQSUVRRNBUxBRQGlCWRGYkzRSdUAVUBVjllCREFkRVClRZVSSaThDGRaBRjFBVFURNaEymEGRWaBWEBFygUQFV2OUgxGFJSEhgWmESRJyVClRRxSRFGgUEzeRGBkSWRFSciSRUSODmBlRhRGSQVJyhEmCGVVBgSRRFxSEFBkVSRFFgzeRciUxgRWBOBlSUhgxSVhBJRaDORaRiTGBUSRRODFhFBJygzgRWBciYhRRA1hBNFMTGEURIRKSSFRRZBZxFyIRYhFhISgFKRJBJhIxKBeBA3cBdhcxQyBCByZ2aCNxdschdRcxMTOBMBUCmDGTMRl2QSiWOBgCEFmHeXgs",
+      "score": 1041.52,
+      "level": "easy"
+    },
+    {
+      "seed": 254,
+      "suits": 4,
+      "greedy": false,
+      "work": 744486,
+      "moves": 165,
+      "path": "JxMhNBghgxIzYxhhhRJREhFxEBASJiJREDBUExQSkRmBlhOBRhBBIxkhBhCRgCBTOCNDMCNBoAVxUbUBKBUhWRoAExYhErNSkxMSiRNBNBhBaBYBZBZTBSkjYxYhYxJlAiBiUHWRCXYIoANhAxQxQDoAGRFRQRYxlBoARxJBIBJBAiYhQ1RhBBQCQlkhlxEhkYVBFbGBOWFhGCWRFRSBYSRhSBdBIxeBcRdRSBFTcRchdBNFNxgxNSSGBCArkhSSExgXeCEHNBchcxcRISMhcxcheBB3gEeIhhhxBkhhY5RheBhSlCiSGCgzFRkKlhVoRiVyZcdiBq",
+      "score": 1041.59,
+      "level": "easy"
+    },
+    {
+      "seed": 2299,
+      "suits": 4,
+      "greedy": false,
+      "work": 845233,
+      "moves": 192,
+      "path": "cBMRRxQBQxgxhBGChjhxFxFxFxJxkRRiSBKBkhmBJyCCCRFCFRUSkSWRmCWRVxZyWRZURSZBGSaRKRiSgUaBhiJhoAUxoAeBlxlDKRExoARhJhlxkyciSUl1QhQhOTNCOSORNCNxORExYRZyaRhhoAExFCE0oASBQjJEQ2kxaRVhQSNTdRARF0BxcGdqBJBBBhJhhhNBeSAxAxdjBhJhkhJ1aRJhgBSCdEcih0KCZHdlhzOCEiAReEQWIyQBMiAxZ2NBFGExQ2dmhUNGMRUSIyWCQHCGBBFCEhQiQBICJBMShGhyEiByY3VheEdRN3YSdochgmhxWEdScxeBCBdhSGFSlhORlzkhcjQRmCKTgikEKTAkV1WRVxFxaCVihSV2",
+      "score": 1041.62,
+      "level": "easy"
+    },
+    {
+      "seed": 2099,
+      "suits": 4,
+      "greedy": false,
+      "work": 975374,
+      "moves": 223,
+      "path": "eBNxMRYxYhAhUBhSkhkhlxYhVzBigBSBlBSClBGSFRQSRRoAaDQhQhaRYhFBGTFhGBc2UxFRcRcRUSdRhxoAZSgxUTgThRgChiIxoAYxhhYzQRhhhxFyIReCJyoAQxQBRRUiBSEBIShRJRgiF5JzGBGDccJBKRJCIxJRIRJxIxJBkyKRoAEBFRBiBidRSBRUBDCRQDBEUERUCFARBBQBlBkBQBlCGRIRJxkiklkSWUUikkCRZyQBlBGTATIDEjURBUQBJBAhgHmDGRAXQCFHIRAhEBkRSXVFWBSFlHGRQXVBlRVkWSdTlyiVhBhzOBlFOSIykiOUNiRkNDk0OVNxBBIyYBl1AiMENodkOROBNhB0ORORGHNhU0UBhZaCWahmRUMEUVZWUBdEU1R0FVRhQCAzU1ITJhckeBZyk7eYN7A0cMcheTeBGDcxh1Mlcn",
+      "score": 1043.54,
+      "level": "easy"
+    },
+    {
+      "seed": 1689,
+      "suits": 4,
+      "greedy": false,
+      "work": 717346,
+      "moves": 153,
+      "path": "aBgilRaRaBCBBhBxEBQRUyQxRxcThDeBR0WBeFCBWRBRBhBBdRYDBjljkBkRkBKTIRUhdRISJxJhoAcBNBchNhOCMBMhNRlhSSQhSRMhFxEzGUFCFhGReRN0GRoASRJBJBICKBAjoAKBgyiSgjaRhxhnoAghhBhxaBZYoAEBURSBQCVJR6WBFCOBSGcbgFcRVxFbVBMhUxUBFRAacxaBYSISQhdBdiMUdRc0lxmBGXARGCkYlzkClBICkhSSlDaTaBBlMFMhE4SDCWYGhmmGiXCHh4gROJhRKKZZARUsgLBckXcMFp",
+      "score": 1043.95,
+      "level": "easy"
+    },
+    {
+      "seed": 1673,
+      "suits": 4,
+      "greedy": false,
+      "work": 754617,
+      "moves": 162,
+      "path": "KRGRFBVBURWRBhWRiReBgChROBQzYioAYxNGNBNBNRcxdRdRJRNSIzIxJRIxYxJxYhYxBhZSBiARYSBhECBDBhchoAmBIBchcRZxdiVxWFUTZSoAZxFhFUoAJxUhaRRRoAExcRJxghWBZRNiMhQhQBRRQFOREySGQRlDOTmElhmBJRVjQkRRBWgRgXQRghhBgReDcBeRcRZzNhAyUDh0WBWSZSeUloOTMBUCBXI5BxECFxRyFHMaQ3BEQzCRGMGBcSGUcSRxEDkVFWFREBUBCVlaKRUqkCmBlBlRkRlxFykBYIdXCLVoQRZaJqJxIRgbeBWK",
+      "score": 1044.11,
+      "level": "easy"
+    },
+    {
+      "seed": 206,
+      "suits": 4,
+      "greedy": false,
+      "work": 847637,
+      "moves": 182,
+      "path": "FxZBhxhhFhIRVBMRlBORMhNhMhAxBhARBRBBoAhBgxeRBxCBgCWBUhhCWBVhVxoAlRkCkSdhFzNBOUUSAjUBcGlVkxOReRcxNxcyeRchV1lRiRghKFoAg2BRBmQBdBBSeVVzeEBydRl1ZXgEKBKBJCKSclOGaRlzMhU3OYoAZRNhdhZToAcBRxlBaRYiZClBKTYjaRZBaRFxGREhGTGCQRGSEhFhGREBQhIXJxRzElQRQiIxEhEyURJSdTJxlTSRiSEhhBQSBBBxQCQDRxFCQUVzVDFUQVdIV2FVgRhyh0CGBRlSUJQIRRRxlEQ1BIQJZBFxQyeWlniXhRZXl5OZMhUpdZJrkrORkyWcJcZbUxA5",
+      "score": 1045.7,
+      "level": "easy"
+    },
+    {
+      "seed": 1816,
+      "suits": 4,
+      "greedy": false,
+      "work": 734956,
+      "moves": 152,
+      "path": "ghdRoANhcxeRchOCcxWBViBxAhcSBhBxcBNyAyMDUxQhFDciNyMRORQ0QhSBFBGRFxURSRUhoAOTUxoAkUkxkRkBQRoAARQBRxlBSSATAxRxBEdjJxARKBJBZEYBJyZBdDlEGVaVYRZBlrYMkhaRkCkBoARRZRdBFxeCBhCBeBFxFhBCgVkBkhEMFxghGBFBVxlRGRgyFxSDFRRSRkgUmBNUgyWEh2WCeYh0mINyJDJxIycjKUEkJVIRUmFRIXIyJxJhUkRzdZNlZ5NCU6JVKRgohhgxhRCMUHkFURaCI5NqhDFI",
+      "score": 1046.54,
+      "level": "easy"
+    },
+    {
+      "seed": 2060,
+      "suits": 4,
+      "greedy": false,
+      "work": 1041214,
+      "moves": 231,
+      "path": "WRUxBRGRiRCBEBYRFSFRZRRRZxJhRRZSFRhShxQxJxhBKBEhISKBJxRyBxAxBhARAxkikyYBYxkxlxgRmBViVxZyRhhDVhCBYClhCSYBJighmCaSJhAhQDJBgiSBOElCiVaBJiQiBDZRYBJiUBklaSRjBCgBKFkiaTQxRhBBYBhlSBBBkDKSghSBNRdCoAeRVxeTCRATEiYhMhYFhiCFg0cBcioAAhBRUCUiVxBScCVzBSc0cBeReBdhlilxkzoAUxNScxcSeBeBdRJxEjFRYTMYZxFslhcRoAJBhRhxNxoAlxORgxmCJxJHKEMiJlCRIBAiMGNhBmAxQIBZMCczNEgzN0NxlxNxJyMhOBYGliBFkiWaViVhJSWHUylZOSAxEBUcQbNBUxURcidRhzSSATICKBRRRhSCZEY4UzZxYxBiYVEpgZmEKZEKkaQ0BKgmGLgRhxQaghMkJ7",
+      "score": 1046.78,
+      "level": "easy"
+    },
+    {
+      "seed": 11,
+      "suits": 4,
+      "greedy": false,
+      "work": 738267,
+      "moves": 152,
+      "path": "SBJBJxVxUxlRCRYBCSKRMiMBYxExFBFxByYBaRFhFxGBITWCIxaCAyRjQRAhhmhBgBhhkhlRVigxQBVBkzlRlRkBkxSSoAaRYSoAgBlxiRgBEBlldiNRIRdhczdhF0MUJBJjGFcVdCeRhFcheBoAgScxcRZxYERhmBoAQRQHOSSRQyA4QhhBiRMrFSOVQxGRmIaRVjB1ARZEYxAzCRdleRoAVxBRkBSRSUBClbCCZRYMWCURNRUiFiNTE0OWOCWFE4dRdhNpMRNyJjI7Z6crKBMsNxhqGBk3NYWJdih8hRZSRShY",
+      "score": 1046.93,
+      "level": "easy"
+    },
+    {
+      "seed": 1627,
+      "suits": 4,
+      "greedy": false,
+      "work": 956710,
+      "moves": 206,
+      "path": "KRJxlylBlhZCFhlxFxIRKRIRaSYhZxNxMBNBhBYhUBhhVhNhgRORgBMBUxgxVxeCVxcTRxeUFDlVeRdhVldRoAaRQRhBYVYyoAFhYCFGJBRoQ3chhxhiSBQRUxWRKSKTQhghSBZaVLaBRcGCEBAjRhlDkTNRNqoAmClhhiiRgjkioAIBiRGBGBEkWBURUBoARhRhFBYSJhRiQzYEMUlhlSGYchFRGRFxYiaCBkBRNxNBExMSNBEygTlBhBVCZWacCRNjEzUYkBlpJhNTAhE4UTYBJhFTkTVCAhWRNYEzUYNTIBUzYhlRacVhNTE4KRYRAhBhAxBBIyEBASMLczB8lhCReSNzcUcxYBdRAiYBASBBBhJDAhAxkiARCREDkRQlZBBEGVQXFZRiOSJJKBlnhSSLVCZJ",
+      "score": 1047.37,
+      "level": "easy"
+    },
+    {
+      "seed": 2062,
+      "suits": 4,
+      "greedy": false,
+      "work": 932527,
+      "moves": 198,
+      "path": "gxgBQhghMSSBgSASUBWBcxVxBSmBQBlBWTUhlUNylxkhByaBCBaRZRGCYRARMBYxNihkNxQBJyQhoAUxMCoARxQBEhBioAAUARQBcxRxFHFhQXlBlRlRoAkBkBNhcxFxEsVBBzBTEBGRkRGSEhFxkSeRoAcRhxhRhxNxGSGDcahUcBdlYTcRcyU1gRJxVBIRFDkSeScBchECcRdhN1U2VxRVRhQhdhRxNJOBWGRZAzkDNEMBkBNBSVeWkFKTKSYhlhCRIBExJRAhYBJhMRVBkhRxExJxNRCRYhCCVBeBdRlRVhKRQxVBlBNRiRSBUxlBghgCJyKBJSIRIxaRJhUSIBaCliYTJheSBxQBRhdhBGYGhrCLMhY8ZxYFhsaGSGJxmFkBEFGRl2h1",
+      "score": 1047.94,
+      "level": "easy"
+    },
+    {
+      "seed": 71,
+      "suits": 4,
+      "greedy": false,
+      "work": 841193,
+      "moves": 174,
+      "path": "CBJhSBkhZCBRmBkBlRYRBiAhQDOREyZDMDZBdhORAnaCAxNiORSREBRkdBFhoAEBGBeBKBEhWRYhoAUzQRVBVxVxCBAioAUxCSUBEBBSQxSRRyQBGSoAYhZRZxgBYFeCdjRxoAVhVyWThBCBExIRKSIBICMCMhMBgxNTgzNHMhUjNBYRBhlSSWlqVCkxKVEBkbacSSJBJndhkzkheVchdRcBFhcRQhN0gSgkYxiRVhdUNxkhGRcxmBZxVkNRiRIRcxJjGBkRVxNRgyYjhiFiMSgxKEMhhFgxSHlHgIaYhhlqhxZ7KEQnhER1SRQhCYcFJqAmYKJHArI8JhJBJRKRRYFTkrJs",
+      "score": 1048.29,
+      "level": "easy"
+    },
+    {
+      "seed": 1342,
+      "suits": 4,
+      "greedy": false,
+      "work": 1140960,
+      "moves": 252,
+      "path": "KRKBCBNBAxBhFBARQzGCIxcBeRchJSBSKBRRYCZRdRZRaRFhEBgkSBiTeRhxghNRgxhRGBRRIRoAcBcxlBGBKRgihBGSCCJ3cXFhgiGGh2RhKCSRaRgSZxeHmBEilhAyZBhBhhISh2RhSRcmkhGCMCNyJBZBcShyKGaBciSBSRiRh3GClxkxcxdhNhNxISZxaRgieRdBlBlhaCBioAIBMhchdmAiEhVhFyhhgSkReCUhlyWUoAWRNxQxoAQSSBZRIRRSFEhRaBQldBhyZMKFoARhQ8iReBeEKBUhdiMhUxhRNzUzSBdTFBISQhlBViWRZTRhJxEihBWSSBISliEicRlBZSNiaTVjNRkzlxVxRRNGORMhNxMRkSOBkSk2aWMncycRMSl6mBkymBCRARcKlSlxJ3mBKBeHchJzIxczg3KCWFVyUhQmWShZVsVxVBOXKJkpUxNkI6JSgsSBZUFBFyRxExFSCaEEGBmKFhcRdTcCEzMEB8ULdcYB",
+      "score": 1048.85,
+      "level": "easy"
+    },
+    {
+      "seed": 1657,
+      "suits": 4,
+      "greedy": false,
+      "work": 1163318,
+      "moves": 258,
+      "path": "eBAxkxFxlhIBFhJhURFiIxIBKRUhAjUhUBhChBEBghhRAjghYzZTYhaBhhGBARoABheBdReRFRchoABhBhcBlhORdRoAJxYhZyGRFhoAWRoANxkzKBJBISWRUhBReSBxCBBSKCIxEzllmCMXIBKBeBchJ0BxIBI0YFYxkxUiGYURZRYiAmkJKcghOSg1IxSCUiFSAZUDdRGBUUYRdXZRdRcRZxkTaBeBaRlyJiOBAjNpaciRVhcCJzARcjmBZxBRlseRUBZ8BhcMJTMhMBNRIBlRYxWVExN2MBNScGMBNhMBNxNRVzgBc0NhCBklJhJUUxYxZRNiUxYxZRgBaRQhNRSBBBJhUllxaRJldRQBMkY1VxlRJkMleRY0J1ORUhBBgBJRdlNzSBczBBgBkxghQhSBCBg5CBVBKBIBRSlxQBhBaVdhCBklWSJVkiQBhBaRJiV1SBeSdTBBZyVjgBBTQDVDNZQUA5dCRzRxQxSRGXlqhyGCCReGgJgBgxA7ghghkiUp",
+      "score": 1048.97,
+      "level": "easy"
+    },
+    {
+      "seed": 1317,
+      "suits": 4,
+      "greedy": false,
+      "work": 969545,
+      "moves": 202,
+      "path": "BRCBCBmBCRBhBxEBFRlSlBQiQhEhAhEBaSMRoAOBMRMhOBNxkxlzQxkhSRCBQBRhYSZBYRYBaRKSMDgEUhUCFDGSEyQzApFhATdTMFcBYxIZUDVxNhBzBRkyCVEpYBFjJpdTMSeRQxWTFCARgBhRBRhxgBoAEhoAGRGBhygxgRiRiRARSBBBAxYxaBVhRSSSVDFRWCFRUyMUUyFUMTU1UBUxWRCRKRiUN3UBhRSDVBFTQRURVClEGRlToAVkJRJichKTcnoAkBSRNRQRQ0QiJDJoghOFQjNBORKTIyYpaUkxaTZRZJJqlnQpKaGRaXJhkolzRhkheUlJeSR5JKgmdqcxKXmKcyeCKBUhJyKRdDEhEBFxCDICBzBxdGNzQ2OHOSeUg7mIabWClcaReBOb",
+      "score": 1049.9,
+      "level": "medium"
+    },
+    {
+      "seed": 1666,
+      "suits": 4,
+      "greedy": false,
+      "work": 978001,
+      "moves": 204,
+      "path": "RhUBQBRheRkCJBGRJhIxEhdhISdhkiFjkRVhWBGCURNSgTVzJzlRKRlCMhgxhBATiRmBCSAxAxoASRQxoAKRCRVBCBOBAhaBCRaRZ0BBNiUxYTdlWBZXFlEzYWcBcSU1oAlhORCBCRNKOBNxR7QhSVQBQRNBORYCYRaBYRJyISOBIxYhYBkVcDaRdkoACBAjAxIEoAJhcxlxQhcilBOShhUxiSSBVBBRgSWChjNTVlliOSA2BBNGGDEBGHExEhMhhbGCExARcBNxlyU7FRaSdicRVxkSNbaSY5VrZREyFhgUhiOCZ3BhMJE0URcnNUExcRB5MBYxUBFhcZZxJ3FpUTNRARk1iVaJlmSWknZGeXJokoQmSSZIQZhKiRhxWBOVhClbCRJ2doV7kyScebkyNEZI",
+      "score": 1049.96,
+      "level": "medium"
+    },
+    {
+      "seed": 2698,
+      "suits": 4,
+      "greedy": false,
+      "work": 778395,
+      "moves": 155,
+      "path": "JRUiUxlRFRFxhxlhgxkhghkhmBOTgSOBNRRRSBRRQRZCBhBRQzAxAhaSCBYBZBYxcxdRdhRxdCcBcRGCFzYRFiEBMRNhoAaRhhiShxhBeCoABxdCkBWRmFFBoARxSGRiURU0VxUiVCJCAhNFUBoAYhoAKBJiJihieBZ3BhY0UBYBZ0NVExFBGBQidMFxQcdSRhQ3dCN5OBORiThBmFMBkBJDlhmBODNxNBORAxB0ByBRNRAxUJVhIBJSIxQpJqUDlVGSdHaDQXVFAyBxFXQFhjlCWXNyISYsIxJxQiKDgsOCc0mHA1FiNq",
+      "score": 1050.06,
+      "level": "medium"
+    },
+    {
+      "seed": 2326,
+      "suits": 4,
+      "greedy": false,
+      "work": 837904,
+      "moves": 169,
+      "path": "MRkRIxGDIxIRYhaRECGRFxZxRheTRxVxBTNTNBNxBxNhBxBhARoARhRyUxNCoAgReBARhSZBoAcxdTcyRRQlchYxeBdSYRNVoAdBchFzMRORNRFEGRaBISIVgiQUgRkTElgRaBFhaCgWgxhhhBeDkhE2gUgxeBBhoAIHITJBKBJhKBKRhjCJAxIxEzgaBxF7FEUhMTIyQGZDliebEjmMITAmEDlhkTaTFjgceBN0gxKGAjczIDgmGMcSMTNxE0IWAjgMeCJzQjVDJTkkSUJEMlk1aVlmCckBMokRMkQVZ3E8YhBBIVaSdqaLWDaRVBVDhTUGRWUXWRVBRSlUBW",
+      "score": 1050.07,
+      "level": "medium"
+    },
+    {
+      "seed": 134,
+      "suits": 4,
+      "greedy": false,
+      "work": 872308,
+      "moves": 177,
+      "path": "YxAxYhZRYRBxARBhZyMDNhORMRoAdBNyQCNRQxQBSRQRVCQzUxUhMVVBUxoARxlBKRJxVxWRJRIxJBlDlhlSlhiRoAgxkDhRgRhBgBoAghgBgBEBkRkBRRRyQzlBMkQyJESGUydTFiBSAxUyMRNROBWBUxYzYxGBViZDVhRTYiCRAhkhZBBhCDARaBYBRhdBcBRxdDNxAzCRAicScklxCRoAkBlBB1BBIBASORIXhhURVjNGNhdlR2hhQxdHhzgyIFkxErKcJxIBQHcFeBKBIRhDeBYRFEJhaGchdRl8FyEhFmQnFBIZGbEidCFxYclrYcFRNBFhVjVDUxRoB1QBQzMrNCNCMBBCdH",
+      "score": 1050.19,
+      "level": "medium"
+    },
+    {
+      "seed": 2305,
+      "suits": 4,
+      "greedy": false,
+      "work": 992481,
+      "moves": 206,
+      "path": "CRBRhhSRhRhRhBRSdRMBcxaCZxljBCJRBRaEZRYBJhJBJBJRKBNSOBMhcyIxFxEhkhCCEBEBGRkRYRlhWSdScBVzhTmDkxU0VBUEURWTWRoAOBCBN0cFeDVxWReRVxYxcxWRB7BSYBVidrNRgzWBZbZykRV7lRFRGRBhURIBFRoABBkBoAhBCBdBBidBZDcrZxJsWBNhWRUxZRVydTcCIBJBJhUjkhhhKRICaBJxYhdhghBilhSBMCaRJBZTJhhhSBUjFRZBZxJjlhEhoAFyEBcTZxNhJhAiSRgBoAUxAhcBhhgihBhRdChygBEBgYhjNiMEQ0QUVCJClRkiaSSFdCSTRiSSSRFEN1NhRlYxhFc1ZyNoMRl2A1SWcYNGQ5SBRxQBmJIEOZkqCaBRkLVyablcGZh6",
+      "score": 1050.55,
+      "level": "medium"
+    },
+    {
+      "seed": 812,
+      "suits": 4,
+      "greedy": false,
+      "work": 1027973,
+      "moves": 215,
+      "path": "BRhROBcxaRNiFRNhORNRdRhymDlhMRFiBhExEBFhIRIxEycTeBBylxkhSRNCliCRAxoAlChxRTSTQxgUlDiRhxmBSUoAJxJRJRJxCRgBhSGRFUKBEhEzISAhJCZBMUNikygheDoAOBMjQxoABhYSlhlhiRdBmCdRZzYTViWBoAUhdBV0USdnFzEFWBGBFRFWcWAUV5WEdKF6NRYXNhaSQ6c8aBh8RySBNMRhQDdCgyIBhDFHYhaEaRRmlBhEaIliiYl5kUOScZBBIBQhFRARlyVBFReCQBJBgyJxARQBAkVxOCJBiSFRQRmCeSIDlyVBEBEjQhcyhyOCQTBEcyEDhyIUAjQEOCWRdSJDJxEoUzVxBUVmUhURUhURWRQkBBIVcCQiRRBTNTJDYqRmJKYoRsYhFnUjJMEBUFYYaBCHCBARmC",
+      "score": 1050.61,
+      "level": "medium"
+    },
+    {
+      "seed": 639,
+      "suits": 4,
+      "greedy": false,
+      "work": 845334,
+      "moves": 168,
+      "path": "cBZxaRghhBZxhhZyWBhShxOBMBQyQBRRQhQRFCFxEBEBJyQSIBFzJBMiNRMRNBZRJjNhYkI1JxVmVBURoARhoAhhhRaDVioAFBFRExEigRGCcBQyJDeRdBIxcheGcRoANBNBNieRQzZCFyVBlCBRWSdSZRaBdicTeBdhlykSlxkRSSMVQxlDRVoAkBkBgRmBkBkBNBeBSGRSIxlBIBIxJhgpGCFIYiNCOSNRMhN0ZRBxRoBhVBZXBikCdRckBzIEAlUhBRBxARBxUZAyQBBSNCQVBCEFQTBGCRBhCBBBBRYDGTdFB0dVeDR1SBVFJBU2WFUxWThcUhOHeFKW",
+      "score": 1051.27,
+      "level": "medium"
+    },
+    {
+      "seed": 2323,
+      "suits": 4,
+      "greedy": false,
+      "work": 716256,
+      "moves": 137,
+      "path": "QhNBQyQRYRlBJiZDJBlBkxYBJBYRJhIRYyMVAiURKDOBCBMBASMhOROBeBExGBEBcBVhEBUBUhFRchcRdhlyoAOSExoAYRFCQTEkkhkToAKRdhJFcRlzORVBSINBJxoAZRFhQRRiUSdRFySBhyVyh5gBaFZDgWSEQFEECbBBiWGCkWGXgTmHFkgYgBeJiRhBhxoAAhEBFZFjeCYUhjCCAhNhBBkBKTIRBCEFJxKRaYBmgiQDAkCCAhSBJIgkIFYGVqBcdBQaZaVLMRUxE7",
+      "score": 1052.1,
+      "level": "medium"
+    },
+    {
+      "seed": 1971,
+      "suits": 4,
+      "greedy": false,
+      "work": 1145821,
+      "moves": 240,
+      "path": "UBZRBilBAxFBBBiRgBIRJBgxAyCReBeREhUSdRJySSJhRRhSBxQCJBZCoAQFGRQhGCExExKBSBSBFBIxEhkSWRRRVDUDoAUxUhVxFxGDYRYBZCZROSYxoABBgBh0hSgBWDglYhoAJRIHkhoAMhkxlxliiRiRSBQhQxFBIzAhJDlzkEGBYBFhGBMjkyIEkRmBkxlBJBIxSXBGRYeSQhRTBBAhQhcxATZRZyVxUGcBZxlJaRRpFEYZlhSDaRRhFJRnQSaEYTlBGVQRhXZBUyRhWFiSlHRlSSZGUVNCSEiXBhBbZRlEEFllGRYVRoYyFFYWFClhGUmDQXZBlhSRMSCVhjkjFJYUkClhCTAiMBKVMRORMlMRQ4OSMhOCKBMRGDFEMRMBNBBCQIcBIVFGWBMRYxBpEBYZNhg0eDdBdRlCeUgEeBB1OEcGh3CGg4eJdBchh6KBchEpVBOIU8VhJrWRUxgqSLKbgsiR",
+      "score": 1052.48,
+      "level": "medium"
+    },
+    {
+      "seed": 974,
+      "suits": 4,
+      "greedy": false,
+      "work": 1024447,
+      "moves": 208,
+      "path": "iRhRSRCRCBAxGBExKBKRCREBQRODNBNxIxQSQxhECCgFKBJxKRSVNzWBl3UhVBVhJBFkEhkUSSkjNBkhAVMBkxkRAiQheccBdBMBcxoAWBURWBlRlcQhZBY0ZxZRoAaRZxaRoANShxVzNWgRV3mBmCURdah1WKYBYxZRNhQxSRoAoAQxNyMBExFxhBMCFDYRdDZRhhg6hhNqSGQxhHOBgyaKRoRRRhBEgbAxBhIBJhODkhKSgjBiE7IUMrE1IcUTNVE0QUVGZTF1ARFiFFlCElBBaSBihhOEU0hUOEJBgUUEJiRhGEBUQRYRhEYimDEhkSKVk2gDSUVENWSEk0VGBTMEUziUSGGBBUkEOTU0gRdFcReBR1ZRdrchlzUhdUcRB0GCcWchOEV0JkclgGKGIyA2JhFoEhMo",
+      "score": 1052.62,
+      "level": "medium"
+    },
+    {
+      "seed": 1252,
+      "suits": 4,
+      "greedy": false,
+      "work": 822722,
+      "moves": 158,
+      "path": "ExFRFBhRFRGBQSBBaBRicBdRdhlxEjKUIRBCBRBxkFlhkhlBKSUjoAeCdCYhaSYCVhWBFBVBUhVBUhZSYBNBkzYBghliiSgxhCghOFmCWTNRSENBNxh2JBKDoAghgJMhiRhROBKBMhoARyCBoAgBOBFxhjmBIRY0lhlSSRQiSVIzJDJyKUIBQmBFSWCFBxeSoAOTaRSRORQxJhUxUzVBVBMmWRZSYRljhBdRdRg2hRhxZTZxN2NkdmcyMDA0AxQhQzIxckV5WBGBIUdaeBgDcxUqBTFSJKNxeWdSZWUalmEsYcJsMhEyNaFBEhJC",
+      "score": 1053.43,
+      "level": "medium"
+    },
+    {
+      "seed": 972,
+      "suits": 4,
+      "greedy": false,
+      "work": 871567,
+      "moves": 169,
+      "path": "QBQRcRNxYxZBciJjQiURBCdBhBVBURVxkhlBBRkBlBiRCSUCgxYEaBJUJxIRIBZxiSNjNBB1AzKRAhMDghOBoAcBeFdhBSh2UzoAcRcneBcReRBxATURUUNRAxgxUxELExFhkxEzGRFRExMRoAMBIxIIJxNUoAdhBxGRFBBZBBBrQBEyEBhhVKgBEBoAOBNiNxcydTeBZ0YhckYyN3YySBRqhBhjRhiRlChRSESBeHlxGRFBMYNBMBkCkxKUkVASAiIEECZBIRchByICciITgng1A3kCBllxKXlJWRUkVlSLVxlDibNsk8acQFRxI0dTAlFzQTRRQ1QhUkE0cj",
+      "score": 1053.48,
+      "level": "medium"
+    },
+    {
+      "seed": 2303,
+      "suits": 4,
+      "greedy": false,
+      "work": 1202101,
+      "moves": 249,
+      "path": "JhJRRxdSCRcheBBxFhBREBcScxGTFRMiFRgiiRhxgBGBQRMBNBoAWBhSlRhik0mCmBkhkRlhKRQhSCSBoAkhBxIClRGBciYRJkICJCMhKSghmCKSJhIRdhoAeBdBUxIxJRkxYBkyUxYmNRNiSRRjlhI2SRSBYhGCYZYRJhYiZRZBZxNSIyYhchhkKBZ1RhlBghVEeEeRKRgkmBZxKDdhKRJxkiCRgjoAZBAhYxBBAlIHAoghGBGKhihRgTSBCBZSJRBBBhAhUhARMBMhAhMCRzQyBCUCNVAyUHUSoAJRRRdRGBdjNxKRMRIzUkUxFmViRhZxNkUxZUNiOBaChhWEZRJkQhRRJRQhhEKBYkVhWBaBRlJEUhRTJBYlVjRRJEUhRUZDhhghYhhhWEZRViRUU1VCURUBVBZCURJhkiWRBSAXgEJDKBKRCUQlhCKFgnOGk3iXGIMYlYQ1EJMWNxI3dCBJN7Q7GaccN8NRYxOShLWLVxORR7",
+      "score": 1054.17,
+      "level": "medium"
+    },
+    {
+      "seed": 1165,
+      "suits": 4,
+      "greedy": false,
+      "work": 1091675,
+      "moves": 220,
+      "path": "RRZREhcRJiQhdBcxgxEygxmBCRCRAhAxARCBECgTGEExcxhllyaXgRaBASYRYRMRkIkxlBIyFDoAgRVBoAOReBBxBRYBYRaRNBMEUBWBCBVxWRVhWBVhUxkyaSJhJRWCJRJhIBUhJSmEIxQhSRKRUiEiEBYRSWKBlGZRFRMhcxhxOBARUBcxlhRmSRaWZBRioAURRRViRRoAaRdhcRBxcCiRdRlzoAVDVxkhCBhyATAhhBkhl2hRgoBhUhhReKIBEhARcGVxlzmBCWORNxMBN1ORFRgRaBBhQEc2SRRxhBlxB0aCJpNmkCaXOSMhOCMBEEEyYhAnNDMBMRUxlCNSECcUAzUyhkeRF1dpEBQVBBFmdBkRIHJCBHMCOTCSEBY2ExAxRnFBEiYnJqQkZKQMRhJmAsOBNhZYhRJMMmJ3QslCJxVxlTJSQiJ0",
+      "score": 1054.22,
+      "level": "medium"
+    },
+    {
+      "seed": 508,
+      "suits": 4,
+      "greedy": false,
+      "work": 1305982,
+      "moves": 277,
+      "path": "lhJhKRJxJhAhCBGBBhARlykBkRORMRUxURUhISJhJhUBAjUBAiQhQBQRlRkRQRNBORExMiMRoAUBeBUxRxSRaRASJhISJhKVNiAhaTRRJBMBeCljQhhSAxIBNBAxlCQDVyUhNRYDaSciCTBDQzKCUBJBhCMjJiljSCkiRRYjVBAxhChRRyaSeDVxdSh0hhcFRxhCiRhBoAgROBOBgzhBeBeCdBoAdhhhmBeBmBdhlhWRlWlxWXUClZoAkhkhaRZRRRQBQihBchoANhUxdRdBaSaBYxU0JRYBYhaRFhYChiaEZBNHhlNxNRkDOSIxJ1NxliU7CTR2cDNbZyljVxU6aTdjBzOHkDaBaSRRg4SBWBRRZGVhZSNqUyZbYxVrYcYhFRc3EhMqMRQ2QRdVNGJBhhghgRF0KCZyAzIDMjJlFCJxZ1A1EDGREBCGCBVmMlhng2KFQSNWg1ZXdCOFUBY2RyFRFBASlBWRU2ExVmNnYRRhNWlBiRaBlhiRAzgEQjFDFUJTGBQ6YBFCFhFBQUlEYXGcSVRidlcRB2GCcImFh4",
+      "score": 1054.36,
+      "level": "medium"
+    },
+    {
+      "seed": 2631,
+      "suits": 4,
+      "greedy": false,
+      "work": 1015373,
+      "moves": 200,
+      "path": "JhUxJhIxlhJRkxmBmBEhFxhzgBFBgRlxWCiTBCiRCRBhCBBBYjBRYCZBYBYxckUCoAOBOSIxJ3YhYRNyNiNRoAVxZxYSUCVxNhlxNxoAkRlDORMhOBNBEyoAZxGDFhoABhYCkBWRNRIyOTUCWReRdShRh0JyGCeVEBFCZSYRlsSTNCEyMSk0CTBxkElECXN0ARBCFEARBRY8dUlnhiKBAiOcAzUnkMaBCcMDJXhRknWBAzWXcRMDRhlXhRKXk8WBUnYxJXNRFxOcAzEBcBknUhWXJhcRhBdRFRBRBxcSl3ILcrR8dKGSIcArcBcxFBYSY3RsQycxVxRzSBRRQhRxRTSRRheUciQhFSeRcRQRQBVFJRUDJSRVkhiRgDIBVIlYCYgxgyU5OMUzQIA5",
+      "score": 1054.6,
+      "level": "medium"
+    },
+    {
+      "seed": 2020,
+      "suits": 4,
+      "greedy": false,
+      "work": 1249494,
+      "moves": 260,
+      "path": "VhUBMBgBhxUxcySBWBFRKBJRmBkhcxkBaSYBIyIBIBEBQhQxYxlCQDSRdBVDcBFRFRcRlykhGSNyoAYhhhVhYzoAQRQBcBJBAjoAMBExAyBBchoAYBJhJnJxKRJRdSeRcEghhRkjGBkxCCkBSRMBQxBBCREhgCmBOBIRUhQxhBOBAxgBOBORJRiRaBlhCRYBRyhhoAVxWDNRYxYHVCOTNiODmDhadBGBZEdhdSZSNhZSNiNUA4JxMpBUBBZCNhNRViUScRNxkxJ8JRZSMihCdsVyUxJSMhcicxY8ZxSCRiQRYSlhkRJyYRViJRNcMhcicxiSU8ZyJSRkRRQiNMQ0UhVCJBZEJjQzMocyVxmCJ3ZTlilCBBaSVjJRiSMiYzdoVxNTVyIyUhNSIxmCkiWSgiCCcydRZ4lieYNSl4aSICBkBBJCAhQEJBUyAnAxI3AjAhMnAxgiBxZ0CBkCAzhjhhGBiShDgxJCkiEzYUEGQWBGF4QYhRMJE6EBFRdIJ5JRRZQhBKcp",
+      "score": 1054.65,
+      "level": "medium"
+    },
+    {
+      "seed": 1076,
+      "suits": 4,
+      "greedy": false,
+      "work": 1260847,
+      "moves": 263,
+      "path": "lxBxCBAxYhaRCRaRYxQBiSWBVhRxUxQxFBCSYSVhFTgBgRgBKBJhoARhRRQBhiiRJhgBKBIxExSBFiFBExGRKBlDIRoAoAORORiRgxNSRxNBUzZRaBYCoARjY0lhOVlHgBWBoAVxViWSBhOBQxdCZFaBUTBRSFZCYiZRYBJjRikjlRkBORcxYCmCNGcxR2NCg3eHhqMINRNiA7YCNsNBNxMRMBE0gUJEaMJxeCchNkgiU1R2ZUSBFleGVEkSNVg3aFGSVlNXExQUhFaFNhliQ1V2hFWBeSNVQ1hBZyaBeCdEhChhJxWFZRNlg1RSchGElCMUg0GFExIyQnMXNBkylyNyY1VyVhNVYxhlWFRRhFOBQ1ZUhBdCGIYRRyRhdiVFNVZyg4UUaBVhRVNIYxhhWFE0KWdiNVg1WFRYNFQUZyg1aBVoNEeCFVMRkmUUY4VhFkORQUJXkxkhkBCUWXlMkxlhBCATcydjcBcxByAxeTdRdhdBdBljcRMUARgCUxJDIRgxEyNVA1BBVF",
+      "score": 1054.68,
+      "level": "medium"
+    },
+    {
+      "seed": 890,
+      "suits": 4,
+      "greedy": false,
+      "work": 1210269,
+      "moves": 247,
+      "path": "YhaRYxYhFhURUhCBAhdhARCBBhZ0CRSBWBeFUBdReBlSlhlxUkMRNxNRkxMSRRQxoAYBaRlikRFioAGDoAVhFRARMRFTlRGRFBEhGBkiFhGRFBCRCCMhBRORMCMRJkY1QjNGYxYBoAORSIQhoAOCGRFhGBhkhZkRlRFRSBQxRxZGYxAxUBYBZSUxViVFIRJCI0ghkhmBUhFRVChUgRg0kxeRNxgxaClieSchQSdBdBZEN7Nhc8g5gRMZgyaBhihhhhgxFpKCJRgjljCTIUIBchODA0dRJyYDlkGYgTOEczZ0FjATcEh0GDYTdkl4OTc4B0kDGTMYY0hjCDkDiTOEYzFoATgEeEZ4NjlRkyiUaDBkEDcYNygzeCBzMDY0FoATkEiSGDcTlyGTcShzaIdjN0YzFiAUVhIEKBSERSFUYTNjkzdEZzRkGTMTBEY0FjcTYDRkBzlDaUcDN0QzJDJxV4IxRTJBIxIBgkJVOBk0GDBENI",
+      "score": 1055.29,
+      "level": "medium"
+    },
+    {
+      "seed": 2657,
+      "suits": 4,
+      "greedy": false,
+      "work": 1422461,
+      "moves": 304,
+      "path": "CRQBQhSReReRKSKRJBBiAhNxOBMRAxcSdBMihyKEIxJBBBYjZRaBEjFRcScxZxCRFjEBFxoAiRaVmHNhMDgRgxMSUxhRaBNRJhYxJzhhKDYhlBhjKBYjcjNhRhQxaRoAJxQhNBNBQlRiUxZSUTWSaRWBoAQBNBSCaRYRVBVhJhUBURUxKVIEgzCFoAlxkWSRQhgRgFkilxJyJFRTQiAzUjCCJFQDODAxcyBSkjVCNyNBoAKBEhGREnEDURAhUxJchRdBeCVxGBYRlilCkimBKCkhlxJxkhlRJRMikhkBMhEkMlQzZDlhFhMTgySEVBJHVhFGEhchR2cXdhF4BRkBNCIUWRFVU1QSg1lRBEOFOVICEyISiVMiEyURmFNSk1KSEhBSMVQ0lCGVIRQilFhFGRMUIyEkMSISIykhUCOSUyJRMikyAiOSGSUxlUSFSVFCkVWUNRQyFiICJCMiUxJSEjQSVCJTkkSSNBI0kiUCYCGSISgFQhFCURCFNUExYyQSlCBkMCGSIRQiVEJSkiWSRUJCMhAihlExICIRMhaFkyYUaRdqlxByCTYLUEhVCFdkcBdCF1c2cxQ0V1hWiTCUeGBhmKIBCCVm",
+      "score": 1055.86,
+      "level": "medium"
+    },
+    {
+      "seed": 1826,
+      "suits": 4,
+      "greedy": false,
+      "work": 1211179,
+      "moves": 244,
+      "path": "QBBBgBeBMROBMReBOBSCURURNRBBAxMCYxZxNhkxYiVhlxVxUhWRkyZxFhCSBRYCYRAjQBRhRRBSBxBBECEyAyEBExoAFRGRBxBBFBJEGRdCGBIBITARIBJBhCKRoAIxFhJheRoAkRIBIRMRAyYBN0RhQRSZQCcFcxlLaUchl3hhgBoABxISUBlRSROBORmDljMhMhNyQ4EyFBoAhEmBkhEhYRdhORMCkBQ0dChxOEUxUhcidRdGRZeSh0mCeVJyklKWcjl2KUcncBFyEBYTdjBzEFGBeDR1FBUaURCXlJRcFRUSJYEiJDICgmiRhBkTATORgCc1lxKWQklGZCeRJ0SCQmgiNFkxSVFGkVeUF1kUORc1R2BidGN1E0KCQWdFF2kRKWEhkWgSOUc2l0ECaCKREmcUR1giFECCMWkxeVR0FGMRk1ICaRiShhmDhUhBgyiROXKGh3UzSHaCVhBjaVZBMDZxFxRhBcgKYCUM",
+      "score": 1056.17,
+      "level": "medium"
+    },
+    {
+      "seed": 2531,
+      "suits": 4,
+      "greedy": false,
+      "work": 1287196,
+      "moves": 262,
+      "path": "ARMBQRAyZBAxgRBxgBOUBiaDCBllYGlRlhmBKBkhdSeReBOBeBKCIBQhdBMhJzQyQBQBJBJRMjMhlBU1WRSTVBYBZBJhoAchFBdDJCJjFyARECGREhIRMhEyGRGBExWRURgRoAeRNReSUSYBkEkRQRElGSNBhhVxNXcRExRRRiVhUXYRZCIVCBElFBFXU0MVQRgBIVRiCBVzZCkBElFBF0JFJxIxR1EhMRiRCBkBeRhxmBeRdEFRIRAkBxhBQFdBJEEhURdRExcXURJRNxAVgxUhNRcxEFVxhxJRMhAVUxmBeRdREFJxUhQhAVhBNRmBGRQRJBkhGRAxoAWBJhFRIRchhyoAlxUhlxkSkxAxoAJRQRJyJCMkkxWSdTiRcxV1hhBhQTJURxQkRxRhl0lhCTBhUENTdGNxZyBlEFA3YHQIZBNHRaFSgSWChzmDeTFzBog0KEgFeFB1cGh2QhdLCGhYNEg0JxeCN0gDZ4gBYBlncjYIWIRVFFFhQWVlYYhoKTCJYJhpFoaa",
+      "score": 1056.72,
+      "level": "medium"
+    },
+    {
+      "seed": 2180,
+      "suits": 4,
+      "greedy": false,
+      "work": 1180714,
+      "moves": 234,
+      "path": "aBRhlhCRBRBxBxdDhiKBBxgiRUhxKDdDQkFRQhMhkyQBkBeRcRiUiRGCNDoAGRFREhZBhhgSkCl1mCOBORcyBjoAYhMEURNhWSljoANhaCaHIBJChKSRCRAhBFNhBBIClCkhlSYxJjAzUzAhVkUBUhAhUBVBNTUkVBUxiRiRJyBRgCGRWBQShRCCZWciFCQygCWHJyMihmYyJiciZyBSgBWCNCcyRyYEdCJyhSMScCWCQyFCASJSFyoAFxkRoAWRJRIxIRUEdBAlFCFDECFRiRZBGRATcCA3cDcRJ4JkcsNoR0JBeVkZkhlSFahxKCYyODBDgHIBEjYieBKEORgkhRKFkRh1dUGRkhViVyURKBdThxUSYSeBaRFUYRYhhhaSaBRkYFhBFiljNDWVKBl1AzcVhxF0MDQzGReUchkkNDQWKUJRSSOTRhNhkqWRFmQVBFBRYGVhZ2RrSRQjF1eb",
+      "score": 1056.79,
+      "level": "medium"
+    },
+    {
+      "seed": 341,
+      "suits": 4,
+      "greedy": false,
+      "work": 964879,
+      "moves": 181,
+      "path": "lhhhFRMhhxeSExGRExGRgxmFlRkxSRQRdRdBhGR4FiRRCBBBBBMCATARJxIxhBoAJRIBJBhBKRghNSYhKDYDYhgjaBaBNhQxQCEBoARTgRWEWEURMRNyWBOROBOBYxNCdDVxFzVhNhUxoAYhhhYkEhGRFEghUxWBURWRhCoAaBYxaBoAdRAhAxdBMCRyaRNxNRExUTQhQXVBZBhBOSOBNxVxBzmCCRBjCSaTgyCBELgSCMBRFSARMSmDlSgDJxAzUFMDcheDcBgDkzeRdhlyc1eEBzAxg0cERxRRlRlBeSVyeKdRB0dlQClDaWkYBlQGZFkRmBmBkBEBF6QYRRdaF5gcKBJycrIMJRJHIBQngh",
+      "score": 1057.3,
+      "level": "medium"
+    },
+    {
+      "seed": 840,
+      "suits": 4,
+      "greedy": false,
+      "work": 1152695,
+      "moves": 223,
+      "path": "lRJRdRQhBBKSlzAhaRYBYBdkBzAhMBgBExFhgRgBcDchVxMiNxaBNRY1RhlRlBoAAhAzARMEcxoAQhSRRShRGBQRQBhShiSBlCkxkRkBSScRNyNHoAQxVBVjVCoAJBBRBBchcBdTcieBBEB3EBoAgBaBCSZxByJxYjSRaRZCaBGBFxIWKBRmFHFSRXICchdBJyMhKSISIyEkUnJBJxFxAiEBExFhYHgyhzhheEB3NlMBGBQylCKTcYByZ1QiEIdRBIICdkcSRiFyZRZBASWCkRhiORZBExcCFyNxRhYGkxYSeRdiYjYBBCR5JzAVBiFlECYFlxBlBCZFYCORQFRicxlxCBORBkcxAiYkZCUTghRiJlJCZFYiQlEDdjV0URUhBTVENSYTNhUzZRUjWCURUBUhlUOUMBKEkllCVFlxmBkBKbAjgFgjeBElh2CFh3",
+      "score": 1058,
+      "level": "medium"
+    },
+    {
+      "seed": 1903,
+      "suits": 4,
+      "greedy": false,
+      "work": 1342319,
+      "moves": 269,
+      "path": "eBkRKBKBIxUxCBlRkBkhlhEyUyRRBCBhAheRcBdRFxUjUBRTGRSREhGRgTSBgiQxgxhBU0ZRZCJDUhhRmBeRNSoAMRQxZBSXZBYxZxRxJxIBFiJGoASBhCghgyoAlBhRlBhBIRIScRJRchJyYhlpdTkxaadicBAyMEkrOTQhYCQTFCaDUDNBdhIxiRZxQhBTCShiQSIRkCeBMhExFCCSZyhhQSkCaBeBFSmBNRdhIxl0iTCSUhBxVCBhdhlimDeUaCWDaRhTiSYBhiCBlimBQSaCZzlkIReTiSWTYBhihxZyaDlTlyEhljdiFCeCBxhxZygBaCeCcBdhgChhhxQSiTBiIRMhYCZxeDiSExaBIRUDZxlyICdjBVBiVlFhMRiRCRhxYxFhCEBSoAJqFEOBoAKBUhUEUyVhhTmBkBGRGTeRdBNzMCNCckFxAYFZEBkxEzGRWTARBBBBYBFhQSBCECNTAzYGB3QVRhRlVDMFQ1FFSLNIc4NbQnI7UrMcg8NRGMmJNBOROBI8ZGBVaSWWaDSIgs",
+      "score": 1058.63,
+      "level": "medium"
+    },
+    {
+      "seed": 156,
+      "suits": 4,
+      "greedy": false,
+      "work": 961998,
+      "moves": 176,
+      "path": "YhghkhkRQRZxEzRxlhQRSBmBGCFBEhlxOUAhCRCRBxMBNhcyNjhiGREhCCURoAGRNxOBeBIBJBSCoAgDJxKBJCAlBhcBoABBASgRhimBORliY3lSYBY1aRSRZxRxZBYBZxJhUjgDI6gyIxoAoAaRYBZRJRJBIxJhJBhhJhIRBCghOCIxhzgSUxghgxWScTcheRczeRZxYygxEjWRFTMVdSRkQxRxlBlxY0V2VhSSUxURdHF4FBWBFSITYhllSbmBKSaFNRQxUkSRFEGBGROFk1KVBhcIdSR0gVeFF1hGeGcRQWchdhBrIBUCcBOGMBEGkWkxGXg2BYMIkpU4OZNBJJNxB6AycMQ6",
+      "score": 1059.07,
+      "level": "medium"
+    },
+    {
+      "seed": 633,
+      "suits": 4,
+      "greedy": false,
+      "work": 1051829,
+      "moves": 194,
+      "path": "khICkhlhaSaBNBaRNhl0NBWREBNRMhaShBZRhxRkRxNBExgRSSSRoAgxghhxKSKSgxaBYUJhoAlRllkRMBGHWBSRRxQBJBKBKBJRUiWBVyUhBTeUcCJ0UjdaJzZSckchUhVxdScRoAFBYRNhQyRhEjFBEhoAFhFBJhKUMheRMjgxoAaBlhiShhhxFhghNBSCMCYTg8MBQCaRaCYhdhmBaVlRhhlkmBkCGDYUEFkSBBlCgWFIWBBBCCBRhSBxIBchATBRAxCRCBFTARkBQJQyBLeReRR8NDgyFBYxhBNDYRliVzZTQReTJjFBkDFxV1aTRRdFCDkDdhhzVhRVUWZBZRUjFWQTVHURUicTAjRZSUWZFXIIWHB4gHIVIRAXKBkpiReY",
+      "score": 1059.81,
+      "level": "medium"
+    },
+    {
+      "seed": 1096,
+      "suits": 4,
+      "greedy": false,
+      "work": 1220442,
+      "moves": 233,
+      "path": "CBMRcRchBhcBIyIBKBkhSRWBWRRxeCSRZCWRSThGaBUhaRCTgBYxhhhhSGUxBCdRAhBxl3gHoAc5QhNKFhFxZyFRExFBExlRGRczFxFxZxRhMUOTGUMSMhNBoAKBMhNhBRNxCBZycDFxUSOBUBFEAbRlQBKSY4BhMIFRkiA4hREKgBNlYWCBWBUBgBhRBRBLGVNjQ7UxWBOBEBYTNrhhBBhRJCkVIxSSQhJCKDIBAhkDISkTkRkEoARhhBgDoAaBYCZRhihhJRKBkhgCoAcBdBdBhxhhcidhhhGBITkxFUcShxkRkRaUUUYRllJSlxZ1QiQRlBlhmBlhASlRWDBVBLYBRjhkNCU2CBKSQCNydiMlYiNhOBKHg5CCZxkiNxKSMoECUSBSI4cxdhUzgCmCZxF0hCAiFhICQiBCICQiWBJSYRcUdhNDUzVhFUOMV1BSVjEFYZBlEKcaQTFkB6",
+      "score": 1059.94,
+      "level": "medium"
+    },
+    {
+      "seed": 1449,
+      "suits": 4,
+      "greedy": false,
+      "work": 1217314,
+      "moves": 232,
+      "path": "aBBhYChyEBaBFhEBMBExhygxiRGBhSlSkhRREBYikBlhRhKSKCIRKBOBIxJhIBQhNCdioAByNyNxQBoAdReDeTRxSTcTdBcBFzoAMBJBKRYxExdhoAJRhBUSFDSFSChHIxghkxhEeRdElBcxeBkCATATBhMBRhR0ZxASJCFlljFDdBkxRxQTQiEjchdEYzYCMDVBURORlzOSMhcjMjNxlDNBOREyIXJxNREooAVDdBeSR1QBR0aRIRNhI7NIUhUDWDRcBDUBZRWSBjWBY2EyZRYhUhYSYhljglOXJXkpgikRUXgShiY1dZIyRzVJFSeDVyQpJjhTdCJ2USZzRSNnEidJUSBSVzY3RZVjcCNXFyASU3ZTJCUpmCECkSeSRyBDkDJZiScjVjNXmCRzCEU3ZTdDNnKThURzAiUkgCBDYHRjNBA4OLY3QBhrCFYMFsMIBpkDBkCBgWIWcDBU",
+      "score": 1060.01,
+      "level": "medium"
+    },
+    {
+      "seed": 724,
+      "suits": 4,
+      "greedy": false,
+      "work": 1048374,
+      "moves": 192,
+      "path": "chAxeBNicBORBCARNxkyCRAhYjkimBaROTcyRzdEUBVBZBVBaBNjUBFRFxFBExkzY0FhcRRhlyoAJBMBKCNEgTRRJDoAZBORgxhSgBhhGBOUVjFUFxFBEhMRk1GRUDRRZCdiR0ZBJBJRRRAlBBMWVxQBJRE2VichBxZSRhJhMWchQ4IBJEoAJhIBJxKRGRoAEBIRdBKReCcVNxURIRMRN4YyBxaRZxJxIBchiSOCRyZCaDRjSVZFhmhBmHQ3SRRzkUkROXl4RxQxhIcxhxaGhngBoAgRQBQ5YRZ3RhSBkxWRiSVhUSJxUhFTGSBhEFcZdhV0UCNBICUxURQRmCKReUl3liObeXNBE8AaASCBgDaDCFCCkIBqBBGcYclsSSia",
+      "score": 1060.26,
+      "level": "medium"
+    },
+    {
+      "seed": 1409,
+      "suits": 4,
+      "greedy": false,
+      "work": 888929,
+      "moves": 157,
+      "path": "YxVhlRaSJRFBZREhkzFRZxFxARJykhSSQhRhJjAxIBIxJxRxghQhmDNHhUkxOSEyoAARQBQHghhBBpAhghhxCBWBNRBBOSNxoAOBMhJSJBNBBxUjWGKUoAhBCRIBIRknhXeRV4SBaBdqoAkhlRGRdBeCdBBBmDc0AylBeRZ7hDcRgxcBoAdRdhUiUyeBFxFzN5EhJzJRISGTIYMidTNRMRYxRhgRSDVBhTCBZCV2hUSGdGV2WReWVxJiUhWRORUxBRUSZTYqQmcxZEJmgHSFg3ZHhxgxkxeRSIRRlYSRCXOaF8UcQyNDQUdMgY",
+      "score": 1060.6,
+      "level": "hard"
+    },
+    {
+      "seed": 673,
+      "suits": 4,
+      "greedy": false,
+      "work": 1170008,
+      "moves": 218,
+      "path": "dBNxExFxhxaBiSKBgiEBaBoACBBSdhAhGBFhCBEBGBASBxQCRhQxclEycRoAWEUBUBeRcxcxVxJXUYMiSRQhUxRRoAARAhkhWRUBhRBigkJlghiSgFOBoAZRVCYoWRNROBCBCGMRI5aBoAgyeBeBibGBcRl8ZxaBCBBjMCkxQRQTCSQxQRURVBhVSBZRFSgBFhViURWFGBaCYRlSkBmDUClRkRiVhhmGlhVhljFGlRkRaTlEWRFSFxUSh7ZRaRYUOBWROSMVZSFoMWc7MsE3YZQTiRMYYhUyOEYhNhMRNRQ3dRNYZxJRBSAhUiARdiURIShEaCVqR0YKhCEiA6dUExRiVEIyZyRyMiMRISRiIxdiEyaEdiEhhUMiMRN6U0FxJyIRZCNkcSQyJFIzJyIBJhKBIxRlECcSJxlxdjlyhxFECTkUkzQ0",
+      "score": 1060.85,
+      "level": "hard"
+    },
+    {
+      "seed": 773,
+      "suits": 4,
+      "greedy": false,
+      "work": 1354092,
+      "moves": 261,
+      "path": "SBSBdRhThRdRAxBxIBFxdjJxhxKRhhKBAiMiOBGBmCGBlRRRkxoAeBBxAxhimBlRkhAhCBcCdBBCcBeBFxGRGBWCoAdBoAARCBAhGCQhEhRxRTSCQBQRlxORYxmCYRYSJkKRJRaVKBYlKWZBIyVFoAJkKRaFYhaRZRVCBRCBViNhVBZDVhJRhBgFaBQBRjSBaDmBCRAlkhUCRSBCFhUTEFcRlxoACRBllCkBlcghhBgzhzSEUjgbGcWSUhWBWRUhFSYWaRViBRGFNEeBEDYShxBjSEQhgkeBEChmYZVhlUFxCSIUJBNiFEcRkCGZASUEmGhxBUiVECZBYxASkIaRcBCGORVkFSSRR0UBURkyYRBhgGGBYRZTFiAZkBWTaRhhGGYRBRlhYCdEljBhWREBgWFxCBBREIkRWRiRFRaBYTVhkRNTYxiRhjhBNycDgCgBWDNRMBUBNSORNhMReTBxSVhFmFQ3QRdDBygXQmJbgSRjMXeUmIGZYEhpghmLAkKWgsJhKVmLeB",
+      "score": 1061.36,
+      "level": "hard"
+    },
+    {
+      "seed": 1282,
+      "suits": 4,
+      "greedy": false,
+      "work": 1172012,
+      "moves": 216,
+      "path": "VhcRdhJhORcxCRdhhRdBRyQRSBNCMheCBxBxAxAxEyEhCBGBIDJBFhQDRxJxFBFxFxMVMBNxVxUhUxhSISQChigSgRhBeBUToABhdRBWoAEhMRAxECiReBcCEjF1hygyOEgTNxkRkBaRZBZRYSYBZRIzRhJSNTA5EyFhEIgRYBMCWROJkCgoCSlRAiBhkhExgRYBOBUhExgROBJRdlgxGBBxMRA4UhcxgBKSIykyZ1SBIYoAExkRkRlBkRYRlRkhlhghiRYDlhmBZzYxYhaRaRIDVhUhUiWEEBoAJzQhFhURURdUZRdkdZoAIBKDGBFhdhZzlhVhkxeUV6JxghiUOSBSkLCMMhBYAxKDg4MqU6NLlxmBOBeSJkkSR8iSYkKKEicMJyhaAcVkEscSJ8kCGCSSZUdMQBUKYBaGNikyMEOBA1aE",
+      "score": 1061.64,
+      "level": "hard"
+    },
+    {
+      "seed": 1017,
+      "suits": 4,
+      "greedy": false,
+      "work": 1094228,
+      "moves": 197,
+      "path": "ARQBVxlBaRYRVxUhgRhhJSiRiRKBYicjByARUTMBZxJjMhJUlSlyKRNxYUNhliIBKRNxQiNBQyQxQBAihhBCBhE0FkEhJDghGDGRcRaFoAVhV3gBKBEhFSFBFhJCGRISYTASARYBRhBBghUChYJRCCYDYhAjligCaCBic1YChimClRoAMBMGeRdSdBZxeCZyNkNRc1ciZUN3c4dhN4c5oAURWEJBgloAGRURlRaRUVdhBSJxJ4ghgToANBkxMCMBKRMoKMMBEBiSF7FhExcscWcTQxQRRhdhVBVzFkUxdUJ8UsSClCkxSTgyllRRBBUBaJRihJQaBDYDFqQkdLRzZLJkBGB4ASQGeMkhOSEyYWJhAmEGJGYiZBhslTJCOTNBk0STWTkHNG",
+      "score": 1062.14,
+      "level": "hard"
+    },
+    {
+      "seed": 1093,
+      "suits": 4,
+      "greedy": false,
+      "work": 1367466,
+      "moves": 258,
+      "path": "QhhBgBkBkRMBOBcxcRZBeRRzgSaBSBeEYxYhoAIyJiIxWRUhdhVhRhSRRRVCVhoAcRdhOBMUOTKRSRNxoAIBWRKRGRJRKRoAJRJhoAdRAhUDITVxURkRlRlTGRiRhRhxRxZBaSBkBhAxCBBhBCE0UhRRVmJBZcAhAxBRFxFRAxEEFRFhBlkikRORMBEyASIyFjJhQhQDIBQhRilBkhQhlDlxFxGRSTFBFRGRKREhITchEkdSFRRxlFMiOVI3YjNjIzNCYsFhVlUSRXJMkZaVErYRJqQsVHFRlVaZVlURQyRVFBUVRRZVFFRUlpNSJ4VGWVQXVBJDFXdIlyQrYbYSYSVnBReSAUZLllURIMkhZXBsQMJCAsORKSIKYsVnNjRSkCJ4YzZHViczclBcIJNGYiBpUMZZBsUJJSB1AkRzUCIDQzRXZMVncIhRAriRgxSMlBmDlhlBkxSSExlDFkVhkBNTQzhHgBiShBOHEyZBeSMENxR5ORNhI8MBiXdsl8Z8cBUD",
+      "score": 1062.97,
+      "level": "hard"
+    },
+    {
+      "seed": 953,
+      "suits": 4,
+      "greedy": false,
+      "work": 1208413,
+      "moves": 220,
+      "path": "ZBhBWBZBVBWBZRYBJRBCFhBBBhAhkBlhlxlBGRcSdhVxUSJSghVDhSiRhxhhKCKRKBmBKRAiCRMBMRoAWBlRlToAVxCSNRBRMBNxoAVhRhBhBxJBMhMBNRgBAySCSBQkQ0hDZBIWaDYRkxkjSVQDSRSRgEiRgxNJQ6GIgpoAMRQxSBZBhiCBeBQBiVcCcxcBYjUBZzZRdkCBcBNMBSdRFxVBSBUCU6cRYBFhgRZBhROKRxUxFBcxARRxhaRSFRSKCCeBdBVhcBQBVMdRoAJRJEJsUhQklBcheRVxUhYlaRSRFhExARdBZxgBFyExNSARAxUCBVkBWVBikGhTOCOBlGExgRZCgMOCVjA8ExgCZTBiWDYRgDNhNcZRFhaCAzgClhlCURFCASSGGUFCJEFBFRFxEhRxMjk1KVJxgmN1mKeah6JLkrebQrls",
+      "score": 1063.02,
+      "level": "hard"
+    },
+    {
+      "seed": 496,
+      "suits": 4,
+      "greedy": false,
+      "work": 1081273,
+      "moves": 191,
+      "path": "chORNxVBNRcycRdBlCZBEiFBhhFRhxhRCBCBEBFxNCFhkRlhNxUxlBUBNSJCoAmBURkRNhKBNxJxJBIxJxKRJxWTKRUhgiURoAIRoAQhhBSSGBEyRiAhhioAaRaVlXZRORKBU4oAMBlRkUdRYRNLcRBjlxBhQ8lRZFRWFRQSRxQichdCRzRhSSBRGXUicUdSJyCSUMIBJjEkcjchAhBxEBBCSDcTZzGEFBARcWEIMbZyZTdiQyYzRxRhQBh4ZCQzNpFBJhgCmCc5YbJxQSAreRYBlBJ7CRGRcrRxILCKkRAhdBlxKRFxiakrIRSRchlhdBJBIKZxEBWUdRNqWSBbU8VxVhQRFiFrRhdhlGgzQmMDhRaBVhYShighgBIHEC",
+      "score": 1063.31,
+      "level": "hard"
+    },
+    {
+      "seed": 898,
+      "suits": 4,
+      "greedy": false,
+      "work": 931266,
+      "moves": 157,
+      "path": "cRlxlRCRQRQxlCkBcCoAYiZxYhSRSTJEIxiRiRiRiRhhRlRxJBBxIBoAaBKRIRZ1JxRhSRZDNhMjYyNjoAaUNhNhNBhxcCOBl1NBlBoARRdBebJxcicDBWdheBWIVxlcExFRcyVCdhVyUhlyURliWRoAYxYTlxYxkylhZSGUl3aSljgxiYghgBNlhRgyeIcBYIdiB7JhRhRiBBNDNSNBEBgpFBKKQoExIblJkRAyBhgaByCCQJhCQlBKCRCBYjGKCRdiGRgbFMGBFxEBGBARECGRCSmEaCdhaVgHmGScUTWDODNRI4FTAnUlI0",
+      "score": 1064.63,
+      "level": "hard"
+    },
+    {
+      "seed": 422,
+      "suits": 4,
+      "greedy": false,
+      "work": 1464281,
+      "moves": 275,
+      "path": "aRBBghBhQSQhZygBRxOBMRQxURNSkykRSRMjMBZBYhUyUhWRWBAjUBhShhhBBiCBECgSGDATcEoAcheRRRRSdBeBchQhAxAklxlRkxlxlRlhhBGBE1FxeSFxEBgCoAoARRQhcBSBZxhhYSZSdhUkNhMBlSOVNillcRkydClxSSNyCCZ1Yyc1didBlyZxZBgCGRdBoAFhgBYScBFUoAIxUhZSBhBSQBRRRiSBZ3CCBjCBWBNyJCJUIyFhIRJzdiVyRSZDWDViUSQTNjNkNBgWJBIxKBQxSBOBNEkxBjNEkBlhFpcyCRMCQ4FSNIlxSYZ5UScZk4dBFJByMIFScyB4RZSRWZcINyUSkZUxFpFTdCMRFygRkxCYGBMBcyRyNCAxkIeSVCNxgREyExFBBIFxkyRbIRJxFxMDIzKBCDiVKBMlgTeBFzc1J5gjcKN1AaQCdFByZEQ5cClklBCSMJgxZEBkR1lCGaAVYUkKSSdFFkEiFzAaMBQ1BBMFczB1Y2MJc1RxlCJiaWJkJBJxUsdSFaMlJmghUiAplGgjJE",
+      "score": 1064.72,
+      "level": "hard"
+    },
+    {
+      "seed": 2574,
+      "suits": 4,
+      "greedy": false,
+      "work": 1173998,
+      "moves": 206,
+      "path": "URBRCBKBeBNxRRQhQhSRNhQRYyYxdCZxYhNkcyY1dhBxcCkClxlxAlVhUSVBlRlBBhJmJDKRIRUiMXMhNRNBBBEnWCcClxhycBeBJEcxgxITQxEjQjAhMBOBCBByJxghYGeBgyYRAWeBdRJEUBMCJjgxRkCCBRhSUxWBVxhxNxgBMBhBNBgyhRiRoAcBkxKRlShRhRJhMhKUIxAigBATYCaXFUKCYhNhIxMiU0oAcBBCgBGRoAExGGExASgHFVRjSRhiFCJBBJGBEBIRkioAKRJ0QRR1lCWRWVdaOBODExU7MGCVEhEykcURQCGSVBZBWBoAURVzRRlBaRSXaCZ0YhZCQjdIFxFBFBARQBhDSFBDMBAjAhNCcyeSchMig5SJlJOZI6QqQRJLgaghkqWBlSGcNamL",
+      "score": 1065.09,
+      "level": "hard"
+    },
+    {
+      "seed": 2549,
+      "suits": 4,
+      "greedy": false,
+      "work": 1476450,
+      "moves": 274,
+      "path": "JRNBORKRdRcxIxchchVxcSAhBBVyUhYhoAEBQRQTQBIRUhUxWBWBRRkyoAZRcxeBciQiZRZxYxZRYRRxlBORgyCBkCkRlhmBWCRRlBMTkBhkiRaFh3hhoAhRgBhBZxGBhiGWE0F0QyoAGREBFxKBEhEhYBoAhhgBKCchFxFxQRQhhDghOBMhNnFhMROEMCUBUhNRExMSNxNBUyRUNCBRU2WRGSUCeRRSBGCSBxdEARBBBBYBFhAUByBBh0BRgBAiEkcWdGkCFGVzCDNVUGczhTWSNzMRcTWBA2N1mCSSEzFRhCdVKCUWgDNzE1cTkiNWAzFzSSWGcTNCgGOBSCcxcDJCQEkilRiTc1FzcEMVNxGGmHJEURBUQkU0EBcRMTNxAxcBIyEDFxJCAUcBhCF0QkBRcEBTOCMRUDRyhGkxeCaRNhkSKEkkICJTYxJhJBNBKSgkGSVkQSBWEDUWBTmEEGZ0BGVjcUQSiUYzR0KEFyFkNTkkiUZEdmUTQ0YyZUFzUEmEKUBEISgUIxKBk2MneDNCiWhBmHkxI4FG",
+      "score": 1065.68,
+      "level": "hard"
+    },
+    {
+      "seed": 80,
+      "suits": 4,
+      "greedy": false,
+      "work": 1186300,
+      "moves": 206,
+      "path": "gRQBUBaBVhdRdRZSkBaRJRhihRlSlBlxGSEhcyBCASCRCRIBKRIxJBIxFzEhFRYSBCBhOVkGoAkBYhaCkRkhkDNxORMBMRkReRNxWBB0JiNxAyBngDoAhBCRghAjgBRioARxgBgRVxMBATVhURRRKBoAVBKBkRIDUjUUWDSCNBUxKFUhlRkhkxBUkBeRgncBMCI6IxAiJzgDOBkhEEWVGChxB0lVKRCBkxWVeElDcBYhSTlVORU1gEZydSoAmBlhUBVCGBJBJxEBcRE2FxFBYVaKRSFGRpMWRRQyVDSUFHkUdSF1Fzh7gReMCSUCSHNDMlY5lSh2JlOZY1NEeGNhk5h2EhKRdkkheCWSNZYVhlRkSFZJhmSKQhRxQxYmBDF1QkI8liUpAUcHF0McA8EMcaJ5ZycT",
+      "score": 1065.99,
+      "level": "hard"
+    },
+    {
+      "seed": 1130,
+      "suits": 4,
+      "greedy": false,
+      "work": 1498124,
+      "moves": 277,
+      "path": "JRchcxVyWBFRFRFRFBZRExYhgicThBiRaRNjdhgBBiNhQzQhiROEeBNxQxMiMhYxYjZEoABBBxIxKZhRdCeRgxgkKHJxKBMhUSoAcBcRByCBBhBxIBBCcDJyoAMROSoABRCBBzl0SBFBKRIRUyUhhThRNUaBOBkykRkqSSlEaRYhYBZBYBVkWRaUJZVhhRaBFiUSWSVBCSUBUxYChThxFzmFFBkTVDkhGUORNSIRlRdUcUGRWUchEjUhkklRJUBjl0JxV0ITURcUKRdRFUcklxYDF0V0ITURUycUckeRKUNiJxl0F0BTaCkhGBUzEjeEcUNjeRGUITkRJxgUlzhxYDhiF0FhAzdkkhZ0YRZSODFRdUgDcRKRmDlhWUVxlVlhKSgjGBEjghCDcUkzUHlROTgzdiCHkDOTFkg3WBlTOXgxFymHWTZ0hXYSaBcUdjhxOBkzCTYENjkzCUYDVnBTNxYHNigxGUaCBnkUeBIBoAGRIRUhUDZRY3GVMYNRcxeCeRcyA1WShzhDlJlxOYGDQTQhFEQjRVRxJMl4kkhTUo",
+      "score": 1066.24,
+      "level": "hard"
+    },
+    {
+      "seed": 674,
+      "suits": 4,
+      "greedy": false,
+      "work": 1376286,
+      "moves": 247,
+      "path": "AhICKBEhCTZRkEEhkRKTkEkhlxQRISRhKRcidRdBeRORAUoAMhNBcRdhNxRSMBNRRSSRQhMhgRUiCBhCCBhShRgBA1GBCBOFAxARAhYBKDoAKRByYiaBYBkSYhlBZBFToAExoAURUBoAFxRxFShhGSExhREmWEV0VjJ1dBdTlzlBZDlhmBlzGBGSR2FBBhEBkSUXWTUBdcWRJCUhh2NSYzZBlhaDYxBCByBBgDEJmCGBNBCJAUViR0gZaRGJZRdEh0lRVikBgVQUaSBhkCMhFEcUCSYBGJFUR0hZARliYRWJUEZRgJdENyFRCJGRUSFiBUkRhZYRaRcyNjJhGRMSgRU5OKORkDWUEBR0Y0BUJhJBIxJDYhcEJyAkgBGCARIFMlFiAVkEU0aSiRBkNUaRYzFlMTGBmBkRiSGBmBkRkyWUZVNiEzUFkUNhhhBVMCWVFUASkFeUJ2IxQnJZKBk0NFR2SBBFiViYSIRyhpYbhihhdo",
+      "score": 1066.41,
+      "level": "hard"
+    },
+    {
+      "seed": 178,
+      "suits": 4,
+      "greedy": false,
+      "work": 1493707,
+      "moves": 274,
+      "path": "NBaRAhSSNxBBNBMBUxFRZxkEGRkSlhkxkRgRaSiRaBZBViMjUxURSCoARTQhgBg0cRcRhxSBdSdBRidBeBByEDoAYRQRdhKRoAeRczlSOUQxhBWDUxUCVkBTZ1FhUUQBlGFGGRcVdRaEgSlRKRZxRrdhF5JBoAoAFBYRlBARIBIRQjQBlBiRaSSDUBJEhkWBKSkUUCZUkBRlBjFkGRaUVEdRYDcxc5NoJxkEKRIRKBJBJxIxeSAUWRBDMBEGFzMSEkFhFRExGRBrMCNRNhNiNEhBmBQoQBIIUSdTJ1YiB4FiQUVDZSJiARcYUidVJyYiRjFYdCJyEBEkAhUoUVdSIYBCZzJBJkUidBJSYkQiQCRiBidCVyRSFYJiJEElcSZCYCZyJlciAiFyQiQUZFVIISdiVyZSICECViFUBSR4VBISYiUBcIJiUkdSZyBYQBRlFCIUQiBhARdCAiEhF0JxICQScBJCckAhFyBCJBZBASBHBhAhBhCRUoBxkElihkOROBOReDCUhYghSJgbmHaXJBZBloWaRUlLWUiX",
+      "score": 1066.68,
+      "level": "hard"
+    },
+    {
+      "seed": 2683,
+      "suits": 4,
+      "greedy": false,
+      "work": 1186983,
+      "moves": 204,
+      "path": "cBBSVzhxVBWBMBCCQClRlxORMBVCEBhUFxGBEBkCQDSBSROBGRYRNRZRZBKRhDghYxoAgxQxghIygBKRKBIRJBKBVBoAQBQyYxIxJBGBcxdBNyFzWBWRWBASARUlEiFSI1hRISAUeCEEEiVxUScRJSBUgRlRUFUiGRFxFSdRIShxFBWBmBUiCRgBgheBCBkBMWhyKBEiE0kxKBQRAVBBFFEBFRghcYBRQxeTGYcRcBcRQEoACBBlAToARRSDZHlRlRJhkok0AxBhCSBBARCBJpJ0MmOBWCNScyMngFGCAWGalMkhaZNiYTlqGTQsQBIMNCoAZRY7JhMsMRgxhCgTgCQ1eBdDhyWCgzWDdTdBiUgRaBUUhSFrkFaMZBkjkRMaORNSBYKTmFGcCcUMVxh1RVV3",
+      "score": 1066.72,
+      "level": "hard"
+    },
+    {
+      "seed": 100,
+      "suits": 4,
+      "greedy": false,
+      "work": 1286816,
+      "moves": 225,
+      "path": "KBYhaRJikikhmBMhkxmBdBcRGSFRGRCRCBBxEBEBGRUCURoAZxZTZxORWEVhMRUBURNRORoANBMhUxdROCdjJyeUdBdRIRIUIxklJ2SDcmhGJ3oAkSdRNxOSYxaDNhQxZCBBZBIBJhcoZyNhI4BRciZxlyUBGScSdhJyFiMokSg5aSoANhN5JRJYAjAhUJBKAyBhVhRboAgxCBQBSCJBcxcKBckBaReSByAhBBRpYxExExEjVsEkJcMBExARciVzRxQhg0chMUZcJxNCchdjJhQyQBRxMCNxByAxQBRhRxRxNiAxUMNTMiYiUzlyNhIyYhNiBMMCQ8GSBSJRMMYiEykykSlTJikhNUkxYyaRNjJDkiWaY0RjhBgReCQRBMYGRsMBOTY8khAhNMBmJhKRgzeBNzhSgBSMhReGciaRhnFREDghEhGRkVUkFGIbEBQmAl",
+      "score": 1066.91,
+      "level": "hard"
+    },
+    {
+      "seed": 111,
+      "suits": 4,
+      "greedy": false,
+      "work": 1252110,
+      "moves": 216,
+      "path": "YxQxRxcyExARUBYxcRdhBSVzURKRZSAxBhBRIRJRoAhRghhRgBgRFSASBRkRghlhmBkBmBoAhBGBFRE0JBIBQjUCGRMVkyCUYBk1SBoAQBAUQBQxoAGWgxF2gRiUGCEBGBmKKBEhJiKVExZzJRYBIRJhYDUBZxNhVxVxMhYyeBODNioAAxmBWRcxcxhyg1KBKRQheTdDQUeBeBQRVxBRcBJBlslxZ8FlNlGRecgRFygSeDQhFygTdCJxQiNxGDISgjcxNCMSQSOHk8BBiXeBMBl4QxKTGBkjaFeYJzYRdDl4gVhhiRFlGRaVYRkVUSlhBSSDlBECcoFliTFBJ4mDZFVCBSAiQiRlBxJ0BCQTORAxgjmBSRhBUDNTAzcEN0ODORaVNhMROBUUMhORViSRBkUhFZIRkpVKJaQqYMVsaDBcURgX",
+      "score": 1067.36,
+      "level": "hard"
+    },
+    {
+      "seed": 1064,
+      "suits": 4,
+      "greedy": false,
+      "work": 1297689,
+      "moves": 224,
+      "path": "NhdhcxOCcxFBEBchZzlhkBQCQBQhFBJzIRIxKRaSYBECFhJhJxQyUhUBATSRURgCCWeEc0hFWBBzBRUCgylboAkSJBJxlBNhMrOBORGToABxMBdieScjExFREENiBjVhKEJ7VxkXZxYVaCGFGXiVeRZRhSQRlxlVRRUEk3dBBxQBMnExJiBBBTVldhIVUSGCaGZShxVihlElgiYlaCIDhiQBdBBxAjchMRRxiVJBJldhJSZWYiRxI3U2ViklGRNmIVgBMndBZxYlQhCBgyoAIBoAgRhyhRBhhhBiBxAyBCCBKBlRGRIRJzYyoAcxFxGCFBcYdBdShyBxARCBNHBBVjOBUSNSIBYkEzARViMDY1aRGRBjQIZFBoYJRmaXZBBpNFkHaaYxJmZ3A3JncoVhRiUBJYYqBhR1VKhSghSLRSdVlMWXSBQhQxSVYhkyObmM",
+      "score": 1067.94,
+      "level": "hard"
+    },
+    {
+      "seed": 402,
+      "suits": 4,
+      "greedy": false,
+      "work": 1228734,
+      "moves": 209,
+      "path": "FxlxJhKRJhKBZzaBZRoAWBUyQxVBSClRRRkhmBkBlhVjUBoAYBhhSBRxkBlBSSNBY2ZBVhoAOXOBk4VhMqMBkSVhORNRJbNhJROBORIxkxIRkRchKSoAiRoABCMBgxKBYhdhhygCOCkxiTgFgRghGCFREBYCZReCGDBxmDJhBhAhBTIDYBdiJxkiibiRhhhhlhSSQhVzBRkihBCTCBBxICmDKRJyCSAhBxWBBRkiCRORRSSBGBNxIyFxMUEFGBEhAVFWaBFhFhJilhULRRBLczRzkSNDQRaEhBhjFhc8YRRhaEMMhBCcGBECgBSBchBBAykMKRhkcxlxORcxaERxlBOTA8chMMkzRxhkCcQCdDeBIBZ0CDcFhkcReBdRchFxZ1BlODgHeHhZUsYnBnY7RrhTNLSMlMZSJX",
+      "score": 1068.02,
+      "level": "hard"
+    },
+    {
+      "seed": 1799,
+      "suits": 4,
+      "greedy": false,
+      "work": 1176996,
+      "moves": 198,
+      "path": "QRaRRRdBeRWSUxGSaRaRhRhBchZRoAAxAhBRCBhiiRhxEhgBGBeCeBYiGRaBYhFhcRGCBxBhdhBxgCoAUhURBhQBECFxURlRcCoAFRiRExKBJxVyJBKBJygjaBUiVxWBURJWYiJjUneBNyJIKRJRJBJxJhJhBBJBUhByFRCClxAUSRIBQsdBoAVBhRhjgBaEYBY0SBdBNVBRkBkSQiSCoAJBJSAhgBhJB0EBBSEDUVGJgaSKFKQbNCVBMiE7ZBhqWEMbZaYxFrYchmGMATYHFjU6QRQBEBQTRRNKFTMRQ7QRQBkCNMg8Q8NxYzJiJxNElyaSNhNRBUYBdoUYdRcDR0BFcGkjZYlySVVolXaYk6WZdWF5MakKGblBlRlxkBJTeMV7BbVMhceM",
+      "score": 1068.09,
+      "level": "hard"
+    },
+    {
+      "seed": 138,
+      "suits": 4,
+      "greedy": false,
+      "work": 1417837,
+      "moves": 248,
+      "path": "JBIxAhcBeRlCEBZBBzBBYxUhlRYhYxUiUhBRghFxlRkhYBFRkBMkNhNRNRORYxFhEBgBQSoABhUBUClBlRiRhxgRViRSoABxYxZDaRNhBSoAIBchdDoAGBGRliURmBWRUDkTMRoANxUxBBkBA3mBRSeScBcxcxQhgyRUZBdkSFlCGRUXcRcxVyBTFjcCV0UxhVZ2eKNxBzAxUGNSA3gMBxWCJRQhVBEDISIxAjFScVkBI0iTVylTeSGEBxUDMkgEFRBykSBSCTUDI0lTBSCRdSQBWUFBARQCQiAiNEQFRhBlMJQxRxk1KSQhQBhBEhgxY1aBZxhiaEZRhUZxeERhOFB6ZDlicKSTBKkDGRATgJaRFzaBAZdjmBF5kBaTRqhCmDcZaaBxRxdil6SRFJYCcaR5hDGKQThKlhBhIBSKaSFDcZlySThqFJYaAhKEJRIBJUgkI1JkQpKaJBMrQxIxKBAiITWEVhU0ZVg1UWNaNDcyFGNE",
+      "score": 1068.72,
+      "level": "hard"
+    },
+    {
+      "seed": 1509,
+      "suits": 4,
+      "greedy": false,
+      "work": 1427102,
+      "moves": 244,
+      "path": "hBBxgxKBIBBSkBkhiSmDlBkBFxGRFxGRAiCRaRZxBhgEghGBEhIVKBGFNhIxIREhKCMiMRMhMhI0MlUyhSoAARkBlhYCZxlRkSaSZRQBoAFBFCdRoAYhcTZRYhAidRcBBqoAeBdBeReBRyZxSBdEoAeBcBdRdBExVCYRhiiRhCGRFBgRQTiRhBiRCBIBAihGhxBBGDcRMhh0ORCBSMlCWSRSQyKRQScElhiRMSB0kTZRKSGBEiYMdkB8VxYEEykycxFCdsNROSghNCWBZ8QUBkEyIzYEhRkiJjOBOSMSMhA0QENFORg8MTQ2SBCEQBQxQhQxkzkhmDVxWDZTEjWUUSNVFGk0BhkSQHKTcBNKYxmBc7VBdhNrNxA4YMB7iRSBRqcLNIgBgUBRcxkRZ6NhBrQjAxQFGRNBGEEzAVIEIxA0QBdKmBYLB8MTUGJRAmUDUzWRJYAjEJUZhbGCFxCJkEWcKWJBVhKROUMkRrAk",
+      "score": 1070.37,
+      "level": "hard"
+    },
+    {
+      "seed": 507,
+      "suits": 4,
+      "greedy": false,
+      "work": 1360720,
+      "moves": 219,
+      "path": "UhEBFRFBiRGBNxYxYREiQiSBZxhDAiBRBhBBAhghMCczghExcReBdBBymCkBeTkUVyVBUBdCaCWBlxoANxMlgRNxVBNhoAVBUheBFyExmBSSFlRURyQVcSUURRlTSRCRAxBRIBUhASCBUEKCcxlxYBJVAllBOSQxkxeRJhUFNxJFJBcxBVQGlxORJCgjoARRdBQTchNxNBOSSRMhUxUhU1BBAmcDeBCDcBlxaRkDdShRRxNGUBUyI5CBCTRWBBcBghBxQBVGdROJkDgJR2VBdWIxA4AhCTBxQBKRBBUGOYJROBlZoAVBWahxhjmLhRGBoAhRiTUDlkhBOBAkMDJFiTIxcxJ1ISeWKCSGdBZ5YVlzZBBUhqBhZBJhKBMiKTIxJhJxJhRjaGdBlGFYGEGWAVEnUYJXQIlLRRkxWchKmCkxCINig8aCSK",
+      "score": 1073.6,
+      "level": "hard"
+    },
+    {
+      "seed": 2203,
+      "suits": 4,
+      "greedy": false,
+      "work": 1361873,
+      "moves": 213,
+      "path": "dRcxdRBxkhhxMimBMRQxNykRgSARNxMBI0QhZBJCKRNVgRYxIxIxIxZBUoYxVBhBFioAdhdDcxaSdihRExoAEBghgBGFeRdhFxEBICIxcxFxEBoAZBYSaSNxdjOBMhURYWMRJqNDhCglMSaKVhUyVxoAJhZylhghhqVhSRVhQnVxMROTmHkBMBRhQ0lBlCOVkmkylROSYyliWRiTNSYyJmgkaGMRkjNhI3YhhmWCOTNUY2lkZTCRYBBkEhQDoAJDlhlhVhWHQkZEQVdhhHhxQJgyBaB0AiZxYkdHNCUJMhOGVhgiBpKChWaal5QiWGhChkGGRiQZcJZWBLkxISORg2VmYiOGY0cCIyGClhMiISByCSgyBxh2CBAhAhQMMGdKQ7hxRhRhEycSOCBnEyISgiGDITJUhTYnGKYTUXGRia",
+      "score": 1075.6,
+      "level": "hard"
+    },
+    {
+      "seed": 1948,
+      "suits": 4,
+      "greedy": false,
+      "work": 1141306,
+      "moves": 170,
+      "path": "kBVhgBKBKBJRJRIxWDQhkxlRKSEhGBYSNhQxRRFDZSBBCCV1aRaBYBFhFxEhASZxBhBBBxoANzMBJBAiBxMBMRMhNhEiGSUxhEURchoAgBORoAaBhDhjdhhxaFJhZzRzZRNhg3oAhBghhxlBZRORRjhxBhBRBzFxGRRxQhICMYIxAymDkikTcBgRoAlBlxlCiTmESSVhWRVCFBJRciIEJyh0eHVxhXWJBVQFU2dURWdhV7RyRTdFQmVzJYcmV4NXc5dhdjh5eKl0eVB1dmBxcCV3dcF8ByUcIGcjh6eLklcRRxcCgbNLI7QrJ8EsGRecB4kscImBZ5aDJsaBdpCI",
+      "score": 1076.38,
+      "level": "hard"
+    },
+    {
+      "seed": 159,
+      "suits": 4,
+      "greedy": false,
+      "work": 1398475,
+      "moves": 216,
+      "path": "hxJBdCFxhxaREBExgRhBFCFxJxghKCEhYRISYRaBlyNhoANxNBMhMhBhlxMhkhOBARBxAxARkRMSAxBhkxBBWRUBoAZBhhoAUhBRchkRaRZTEiUVVBNBgxVhWBcxZxVxkBgTiSCBBRgBoAcxExlxFzFFExJxISJCckF0EBIVQioAMBQxJBIDZxZRYxA1gBaCR3IxhzQRVBFiFYYSFjcaN5YzNkOBaENhNxMhMBc6Mbg0eBNlF7QySBWJQyQhSSWRdcRhdmASAxBxULEyVhUBARYRNSViNVZSFhExJSYxlhiRUiaBViUVYSdRISdBVBhhmBaRdhczEicSJydTJxUjEEIUcidBJzYxJhJhJxBkcFcxQyZGkBkzeRcxiZOXQ3dBBGNYQ4SBFJWIRbNLlpNxQ8SRSRZJQKRxh6dMiRWLCagsmMKc",
+      "score": 1076.93,
+      "level": "hard"
+    },
+    {
+      "seed": 2362,
+      "suits": 4,
+      "greedy": false,
+      "work": 1338840,
+      "moves": 204,
+      "path": "VxJRAhMBgxWCURdSRRZxgzMFRxSRB3CBYRaBZBVEaBliBBBBmBFylxkxUBGBFRkROSNRoAkBkSGVGRSBExSSFxQWiRhBQSgRmBKRcSIRJBdBeCoAkRGSGRFbgRoABhAhAxchhxoAFhcCEydhlxmBNDk7gSgGhiFiBxhxQzCFhGMUNCVhNRE0YxaERplBaaZBlKiUCDYBORMVgzkRaClkaVYRRqIRZbJRIRJRlFIBMDIxWCJRGSIRoAZxaRKRghhEMhNRViUDA0QFFBFCExCYEFQyQBCJCBMCBDIRKCeBdBdBYCFxNlAyhRYFgsUhNiQ8BVMMWFYSg1CMNVFBgcIxVlJcYFNRkolBJIA1EskRKceDlycJR4BJSadJl6QKdLchcRdBNFhzdEWBQaEsRRQBAbgR",
+      "score": 1077.14,
+      "level": "hard"
+    },
+    {
+      "seed": 703,
+      "suits": 4,
+      "greedy": false,
+      "work": 1264469,
+      "moves": 183,
+      "path": "hxYxaRZRZxViJRKRBhJRIBIxIBVzAjBxAhlzlRiRCBgiCBkCGRlyGRNRMRkyGSEBEBQBQRSBhCFCgRWDVxoAAhkjRhQSSToAMRBRcBoAYxFhECMSMhOSQxSRMCQxOCNBNxQxNCMhUxVCZSBCBklkmBgEhBoAORIxA2oAQxQxQFSSEBYRNaMRljkxCXARUKIBghgxWBWBFRgRaEZ0YVhGg0WEUBcUcBcxNGNxcyl4Q2eJdBBBFEmDGGYRSECSQIlCeTZzJjIBkDJUgkaEJFJhISgpcmQXN2CcYxNjlMaTU0RsJGSVYMRRNkUxZUBseJk1VEkjMGY8CWh5hReKeBF7cBR0clJ4dZFxhxV6EhkWELMcAs",
+      "score": 1079.92,
+      "level": "hard"
+    },
+    {
+      "seed": 1939,
+      "suits": 4,
+      "greedy": false,
+      "work": 1496470,
+      "moves": 221,
+      "path": "kBVBlRkRchlxFyNxlxhhiRhxghEhVyWBVBQjkhNxSRQxGRRxNCVBFRURNRORGSJxYiMRgyYRaBaBRhoAODeRciQRBxAhBxARBRAxIRAhoAlRdRczIxJ0ARoAFRcRgChDEDQ0c2oAgBhxOBoANhRhNqZRYRGCaCRhQxYzIRIxJBFyGCISgiWCI1VhBRBCJhIBYiRlMGNEY1NmNlA8g0hCNEgxaKgMBhIDJhIBIxKRKBMiAhBjEkExQUFlNBVDdTeCFxYYaBgFaScDF4KHIRgXAjA1IzFnEBYHQTBDEDSEVEhUQWVGNjQ4WCZDE2UhhSMWFFExIRWCMhliQlkRYSlhiSlTlBKWAjUDmHCXgHRUlIeYB4aBUEkZgxJTCESZUjFJNhIzQZgEcrlJGZdhJrdRcBeBcRMDAYGLYbZRhsRqlKlRGbQbZaU8lcGcMc",
+      "score": 1081.21,
+      "level": "hard"
+    },
+    {
+      "seed": 1683,
+      "suits": 4,
+      "greedy": false,
+      "work": 1327422,
+      "moves": 189,
+      "path": "EBFxQBFRcCNxExExgRIxKBcilxkBlRiRhRhBhRVClScyWElReRdBVyWRZRFhoAWToAIxUiVBhBOCYxZBYRZRZxdDZxhygRoAhRGBkRUSJRKCIxlhk0lhkxKSJxlyKRGSMXKBoAFISJQRcReSdkl2dXh6ARCBBxWXNBZVYhaSKRYhBxCRCCBxBSBhUIgDoAAhcBNxNCcjMiMTNxMRgRhxCFkBGCNxkSkCORYxBqJigiCBAxUBlYCSBRlSEHIXE4GEYcUbQXJyJBdFhkhxUiBXeRJyGHcSUHYllxBnIFhXchZ3JhEieHKSAVh3kCcnByKXciJhV3KBkngBGFeXARJ3hVmHYRSYQSMZSRhHSKhYk5NKRsRRSBNRVCeHhK",
+      "score": 1081.81,
+      "level": "hard"
+    },
+    {
+      "seed": 2402,
+      "suits": 1,
+      "greedy": false,
+      "work": 102904,
+      "moves": 113,
+      "path": "YBoABRCSCBCBBhViJhcBoAMBQRoABxFxgRMRhRCCoAEhIyODMBUxaRoAAhBEYBaBBiYjYWZRViYDZRFXF0IVE2ATEEFhGBWKEhgkSFFBFhgaghiRhBFKclWBgSGChDURJcVhURVxJRIRJhJBNHIxciJzkiKTMjOBNxORMRB0aUOBkKkxlhkTaRRsQxQhQRZMQRgSJEQ1kilBeccRF8lBBKR8dROXkoJaV8",
+      "score": 898.98,
+      "level": "hell"
+    },
+    {
+      "seed": 797,
+      "suits": 1,
+      "greedy": false,
+      "work": 104549,
+      "moves": 113,
+      "path": "UhJyYhgRiRoAgigRITElCRoANBIxJnJhlhMCNxUBUxoAFhJRRRSSQCJBRiaUoAQyQBFRdRcxcykhoABRFxFRRRRRdSchdDdRcBQDhBhxgBhBSCiTFCYSOBMGgxaKZxZRYhgqICKBcjI0YhYhFjcRl0KSMmOSc0FykSkhMllBOBZDlhGTMRkUGWFBAVCUAhYBAiBBFFUJWTUjNRUSBaUbWBIFeCWBAWCBGG",
+      "score": 900.35,
+      "level": "hell"
+    },
+    {
+      "seed": 2606,
+      "suits": 1,
+      "greedy": false,
+      "work": 115782,
+      "moves": 121,
+      "path": "UBURAiITUBJhZCZBlRMhkxoAExFVchoAIRARJSIyJBJxRSVlNDoAEhEkEBEBEBI2KRcBFxYBNnZxYxlyUxYRFhaSQRghljCWARYDBlkHoAAREyQxWRWGBYAxBhQ0QkRhcBByQBBBQCBCUKoAAxIBUBEBUxJlYmchgBdYdhBhcBcxdRFSQRdBN0NJNENiNxMRUbMhQkBxkBkSCRkCkhlxZHhXOBgyWHhoghhBgxghJDFCeHgIA6",
+      "score": 903.9,
+      "level": "hell"
+    },
+    {
+      "seed": 302,
+      "suits": 1,
+      "greedy": false,
+      "work": 116196,
+      "moves": 114,
+      "path": "QxUBVhURUBECBFNiIBoAaRlioAQBRRVDZBVhJhRadBoAEhUBkRoAQRURMRMRQBRiRRSBgicxdBoAFREHVCdRFRGBlSkRlhlRRTSRlCkBQCBiBCCRBCBBBRBRBxNRECFxFxExMTOBU5NaMRNRBSNxlyMRIBITIyJRIxAhICaUaDhmY3ZIhCaBgSiRKRhBgRASIBIxgRmGYhYxAxYhcneBGBVxcCeBdBJJeBCC",
+      "score": 908.8,
+      "level": "hell"
+    },
+    {
+      "seed": 1716,
+      "suits": 1,
+      "greedy": false,
+      "work": 114845,
+      "moves": 109,
+      "path": "QBQxRRUCkBgxIxmBKBoABxMBQxZBYBaBZxYhcjoAJhgBoACRBiJBRyVxNxYzoASBSBGBg0MVEGkBNkA4JBhxoACBOBORMhA3NIOBQpRjSRIbE8ARCBWRGSFxGRcSAxEDFBFBFREhgnJheCUiRSAUBRIDKBmHKRWUkHkRORkCaVghmGkxVBUxhXUYVBUxIxYVYzclcBeRdBcRMXKVl3hBcIB4dJ",
+      "score": 911.27,
+      "level": "hell"
+    },
+    {
+      "seed": 913,
+      "suits": 1,
+      "greedy": false,
+      "work": 114449,
+      "moves": 107,
+      "path": "UhVxIyOTaBZxRxhydmZHZxdShRExoAlRQRoAhSGBFSEhFRBRlRNhRhoABxJxWBgykxeTGBoAFBMRAxZxciVxUooAUHQBdBFBYRJRJbFTExVEMShhmBmBlXlRNVNBkxlhFjlhY3MaNxMhApMRJhIBELKBSJJBJxNBdkBxgTgRAhAxBBMBAyARYYaBNicChycTcBIBcRQkQ4QRMYRhBkZIQp",
+      "score": 912.41,
+      "level": "hell"
+    },
+    {
+      "seed": 332,
+      "suits": 1,
+      "greedy": false,
+      "work": 140678,
+      "moves": 104,
+      "path": "YhJScRcxcREzIxgxMnkxKYoAJhORQxSRQxUxUDWRURNVVGNhCUZTEyoAAxQxNDNDNhFBFhGRExFRARNiGSIBJBBCIRAxBhBhoAIBoAAzARUxUxYRYRYnYRJYlBmBcBdBoAMREyFWQRdBcheBJyJBcjcxZyZxV3JTlhk0gihjaFhWeKgbhRJSSFhGgxgxAxMUQ3lIGUlBkxkxQyAx",
+      "score": 932.48,
+      "level": "hell"
+    },
+    {
+      "seed": 520,
+      "suits": 1,
+      "greedy": false,
+      "work": 147208,
+      "moves": 109,
+      "path": "UhYhITYBoAAxAyMkYhEBQBgBdRoAdCRkQRQhYldhoAAhOBExoAMhYhoAEiYhchAhFSEkEBFxkBMRUzNFMhNBJDBDQhRxRxQxc0BBAUAhQhdBcBRxdCdBN2MhMBQDUhhBGGgHCBIGB3IRKRJBIxmCkRGTUBWBFRYRYiZBRjZUhWWRiRVBVBhBSDUxAxgEhBghmGGRkiSRkSkBkhgnECOUkVCXkY",
+      "score": 932.74,
+      "level": "hell"
+    },
+    {
+      "seed": 2569,
+      "suits": 1,
+      "greedy": false,
+      "work": 175633,
+      "moves": 105,
+      "path": "SRSRKRGRaRZBZxVBFBVxhxBRYBoAEBEhEhExKTIxkElWkxkBQxYhJioAaBKBeRBBVBEhMRoANRNVUnRxQToAJRZRlRRhoABxVxFRRRJBMhhBkxlxlDlxSZRRQRFSEkKCJxBBBxA3BSCRBxBxRRhIgBiRhxOKgbMRNBMhNRNhUHBZULURAbYCVhYTZzJycTeSchdEJxcicRcBATIScR",
+      "score": 950.93,
+      "level": "hell"
+    },
+    {
+      "seed": 471,
+      "suits": 1,
+      "greedy": false,
+      "work": 219888,
+      "moves": 114,
+      "path": "UBBiZDJBlBoAJhBhFhdhMhVBhBoARhIBISURFUchNxoABxBydERlVBNRORlCJxJyEBoAEBFhZSYWSBoAKBRhSWRmRRViWDlXRRZKhlRrhChRWDZcWBgFJRIBQDUhFBFXISchFzUXFYFBISMhMhEzMUNhFkc0V4cRdRchAqMFcRMhgxhRghgROCgjAXY2ByBBCBBRFaQDB0kBiRkCKVkWaRkilxF2kBMGCakr",
+      "score": 963.98,
+      "level": "hell"
+    },
+    {
+      "seed": 772,
+      "suits": 1,
+      "greedy": false,
+      "work": 218521,
+      "moves": 113,
+      "path": "QRhhNhlxWRRRNBoAaEWBVigWEHEiMRMRNhNRoAExMSgRJxIDIRAUQxoAWCiTk0NFlBJRGRYBoAJSIxIRYRVjYEoAAhBllhMBY3Y0MiWRUzUhWRRRJFJBJxVxkjlSlCkhlRJUNTEhEzErUadTJ8cjlxeSF7dBJDcxGBcRUzN3eIkSYhYRE1BTMFAxBhARAxAhUzYCgaCDgEGMhBNFCEJCgFCFQDQCQBgGQB",
+      "score": 964.12,
+      "level": "hell"
+    },
+    {
+      "seed": 491,
+      "suits": 1,
+      "greedy": false,
+      "work": 232335,
+      "moves": 120,
+      "path": "YBlBFxKREhEhFxVxoAFhYSkRkSoAmBoAFhaSkTFUQRUFoAQhYhYiZRYhaBRRUDcxcReBRhoAEhEiF3FhMhI1lhMXMRARAUMRMhOBNBFBQjQiSBQBMhMBMRNxQxQRhDhzSDgkhCGCiTgxWBhSgRiRghQiVDWBNSUzUBNTU0WBZTFhAZcMdheUcBcBcxSTl8lBlxkRYTATBCBhAhEjBhAxYyBRhSIBUmIZIRQTMoIZIRARIRcR",
+      "score": 964.78,
+      "level": "hell"
+    },
+    {
+      "seed": 1594,
+      "suits": 1,
+      "greedy": false,
+      "work": 241454,
+      "moves": 108,
+      "path": "URVxoABxFxQRYxYRYRcToAJxIyVxSRoABBlBdBR0eHiYkqoAeTSRExNyoAKReRcDdRBVORU3NIcxEyEhIRKRIRJxIRMmMiklYxMiMRgRFBExEhkliRhBKIg5hhhxiRWREhGBgSgRSLQRSBCBSBQxAxBhFkQhMRNxMBZ3BiBRIClkkBYHaBhiYjYxlBlRJTWWURFSUTWRUBMBBxRxGTkLkBYB",
+      "score": 976.27,
+      "level": "hell"
+    },
+    {
+      "seed": 1382,
+      "suits": 1,
+      "greedy": false,
+      "work": 433317,
+      "moves": 109,
+      "path": "RRQBRRAyNDNxNBdCkBIBExoAFRExExEBJRJRUUlxoAFRARIRQhQhdBcScxF5hhhBZChhghmBoAVhRRGRMBcBcKghoAGRORkDkCQhaBoAJjAhMBQBVBVBIDkxcxcBeRJ0dVJxQhJCJRdRkiFxFhMUNTMiYpYRNhA8ZCYBZxWDQEYBgUmBkhUxNRUyWRFZU6gTmChEOMeCA4AjARAxE0CBSECBKE",
+      "score": 1026.15,
+      "level": "hell"
+    },
+    {
+      "seed": 1141,
+      "suits": 1,
+      "greedy": false,
+      "work": 556146,
+      "moves": 111,
+      "path": "WBWRhCkCCToAFhSBiSoABRUCIxWRNSMBOBMBoACBcBQRoACBQBdBoAQzRzQxCBhCgygShygRhBKBgiKEkhkRiVkGARURRUUlWBUTURkSRRlzeZkxkBlRGREyMaELEhFRUkQhIBEhISKREjEhGRASBBJVIBMBU1MGYxZRRhdBB5cKeRcRAaeRchUhaSdhMCMRMBExYSlnY5YBYxQxIDFiYTYBEDYBgB",
+      "score": 1046.34,
+      "level": "hell"
+    },
+    {
+      "seed": 93,
+      "suits": 1,
+      "greedy": false,
+      "work": 852143,
+      "moves": 111,
+      "path": "WRkiAhAhI1MGBHCRKRkjkBUBUhkhJWWXMhYhZRUSBTcBAiYBoAVxRRIBKVJxMBMRMRgRoAYScRF0ARATBRGIYBZBFjoAFhlhBxJBQydCoABBdhkBSSkDoAKRIxNydDWBJRIBUCcochAkdBeREhNxMTMhIyMjMBgCSFSEQYgqEBFhEhQxZCaSRjQRcRJBUhWShxhZSChDgBEDhhhxNhhhJhRzkHkGl4",
+      "score": 1083.27,
+      "level": "hell"
+    },
+    {
+      "seed": 94,
+      "suits": 2,
+      "greedy": false,
+      "work": 129601,
+      "moves": 132,
+      "path": "FhFxExGBaCcyOUYBYhZRcRRhNxg0MFORGCkWhzkheEcheRiVgRBXaSNhgxSBoAFhQBSRSBkyKRJkIBNjMhoABxgBkBgCeCeCURRRJBJSYhJyJhljglIWMhNxA3CBQBoAEBJxdCRzZBVhkhoAQxCRAyOFMXAyBRoAAxIBQhQiMCMSUxBSBCBRcBdhhxOBhGeFlhkCaTlYYxZCBDEDGYJEAjgGOBgyWMVhVjBWUHJUV7QkNSU0Uxk4UBIFGYlpWRlSFYWbkMCc",
+      "score": 907.01,
+      "level": "hell"
+    },
+    {
+      "seed": 140,
+      "suits": 2,
+      "greedy": false,
+      "work": 139338,
+      "moves": 125,
+      "path": "UBhhFhJhFhlhaWEBKBExExEBAkURUBQBoAORchcBYBdhdhJiNSkyYFNjSBoANxciAxA1IDQhKFIRMnEyKYVxlYh2khoAUxUrYhaBdhcGkRcRdhBnlnkBdREjMSlxiSgBoAJRKTZBBhB7NxRyoABxFRORkyhhhRgxgygReCcjMYE4aShzghCBgBaJaBeDNpIxNySBQxRxFBYZRilCeTF6GSCRgBFBVDCCQHBoAxFBI1JRdaYqJLhSUEUxA0",
+      "score": 917.42,
+      "level": "hell"
+    },
+    {
+      "seed": 149,
+      "suits": 2,
+      "greedy": false,
+      "work": 163897,
+      "moves": 138,
+      "path": "AhBhURURVhUhRhQBdBhxKToAMRMhSRSScxoAJBJCVhEhQUZCoAIBORaRljCCoAUhUBVBURQSkRkhk0RhRToASBSBFBFFMRQ2MbYRMBVhgCZyYBUDlBljZXYDZxQBlBlxlxZxZBlhmBSBhjeDJxKTKBAhSRJCElgVJWAmSCFHECFhRncCdDdBchFxeSZ7cRFiEBgChChxeCiTkWKBhCGHQSNCMhA8ByFzIYIBKBeDAiEIBpgLMMgxY7NxJiORARQICZgBhxBxhhFhYGYBUGdW",
+      "score": 923.95,
+      "level": "hell"
+    },
+    {
+      "seed": 286,
+      "suits": 2,
+      "greedy": false,
+      "work": 217931,
+      "moves": 130,
+      "path": "URgBoAORNBkCKRMhNRdhORIyeRcBhxUyoAcBJhlBJRYCoAMBExdBkRMSkRiRNCE1ASFjoAFxKRJhVhVBlCkyiRlDWRJRUSVBRUoAYkaEVBNRNjg1NhdhhBgBU2VxN2WRgxFRF0cyQylCcRlydjByAhMFQjRyRRJ5gxhRZamBeZZxZxB3FhJxYiIDghYBYRARFjmKlhFhGREBEBICQRQUQiZBlhSTSRQRAXJCQTRhFDQ0AWByV6hakEAlAxAxAxI1ARYW",
+      "score": 953.12,
+      "level": "hell"
+    },
+    {
+      "seed": 155,
+      "suits": 2,
+      "greedy": false,
+      "work": 289563,
+      "moves": 131,
+      "path": "gRGCCRCRWRKRklmBGBQxQBFBEhQCVBIXglJGiRCSQIYhYBZRMBchoAORkyRhVBdRoABhaClhYzoAJRIRkBCSBhIBYiZBZBFCJDMROUMjBhARoAYxUxYxdBkRBhoAWBiSGRORNBcBcxcBZxaRIBgBViWRJRKTciJTUHVxNVMBB4ExgRmGWWgINSMhc6MbcxeBJyIRAZExGHgoGBFxmHRykTkGSRhJeFl1lRkBMCFTgWgxhhBqAyBhBhQKR4FGRXJJQ6BKRr",
+      "score": 977.12,
+      "level": "hell"
+    },
+    {
+      "seed": 37,
+      "suits": 2,
+      "greedy": false,
+      "work": 326045,
+      "moves": 138,
+      "path": "eBZxZRJRUjJ0AhUBaRhiaDKCMBoAMBYBhhBDhShkoAIxUxVDKRMjkSOBQEoAEhAhhhOBhioAhBoAFhYyMjMBNBcxRySBRxRRQUZENiORBiBRkSlxWTNRUyUxVBFCkzWRVxRYRRBUQxAxYCgyGEAThWhBNCOIQ0SBFEGDQUBCCBBhlhBxBRYFYxZUNlYXkxFsFhFBNBFBExFhMRkxGRIUliGVkWkxkBlRdRdiJRJhkhJzUhJVIBcGZ2IxcHF2dIcRhxcndRBXR5JHQ4dKcxEx",
+      "score": 983.45,
+      "level": "hell"
+    },
+    {
+      "seed": 172,
+      "suits": 2,
+      "greedy": false,
+      "work": 382573,
+      "moves": 136,
+      "path": "VBhBhhhBSEFhlhAhBRgFhBZURiYzQhRxRhYCJxZBFhYCFhGBGRWURRVDRTVEUxVBhBJSJRQhKCoAUhcxFxcjQRcRlxdCRyMioAJBOBAxIyhieBoABxVxcTE0oAaRZRYzdBcjhxgxoANxhxlxhyYRhSBBJRITOFN1E1FxFhFhhleMNxMRYVQxdDeBNycyZzRkZ1RiQBVBSDlClRQjQ0UzhTlBlmaWKEJhknQhJCIRgUkRMqExASCTBiAWBBARkUBxV0dKJ6UCNSVjZYUL",
+      "score": 998.39,
+      "level": "hell"
+    },
+    {
+      "seed": 165,
+      "suits": 2,
+      "greedy": false,
+      "work": 396009,
+      "moves": 126,
+      "path": "VxdSgBkBkBlhVDaSZxZBoAcRmBARYBZRCFoAYhhRgViSKCKBYBhkoAEBYxoAMhExGWFEExYxMkMBVxBSgBBzoAKBMhgCNRJHJhIBFhUyJRIxghSHdBcDeCODhRFxFhghGBFRBXUShRVDWBUhUxNSNRBRBhBhARBxgRCBAxMCNBJCIxIRIBMCIBkhkYMRkzlCkBCXQKSVQBSRhBSCR0QhQxSRkyhCSDeXhzckcycBYBchJ3FhZEVkZ1RlaWNp",
+      "score": 1007.18,
+      "level": "hell"
+    },
+    {
+      "seed": 46,
+      "suits": 2,
+      "greedy": false,
+      "work": 459087,
+      "moves": 142,
+      "path": "UhYxaBlhICMhoAJBICFhoAFhIxKBQhchoAghBBCRATJCUhJ0oAVxeSEBIBMhNhMiOBoAQRQhdRNxNhFiQyRhQRQyQRQRRhJiIUUhkRWRVxJSVDZYRkSRUpWBBBARCBAxAiEiQRgDAkARIEgiZGNjIyMlNhI1dhUhNWORMBaWYyZxBhEBIxYiaCZBlGCWmJCRORYxBBCBEBkFFhFhkRSRFCUXhSgRkSCVhhgBELaBgCgBKCcCRykWkRcWZyczcxAzgDkRCVcBcBcBMKdRVzkGlxB2ebkc",
+      "score": 1010.91,
+      "level": "hell"
+    },
+    {
+      "seed": 18,
+      "suits": 2,
+      "greedy": false,
+      "work": 466400,
+      "moves": 138,
+      "path": "aRMRZxNRUxgRgBSBoAGBWBgTYBUhVhMhoAQxBxEBEEFCEhMSOSoAKBKSaRRhVBZRlUlSkBOROBeBoAURkRcBoAFxMRMhNBBBQDNhWBkzGUExkUWWUilYE3EhchRxBFEBFBIWIBKBIxgihBgxOJU5UROKE3hrQxJDJRgShRmBgyIxIxYsAiARIDB0cGCSBhBRRZCBAxUMRTZBYBZRlSaRaRJhYiJiYjZBRjQRRhljSRKTQxcRhxklKVkGcicyJycjcBEFJzcEB0cFdRNVNhBl",
+      "score": 1014.43,
+      "level": "hell"
+    },
+    {
+      "seed": 116,
+      "suits": 2,
+      "greedy": false,
+      "work": 561413,
+      "moves": 148,
+      "path": "QRkRZxghhxeDCBcxeBeRYBRhQhNCQjhGgRMRAxR3gRZCYxlhmBmBOTNxNhUxWRRyllVhdaeRBBQBBCBxoABBFRZxKBNRcScRlRBxCRQCSSBBoAUhdRJyViVBZToAgRCRBxBBJBNxaBZRZFECGReRgRoACBiSdhBiMhMThBhBUBgxaCgDoARRaRQiNxAxUCdRlieRFxFTGRFCcSeRV2FUVpWLOBORURkSKTEkQzlFJFIBEBFUAUcJEFlzkTKTJTNTYpI6MqE0IbGMEhEBkEOUl1eYYiIUIRJBQYBKRrVq",
+      "score": 1025.22,
+      "level": "hell"
+    },
+    {
+      "seed": 263,
+      "suits": 2,
+      "greedy": false,
+      "work": 561224,
+      "moves": 126,
+      "path": "WBhCgxlRaRWSYRYxQzoAeRchchdhdBcBJjlkSSNBhRFhFhhxoACBUREicRORSRZxoAMBeRJxAiJEJRdilCoAUBUCRRRSdBGBFBoAMhAxMSkRlRkRNzMDNRgBmBJSIRkheUmIlxkxkBYyJhaUYyZ5YRZRFRFmFyEBFxYWBhCRiYSBR3QSMUEBQhExYBUkQRBjBRdYEBMTNxU8UlZTVkVBBCdRViILKBIRJBArGEaCZEIMgrOMA8SJgLKMgBMB",
+      "score": 1037.36,
+      "level": "hell"
+    },
+    {
+      "seed": 173,
+      "suits": 2,
+      "greedy": false,
+      "work": 660925,
+      "moves": 125,
+      "path": "SBQxSReRCRgiJTFhZSoAVBcxgxJBeRZBoAJSJRkxSRkSaRZxaRYRUUljaUJhJRoACRGBcBhimCoABhQBUBATAxUBUTV0lRoAYxYSNhghaDFjEHEocBYEZxByBRARIJhEBqAxARIRgjkRgBgRhxR0gBJEJRUSWDVxWRUBcDMBIxCHkJkhkBkBMCNSMhNyMjMiMhg3hzeGchJ0MoMhNxE0cWR2QhlBSUQRASGBeGQxICA0kEEBEBEBMKYaFb",
+      "score": 1052.12,
+      "level": "hell"
+    },
+    {
+      "seed": 5,
+      "suits": 2,
+      "greedy": false,
+      "work": 734930,
+      "moves": 136,
+      "path": "VhghgRoAAhMhFhaCZylBaRZBZBVBFBFhFhGRhjiRKDFhIRBhdToAVBVjgBoAIRKRkiITIBJBoABBNBExOSeRKBORMBIxVBaBdBchcRURdREllRkkVjoAFxeSJhWBUBURcRUBgSdRVxJbJxhxgSgRh0YiYTaBaEYRgWZRCDCDBRBhkDFXEikRYXlkkxkRkhCUkFEoAWAxUHBYMBSRVIQJQxNTA7QDJLMrQxQhQmVDRURRFWNCI3QjQxY0MBRRlREBMRg2EiMXMBcHF3co",
+      "score": 1054.88,
+      "level": "hell"
+    },
+    {
+      "seed": 127,
+      "suits": 2,
+      "greedy": false,
+      "work": 845562,
+      "moves": 148,
+      "path": "VBVhaSkjlRkBhxgRUSRSFCdCECoAchchBRBCoAWBAhdBeRdBcxliByBhCBWBJigiWBVCUBRVUmBSBBoAFxNBVBZRZCoAJhUxoAQBVxWTYRGScCEBEhEBYRZRYDdhZyZxYBaBZxYRQRgSNhMBYxNyRlRUQShBmCQ0QhlEMkOSYVRlRRZVNBMhElNhNRRRNBhTaBljSRlCWTlUKclBORQxU0JRIRKGJVIURSJBAikBKTgrSBhCeDlziUhhFpFkGBFBFBFRNUk0OGIcJBJBBGUHhXBpQIcoRyBKBBARIIB5",
+      "score": 1060.66,
+      "level": "hell"
+    },
+    {
+      "seed": 247,
+      "suits": 2,
+      "greedy": false,
+      "work": 904815,
+      "moves": 144,
+      "path": "cBEBhxaBoABBMhQyJiAzYDWBkBoAEBUhWRSRQxljYkNSRxJGQnBCQDRRFxZBoABxcCdREhoARSARAlJGhhJxVDoAYxFhaDYxkxSRliRjaGYBRnkBlBkBkhgmWRSBVCJYU5VzVhUxlSY4lhUjdUeCBxAxcCRydDcxJzeVdRN8NRODAzQDNGYyNjNhk1NWQ2FCYRGSMXGYFRccZzEhcUcxg1KCJoB0kIAZIRkSCUYIBpCBSCgGiTKBJBIRMXEqFBhCWBAXQEgyiRhheEiVKLWGFXUIhXhRhhNi",
+      "score": 1068.57,
+      "level": "hell"
+    },
+    {
+      "seed": 683,
+      "suits": 4,
+      "greedy": false,
+      "work": 2088911,
+      "moves": 331,
+      "path": "KRaRYRIRZxJxBxFzghGBhiGRExExExWRICQRZDR0aBJhYhVhUhQhQBVxoAURNxVhNDMRNRhxMRNhmBORoAgRgDMBYhNBWBJCgyaBoAYRURARgBhyQBFxkRR0UxRTQRUTOBNBhBMCYyORYBNhQxQBMBQxKBlhNBYyhhJRaBNiQxVBaRNRYxchkxhhWBFxIRRRchZBhheIGBoAYBYxdRFBFSeRcSOSJSEEcYSSQRB0c1dBdicxRhdBoAcBcRMhNYGCEBAjQxgRSBdBNxGcJUExgROBEyF0kcIRJxJhdhFhICMSVkc1UyY0RxFCWWNkcRkWMnISQyIBJ0FzZ0ARYhYRFXJRdUFBcXNyUUkhQxdCFUJxYBchF3QSV0BhlClSlidkeXhxhRSCk4lReRhymCeSJxEiN4MRl0hDiReEkyWVNSmGlRkRkxKSkjRSAUiWKDhCghOBk2KRMmgxWDlRCRRSBBlBCRgDCFUFhVaGBmlRIGWWUxA4YINqc4B8kGSRVBh2NYkxQjdGWINRICIxWRgoSGlBhWNxUkByUySRdTNykxVDQCORSBdSKCJSBSgCWCJIUkgzKEMjQ4lBJzeCQhNIBygCKRg0RYkhNEBCcCeRKBV4CSBaAhgBBSCBBxAReJUskCSSmDZbQUASFrFBIcQhUr",
+      "score": 1083.91,
+      "level": "hell"
+    },
+    {
+      "seed": 102,
+      "suits": 4,
+      "greedy": false,
+      "work": 2006740,
+      "moves": 295,
+      "path": "lhmBkhOBSRFxQBORNRNhIyIBciWSJjJhJBUhICEheBFxWBEhGBWBZBFhaWVhhhODQTRRlYSRaTZBVpZaoAWRU6MscydRcheRZxNSYxoAYRWBKRoAZRljQhSRRhaFkXkilCeRhFJ0BxCBgiNRFENxNxJkkhIykhYkSKOSRiKThqZMghRsaLljkyYzJhBBMjhqOSQxKTNBaKYhljkyYzhrKBiSMjoAhxhBoAGBARJiAhGSgiCCBhBCkTkRkCCTYEYBaaCVQDWRZSlGRnQyNTBUCRBxgCKXBTIBaCkoglZFNhKFhCSXNCYxJohjQilHORRiIykhSVBBaFYIJhklNBORgiYxgDJnkhORIxYnICNhCFA4kBKVMoglYxQxdhKScxYxhhhyl2aRNhc6hhgyghAhhhkBlhcBdhdGBCcxJxJkY3ExFDgBgRUTdBN7YyeLJoCRh7aIcLh4lhcoNyA7aRKIWCdikBYiGDJyAhNrKRYrcClxFkEBgThSUEGFV1Z0FREDJbSRBBBpcKlhV8ccAqFMJZIBQMYhZJJBAcBxEscRIcQhR5JxEMUZFqAcVBFMaKUxdRWDUSNxRccaFM",
+      "score": 1087.52,
+      "level": "hell"
+    },
+    {
+      "seed": 1142,
+      "suits": 4,
+      "greedy": false,
+      "work": 1781248,
+      "moves": 243,
+      "path": "JRJxIxQhBhoAGBGReReSeReReRcRiSKBJyIxBxAxCBBhIxgjgRAxUxVyBxgxhxWBECFhEhRhRhQxY0FBhiQSYTGGSBVBZRFhUSVhZTYRoAFxoAlBUhJSAhORoAhRUykhkilTZBJjlkZIoAEhYRYRURVmY3FUYRWHITICYhgoeBdheBFzkRN4mBeHlxkRlhkhlRkRJRBiRRBBNzkhZCaSgHJhcTYhdhFjSSCHYCYRgXCCZxEHFxJhSDcRYhdhmClyhyaRQSgTBHlhBhRncSeShCVxGSRWhEFThRJRMhNHY3ZRNoMkQoMhVBNRNxEjZ5FRIUMhMhc7N8MRCBgymChYkSBiMSecU6mMN6g8YCMrCCNRgCeKVxg6BSMKR0WSCKkyiaNiQBcEdBJLZSmKAkCRVylRg6JUOacyl6OSQrkCeKVEVxBSJ7gKQkUyCKQBcLRRdRNCE0QUBMEKFRhaIUJxUsFVQcMUFXRRdRRRBa",
+      "score": 1089.83,
+      "level": "hell"
+    },
+    {
+      "seed": 349,
+      "suits": 4,
+      "greedy": false,
+      "work": 2529799,
+      "moves": 397,
+      "path": "FhEhExMSaCZBNhNxAxCBlRBBJyYSARZBBhKRJhJBJhUhVBBBVxcFeRdhcBcBICUhORVxNRlzOBEhMhkxUylRlRECGDoAmBYRoAGBgSF0FhQhFhQBVBVBdUhyUmBxgDlheBlxhSCEiXKGg3hBknBBiRAigRaBBSgiMBWEiSBxmCRhFRiSgScRZBmDhyExcxcRJhGTURmBhxNxMWFXUBYhCRU1RhcymBkShxiRMCcRNVWGFxFSJBCSg1YhRhJBdRgRkCQhZBJhVxWClRdRiSByMVmCcSUBYhEBJhWRQhNSIyQhGRSToAkxoAExIRKRkXAhKChzVhYyCRBBAyEHkBKSckoAcBcBkRKRIbcRBzRxCRQSRWQhQBlERlRRVJUxIxAxWRcRKRc1ExQKYUNhN1F0YRkhcTdhBxc2lREzJREBYRBhUhBJWRNjaBNBExZCYRlRQycBNjcBN1SaAxBBcJhhVxJxBZFRNBURUJEBchaBQxARRRdBVxNxkBBaGRhhJBUpcxRRkRKRQBEhUBlZIRlBBBCRUhcBlxJ5WZMBeRcoRxEhladBeRIRSRV6chlBFxSRAxNSJJkhOSWSBRcRcJVxEBIxRaFCFzMhE2Y2kSOVMhNRNBhRNRhxSDMCEyg1clNZI3UpJaIxIBJSZRBTAxNKVDCJkIgZCIRTgISKWDGZBIgTh6EjQ4dKl5QKOYIzAadZlIF6QoWJdahJJ4MDUaAjcISJFaAYgRJTgIZxEBGYAZk4dBMoGZSBVhkZiRkBKYFJARZRUzZSZBZRZCFBNjR0ZEaReU",
+      "score": 1090.03,
+      "level": "hell"
+    },
+    {
+      "seed": 856,
+      "suits": 4,
+      "greedy": false,
+      "work": 2488201,
+      "moves": 363,
+      "path": "NRYxRhYCBzlBiRlSOSIBaBMhMhNxFBlyaRZBdndBZHdhdRhiJyJRGRIxIRoAUxZRRRQnNhJooAmBdRZxBhBhkSlyCRYBBiBhcEECgSoAVhVCdReCcRlzlhMRUSVyhThxiRghoAgRgBSBNBMhkhiROReRMBNhdGVxUmRWWHWRaSUxVhWBJoUhY6goaBNrExEBcBZcNhgxQ0WMSBRzNEczhRh8OEVxkzKZMjk6NaiSWKkzSUNDhaSCVKdRc8h0OMWBAxB0NxgxhcNRaBdhR0hBcIeECIZxRhhEeBFyGBeCFxYRdhZyaSFhGRaRGTURBhBRAxECcSF0FxBXNxAxEBkTeSQKoAYydBdUVFU3khCRArARIbMKNxJxF7A6IBNqghAxcbcxE7FxZaVDUHcRMbBnNxYiRlF7Exc7ZacRVFFxN7JSgChRRSBCdrcRcBYbMBNxVqdRELFRExUxVxZaFkcRA7ARBxYEVqFxFRN7YaNRdbcxdhNhNxZxYxBkV7aDEKMRA6URcbYBNqUxcxZadhV6NhFrExFRNRcaBxUxUBY7YBFahzgReEh4WIhsRiRWdIKEQphEKKQlVIIGQpNLA2YiBhQMRRQBNXQRRRFSJSI6YhN7gaeLBBgLSBUCFKhhkRBSFxaRA7eBMbQKgxkSOBBqhxWSFSE7UylSeBZ6hhUEOSlUCUaBdakrN7KbhhVKIxk7khOcYBQaCRdbIyIxkhJSE6",
+      "score": 1093.62,
+      "level": "hell"
+    },
+    {
+      "seed": 814,
+      "suits": 4,
+      "greedy": false,
+      "work": 2650500,
+      "moves": 387,
+      "path": "hxBxBRAhQRUigBSBSRRhVBAylSAxmBkRBRNEORYCZBaBYxYRNiMBgxoAKRJiKSZTIxJhJRWFWTVxFRgZQxRRFqVjdhdBVBJRchVxhRlDoAUhUBQhQ5ASZxFDaUFhQVEGFRFBEhoAQCFBFRgxGBhCgxkxkEFRYRZxRjFBB3VxKBdRQRhBGBZxgRSBZCVBdRFhkRSRoAmBeRRxSCWCUxBRAmaBaRdpcRYZNBcxRxFpEBYJkClDRRBSkhMikxlCKShBgkeCchcBI2eRdhl0eVR1cmWSh0Mnk3gBNIc1GBGRKXYRRoAzlIiRR4UBGBYYcnlBBRMDiRSBdhhxZBlhSRaBUxdBKXhxFomIgnSRgReBZ4cXNRlBdhhxJnEnGBQRdBAziRGBQRKXYnFBYRIXknGXBoIXRxBxNjZ7hBGIkYSRhIUxRoGIlBYnNRgYczGYSBVxhBlndRNzKXQRYnUxZBlHlhIyJlZRNSGRNhUzZRQYNSNhczGIYWlhZBGWlxVyhoQRmFWBZIdThxFhgVcRSYNzExEkMhUzJRNSZBmIFhJkgnaVRhlFUyVBNTiRczVzkRRRSVZBCBeTcHN6loIXSRFIA3gRcKSIZIUxFhQYhIB6mBQnSRNRhBaBlhcKSRZBAzhhB3GINzUxYRlhcKiYGBYRRhlnNRhBB6GBKXQRczFBgRSBVxhBMKZyknaVJnOBeSdRoAdBFxARArgSRSJMkRlYULdpUDIRdRZ6YoGSIZJSIClSdrORaLgrBFVkNbNSNiZWkxMiRV",
+      "score": 1095.47,
+      "level": "hell"
+    },
+    {
+      "seed": 532,
+      "suits": 4,
+      "greedy": false,
+      "work": 2398213,
+      "moves": 327,
+      "path": "OBQhCBaBYBSBSBQBUBFRNhGBkRmBFiQRKSMhJCJBJRdhchKSchdBARBzBhAxBxlVBRMCIyNzORAydnExECEhEBkSoARxVBJxIxVhMlWFVxh1hRdVKUhhcDaBUFgCIxRyk0ASOUBVaBBDVFMhcCFCUBhhcxdRVyUxcyVxoAdhcRVBghVxdROBJCJBNyNhMRYRcSYhaRKREyGRUiOSRRQBUBkykRMSAxARMRghExFBaBJhJShRaBAhNBAxIBlxBzCRMhgCeTcxVhkzVyaCYnBTOToAhxkxKRI4hiiTgCAjAigBYjhhUEhRoAJxNxNbgxgBEBQCKYZBRiEhYTdhRxOBUsUxhRJceDoAkBlIkBNBgElzkkkyaRdjVxWbklEhGFExFRIbA0AjglASBzA1FykRYFY1ECA3YxFiIZSZRRlZcCdFBCeBNxgxeCcSQSMYhCOVGYYyYhNiIxYyl4lldoOCMhgiUZUhEpSSJCkiYYY1EIMVAYKSQiJ5JRdpmCZCZXhSEIGFCIICJxBygIhlBocicBICUSRSWZFCUBkJaYaFmIAZBRBiCRaSWRGZQSlCGSgYg1E4mCSSkJgiJylRBCeCBXNoRSMFgSYIRlFiAYQBFIQZSRWZQiZCQHZFFZR4VKJyQLVBdKVhBrlcac",
+      "score": 1096.59,
+      "level": "hell"
+    },
+    {
+      "seed": 851,
+      "suits": 4,
+      "greedy": false,
+      "work": 2822855,
+      "moves": 417,
+      "path": "hhExVhNSlRiRCBIBJRFRgSKBQBgSkyoAQRQhRhSBOBNTMhNhNxeCRhUEdBoAcRcxNCgxA2CCAhYRYiN4c5dhN5AxYBUhoAFxARIRI1AikBAiiRgUiRBRGFQRRSWEgLmDkxdiOGoAUxVxVhdSVzc7UTVxWBRhlBkBkxoAZxZ1hhNhEFc3FBGCcRVxGScSUBhzRxSROZNBJxhRgqkiEzJ0CRFSFSBWGCUahSGLGBCBFRCBGRlZCZkRYRYjiRcGSReECGFyMTcyByh2EDkSCTgEGCMSkzCUECMTeWgyAhl2CBkEcGOScylyA2GTAUcCF0gReEOGlzOSAyiWcDh0GBcUhxkWOCkyeRBzkBeTORIBGWhyCCMBE0cSBxMEkGgyMhlxmDeBIxOSCGA0g2cBkhlxGSgBlBASMWgDOEGGEykROScxFxRxkBgGIxgUOCkxeSlBlxGUCWgSAxJjRxk2mEGSgUmCeSMWBzkCiSNxYjBBCBkCORSBEheRAykCEFGUCVgSCCECgSBBOCKRJjEyk2ARkEMGOSCWA0QRkkaTJkkjcDN0EylykSiSGCkSOSeCEyMhkShyCTgCGCAScScEEClzGSCSAUcDF0ATaUQBIxQxAxQxcEFzgSCEFCmGkCgGiUCWSCdDByQTcRhCkWmEGGSSdBJjFBFzhGgEQGkSSSlxB2CEeGeRIBKRJxJBh2KBUsRRYDCEdKaRlUUGRaEiCWUaJCkmFah5KGcpQSh2IJUBeWWJFygZkmeCNBYxRhARFaCZJGgCSGkZV6CSFJcalSGaQZhGkRVyciRWlJJySJUmNCYyYRGCSCZRYhYRMTdSUzYhMl",
+      "score": 1096.86,
+      "level": "hell"
+    },
+    {
+      "seed": 498,
+      "suits": 4,
+      "greedy": false,
+      "work": 2303092,
+      "moves": 306,
+      "path": "SRZBNhNhExARgxECgBkClRkxmBVieBlRJhSSRRQRQRIRASIBKRJBBEAhQFZDYhQjZCZRYhRSdBBUYBdheRcxkxIEU2RxJCJREiFUFBFRoAIBoAgCgRhiMRORMWIRJCghWBWRgCWFcBGBUxg2FoWTFRWCoAFhFxGBARCGgIWBGBAqURBVkBljkyoABBZxAScCBjMhAxCRUBVGURcSchZ4Y4NcN0R3QBRRZSoAkheRWRNRUjNiNRMhcnNxByAxcDNyNBdCNyI3JBMoNRORIykilTZDNSYxVnlRlxaYNhAzBxkIlxmCWRdVBYiTOTYCFjFBZDFzgReDVohUlzaIiZVpeDgVCSFXYZWVUCF5RjkFRxZzliCHYChXCCeTgCdBVnlTcZZ3BiQReHWTZSFBE5gHVylTQxeSBnUDZ3NBlSOZSRAzWCcXNjQSkRYThSk5JiWSZSkCVyNpcyByNSaJViIxYycChpCCJaKBSEQiUqSSNCkyEDMTFkGCFXgpWHBTYkgXYJIEF3UTJpcnGTZZlzKXU5lnOZdTmJCEA5WTNZkThUgJUEaHFzUZg3eTMnlTJnUjE5JzYXOZEnCUI3djNXAZQjQRYTkEJDSURSBU",
+      "score": 1097.16,
+      "level": "hell"
+    },
+    {
+      "seed": 1019,
+      "suits": 4,
+      "greedy": false,
+      "work": 2339037,
+      "moves": 310,
+      "path": "BBchNBJykhkxAxEBGRhhFhFhFRIShBJRgRlhmBlRZEU0YxlhcBJRiShhKBQkoAURIWcjhxeCeBdBBRVzoAIBIDWBFRUioANhAxCUoANhFBNCORSUNxQhRxeTQyhBiRUReBVxJTJyUkUBRSRxRhSBQhNyoAISJkRhQhQxhhiShxhRJxgBdSlzhyhRkqkFOSA2lTmBeGSRcChHkDKKGDcSVBQoVyGTMZUxlTFKFWiTEyEBGCaBCEkTEEAXBhJxKXQqhEQBmHKagnE2SDlKchGRIYQqFIRxQXMWCBYBE2lBcRhhCBYBGYN2QRlIKaQoclcRhhBCIVAhgjQhAiYCCDJiAhQBBCULAsUCVyhTCCkKWThSGHkTWShXGDhBAaUHhSmCGaUSQRZYdkV4ZWYzJsYiKBmKaBRiEzZTNJYxaBUZc4BnGZRZlJiSUJZXVBmCCZUWhil4QRRZYCFnlBASQBZHRRcISWFiCRUBVJlBkWARZSCYEHCRQBSJCBkBlIWSRoBhBWhRgZmCGZaRYYkRkJEBhCF3VxWWRSCROKVCNBcYhKBpkHGZYZlpCXkRmGaZgGl4EBGJAXgJEBeYlZNhOBARMhKCMBSKNxcyE3diB6YjUpNK",
+      "score": 1097.69,
+      "level": "hell"
+    },
+    {
+      "seed": 1048,
+      "suits": 4,
+      "greedy": false,
+      "work": 1806107,
+      "moves": 217,
+      "path": "JhBBNBBRlxlRKRIBQjFBEBMhmCkxCTUDZSaRcxlleRcBcRYWaRZRRiZCBVRTVrRRdBcxVyJRgjMCoAIBNxJGNxOBAyCDBBIBJxJhVhVhUhFxJRUiNToAJzFxFWEiGReRGRcTUXghoAoAJhQxJhIDlBkRYTEFURWRBZhhhhQhhDhxJxghgxhhhRoAkRKRIBkzkhOUQBlVkRlheRlylROSMRIROBATmCMhMhcyeDcidScRNziTYSeFVpZ7ZRZxYBkDFnaYhoYpFimIVxZ0ZbJRJqgZckF7KFFhIxEBGHc8dRYrVhGUIbYhMslUF7OBUUebhxk7J8KRFkMbmBeMY0dhFbaRV7kRebgcghQBEsNUGBlrU0YbhxJ8FbOEWbJhdscxkrY8gUZxJbN8WbOBeMdhE0BBQkQBJERVBFAyRsQBhMMGUFkLCM",
+      "score": 1098.74,
+      "level": "hell"
+    },
+    {
+      "seed": 606,
+      "suits": 4,
+      "greedy": false,
+      "work": 2073627,
+      "moves": 253,
+      "path": "QBMBNhgRWBiSNBYyZxKBZxkjYhaRURdjcRkSaTcBOSMBUxVhOSNRhRWThRdRl1gxaBkCgCdmNxlCY2RjRxZzQhRxNGJiI0KBYyJhEiJjEhoARRFBkRoAkSoAWRWBJRORaBlzZRYFlhkhAlkBRhQRAyRYeVcxN0MRFzUZNSk1NJaRYxkxdXJlSZV3khaVJCJRhTNhAxcnoAAxCBASMSOSBSgSBhcBF3EIdoCaIxJ4JCAhgBeLeBl8CSBxKBBBAhAhoAZRiRY5hxaCN6BhBBAhWBhkmCWRViRSJCWTJRhSR1SRJBMBeVRjZ5Yxc5kzBhWCOTZBV6VxhSUzNcFxOBeMRhU8YhhchBNMUMJRQ8QhNMKBA8RsgBVBBROMQxZ8hsWBMBZcExGDOBUsBBJsRRcskTJ8ZMVhghGTg0IxRcYBdMV8CBkTQshBdckCEDGSAVV8KMRRGTgsEDFhURFCEBExQCYxGBccKMlDCTQDlVkxCWkpOUI5lHicSHmFWV",
+      "score": 1100.29,
+      "level": "hell"
+    },
+    {
+      "seed": 1078,
+      "suits": 4,
+      "greedy": false,
+      "work": 2513142,
+      "moves": 328,
+      "path": "aBIRJxQRhylxSRRRJBVCZRJhgBhhgBiRNBSFRxNBNxNBNBORk0KRoAKBJBCBBxCSAhCBAxUxWBmDkymBlBCRAxUxVBUxUxFhIxGBEBFBEhFRlRGRoAlBkBYBhxgFgzA1CDYSZRhUhhJhQBWDeRdROFoAaBYDEBIxZRIBZBQihBQzoAYiRhdBcjoAAxCBQBR1RRAnBySSMCMhMkAyEBGROXFiExgyGBJEMkKSlRkRKUJSNSRUcnNxU3JXlFZCaBSCCRYBRlkhFCYVKRNJBhQLkhFFCbYBIRhCk5EhARWCkCRSRlFBKRYVBiQBYilhCRZBgSWCICFSF0QhlhBCEBQSKRhyAhZBFiQRYCWCFhIRkhaRJhdSAiYBJiEhARhyEBIRkhWCKRFBdSVGdUAhR2NpVEYLQVlBCbk5gSQBOZeCJhFyk5kiFFMpIbQlBBaRcidUcCJSchJmlhE5VyQhhSGSWCASIBdSOZFCQiBBkLA5QRCShyEBJCkiWCVEdCNyRWKSQSUWkiEyFUhSOCFCMnIZiTeDUSlzckh0KEWVdXchcxU4F7cMcRdBRThVaBYmEhIYiSlHWVhVmFBsSHBxZ8GYgXeMdhkoFHIYicYhEISHB4hndImMIRgMMrMRA8U5USRYUJJbUSYXVzFcB5cc",
+      "score": 1100.46,
+      "level": "hell"
+    },
+    {
+      "seed": 35,
+      "suits": 4,
+      "greedy": false,
+      "work": 2985266,
+      "moves": 328,
+      "path": "WREBgRNROBNROBgzUzFiASMXQBaDIBQhQRMRcBg0ghQhghYhYhUhSRaRWBVhdBdRoACRgBhxNxMEBnBBCBBhkiCRAxAhUhRRNRcDcxdRBTgBNxZxFhGBIRghCBECFxByEIFBBIExEBoANRYhaRcxRRQ4oABRBxEBNxoAVxgxFRFxFxKBJBlBIxkRkSGTkUmBSCdElxR1QhlRlBkxlhVilhRRNBGUllWTZVgShhWXFigRhBdGhxeEUxBRoAJBCBCSNhNBcxdSeCZydjIBKBKBUTJUJRMhgxJiWBNRGTIRkjI0gkOEKVJzIxJBUhISV0lVaXdmhhhlZ2aEmEGDMRGSFBIxdHBBgjkFOBaTaBmDSRZBYBkBRqJzCXkXeTE3hClzaKUJOXczl3AZcnMDRRFJVxI3CTRZcRNnkDUYBzaXVBcjhZSBGIFBU5IDMZBzknGZczIXMjRRIDhJlpGXBzYJdjBYCBYTl3QJGTcnWIRhVhVBBJhaaCULViBrkzIXMDSIF3ATYrhIhjKLcHFzAXaTZSljWSaTEHdTkzAXUDNTEnkyUTNiBTYCJnGTUTZXFjkzByh7WXMTYzeLkHeSB3ibcnNzFjIHRoczBXMTmLkyEjMSWXZIZTQ5QSVDQFJDQZNJgrSLJLQshMlHKMQI",
+      "score": 1115.36,
+      "level": "hell"
+    },
+    {
+      "seed": 353,
+      "suits": 4,
+      "greedy": false,
+      "work": 2579113,
+      "moves": 266,
+      "path": "BRcBRxRhFBViRSIBhREhIShxoAFDExKRFxGBkSkRmBlRlBlBKRJhBSIBJRCSAhARAhYBNiByBhgRMBMRhyMRNRoAiRhBiRJxoAcReGRRkxAxVyoAQREyCRNGoAJxKRghBBgRUBZBgHaRNhQzSHhYOENRNxU6lTWUWCVimGRhmBSBmBRllhdiOaSBUxlcSRA3FSFCGRUThTWGE0ZBVhZRYhViNcgmeCFhFzGSYWEHgCYCYxRjCEYEaRYxZxAxZxNzkWhkWMFGURgcRWYEWWdlA0ZVlGUFNkQ2J1AlOGYEFcFhVsBEgGJVclQ0CWUFmGNEJ1CVhWmFSUVGclZch1kEUcSWA0YBlGFcRmWMBRgMUROUYVYxA8kEFVCEWVFBkViURRNcFFlkMRY0GBWMURNUGRQ1UElBhMCUgBlUOFCRScgFWERRAVgEUxk8CEIGGVlGiUAWlUJBFGKCUUiSFkMrZUmCKHI0VkOVIxiXksclc2I1chZ0iSKBcVN1E1cWeRdhhhSWFGcBdhBhk3liRnNH",
+      "score": 1115.88,
+      "level": "hell"
+    },
+    {
+      "seed": 308,
+      "suits": 4,
+      "greedy": false,
+      "work": 2711811,
+      "moves": 282,
+      "path": "lhlhkBlheRcBgBmCFBGBWRWBURWBVhJRchISIRgTgjhRYThhghYjeBdBZxoAYCYBQTRhQRVBViNRNBNxVxlRkhORMhoABRoAFRFBcxF0ISUhVBFDkxARQHoACBgCghoAJBYhYRYRZxkxNiOBEzY2FBEoFymCQRUBVBmBFiGReTGRZyFhUSVxlxFyGRN2YxJrKUJGIRJRFRIRIRgjhBFCgxiRhBgBcGKTNWYrQhB2dBJxKLSBdBlxiRU2hrYbQRdBNWlxNiGRAzNkU2MnZUARdWNxFqY8QBV1OMBBFikBYyJngsdkdRSRkTZUlhFjMSk5KcEiYTYxEzYXJiksGXSMYShsVGIamHdRGcYchnmMQRgqVxWEFBKcEskcaXJsRhhUEskXKcgiNBYxaMOBQxFnQWgRSBCCQBhCSDRRQBBDMDBkkMMBByY0RzBBCRBhJChjWWZbQjVsJTY8UDEnlnBTIHVDaHMcQjiXCHlXJjU3EMgnOHBMIXQ8hlNcgyGXUMMSA8mHeYYVdilohHNcEHQ3MFMiWMJCgseTJ8BFcFcRQXZ4aSdqB8GY",
+      "score": 1116.45,
+      "level": "hell"
+    }
+  ],
+  "poolSizes": {
+    "easy": 32,
+    "medium": 32,
+    "hard": 32,
+    "hell": 16
+  },
+  "hellSelection": {
+    "ratingFloor": {
+      "1": 885.31,
+      "2": 886.12,
+      "4": 1081.81
+    },
+    "workFloor": {
+      "1": 100000,
+      "2": 100000,
+      "4": 1500000
+    },
+    "populations": {
+      "1": 18,
+      "2": 50,
+      "4": 18
+    }
+  }
+}
