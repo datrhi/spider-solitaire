@@ -59,6 +59,7 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
       - name: Deploy existing Spider Club Worker
+        shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: '541fb28c8b967d116aa21c29d2958826'
@@ -67,4 +68,23 @@ jobs:
             echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret before deploying."
             exit 1
           fi
-          npx --yes wrangler@4.171.0 deploy
+          # Version commands preserve the existing custom domain and routes,
+          # so the token only needs Editor access to this one Worker.
+          upload_output="$(mktemp)"
+          trap 'rm -f "$upload_output"' EXIT
+          WRANGLER_OUTPUT_FILE_PATH="$upload_output" npx --yes wrangler@4.171.0 versions upload \
+            --tag "git-${GITHUB_SHA:0:12}" --message "GitHub Actions run $GITHUB_RUN_ID"
+          version_id="$(node --input-type=module - "$upload_output" <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const records = readFileSync(process.argv[2], 'utf8')
+            .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+          const upload = records.findLast(record =>
+            record.type === 'version-upload' && record.worker_name === 'spider-club');
+          if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(upload?.version_id ?? '')) {
+            throw new Error('Wrangler did not return a version ID for spider-club.');
+          }
+          process.stdout.write(upload.version_id);
+          NODE
+          )"
+          npx --yes wrangler@4.171.0 versions deploy "$version_id@100%" \
+            --yes --message "GitHub Actions run $GITHUB_RUN_ID"

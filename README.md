@@ -44,7 +44,7 @@ Mỗi job giới hạn 10 phút. PR mới tự hủy lượt kiểm tra cũ cùn
 
 Cần cấu hình **repository secret** `CLOUDFLARE_API_TOKEN` tại Settings → Secrets and variables → Actions của repo trước khi triển khai. Có thể tạo token giới hạn cho Worker này tại Cloudflare → `spider-club` → Settings → Builds → API token for external CI/CD → Create token. Lưu token vào GitHub Secrets; không đưa giá trị vào mã nguồn hoặc chat. Account ID đã được đặt trong cấu hình workflow và `wrangler.jsonc`.
 
-Job deploy dùng `npx --yes wrangler@4.171.0 deploy`. Wrangler chạy `build.command` trong `wrangler.jsonc` để tạo `dist/`, rồi cập nhật Worker và tên miền https://spider.hieuintech.com/. Không cần `npm install` cho bước test/build của game. Secret chưa có thì bước deploy dừng với thông báo cấu hình cần bổ sung.
+Job deploy dùng Wrangler `4.171.0`: `versions upload` chạy `build.command` để tạo `dist/` và tải phiên bản mới; workflow lấy đúng version ID từ output ND-JSON, rồi `versions deploy <version-id>@100% --yes` chuyển toàn bộ traffic sang phiên bản đó. Các lệnh này giữ kết nối tên miền https://spider.hieuintech.com/ đang có, nên token chỉ cần **Individual Workers Editor** cho `spider-club`, không cần quyền sửa zone hoặc tên miền. Không cần `npm install` cho bước test/build của game. Secret chưa có thì bước deploy dừng với thông báo cấu hình cần bổ sung.
 
 Luồng này dùng GitHub Actions để triển khai trực tiếp bằng API Cloudflare. Khi thiết lập, kết nối Git tích hợp trong dashboard Cloudflare trả `401` khi tải nhánh dù repo có `main` và GitHub App đã được cấp quyền. Tự deploy không phụ thuộc kết nối Git đó.
 
