@@ -28,6 +28,28 @@ Có thể cập nhật trực tiếp bằng `Spider_Club_Static.zip` tại Cloud
 
 `wrangler.jsonc` dùng **Workers Static Assets**, thư mục `dist`. Không cần một Worker API, database hoặc server Node chạy thường trực. Tài liệu chính thức: https://developers.cloudflare.com/workers/static-assets/.
 
+## GitHub và CI/CD
+
+Repository lưu mã nguồn, bộ luật WASM, chứng cứ lời giải và các kiểm tra. `dist/` được sinh khi build, không commit. Không đưa token Cloudflare, `.env`, `.dev.vars` hoặc thư mục `.wrangler` lên Git.
+
+Workflow `.github/workflows/ci.yml` chạy khi push vào `main`, mở/cập nhật PR vào `main`, hoặc chạy thủ công từ Actions. Dùng Node.js 24, chạy toàn bộ test, kiểm tra cú pháp app và build file tĩnh. Các bước này không cần `npm install`; workflow chỉ có quyền đọc repository, tự hủy lần kiểm tra cũ nếu có push mới cùng nhánh, và giới hạn 10 phút mỗi lượt.
+
+Để tự triển khai Worker hiện tại bằng **Cloudflare Workers Builds**, kết nối repository tại Worker `spider-club` → Settings → Builds → GitHub, rồi dùng:
+
+| Cấu hình | Giá trị |
+| --- | --- |
+| Nhánh production | `main` |
+| Root directory | `/` |
+| Build command | `npm test && node --check modern/app.js` |
+| Deploy command | `npx --yes wrangler@4.171.0 deploy` |
+| Build variable | `SKIP_DEPENDENCY_INSTALL=1` |
+
+`.node-version` đặt Node.js 24. Wrangler chạy `build.command` trong `wrangler.jsonc`, tạo `dist/` rồi deploy tới Worker `spider-club` và tên miền hiện tại. Test thất bại sẽ dừng trước bước deploy. Không bật deploy tự động cho nhánh khác vào Worker production. Kết nối Git/Cloudflare cần được hoàn tất trong tài khoản trước khi CD có thể chạy.
+
+CI trên GitHub và bước test trước deploy của Cloudflare độc lập; Cloudflare luôn chạy lại test trước khi deploy, nên không phụ thuộc thứ tự hoàn thành giữa hai hệ thống. Chưa có lịch sử Git của các phiên chỉnh sửa cũ: commit đầu ghi lại đúng bản production đã xuất, các thay đổi tiếp theo được lưu bằng commit riêng.
+
+Tài liệu: https://docs.github.com/en/actions và https://developers.cloudflare.com/workers/ci-cd/builds/.
+
 ## Giao diện và module
 
 | File | Vai trò |
