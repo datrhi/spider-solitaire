@@ -1,10 +1,15 @@
 // Full-information proof audit, in a separate executable from every policy.
 // Each fork starts on a known winning witness. A loss certificate exhausts
 // every legal forward action (including rearrangements omitted by hints).
+#include <string.h>
+// Keep the core's freestanding memory routines distinct from fortified libc.
+#define memcpy spider_copy_bytes
+#define memset spider_fill_bytes
 #define main solver_main
 #include "../rank-spider-deals.c"
 #undef main
-#include <string.h>
+#undef memcpy
+#undef memset
 
 static int forced_loss(int depth) {
     if (sp_status())
