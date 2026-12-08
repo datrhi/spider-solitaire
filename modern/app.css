@@ -57,3 +57,22 @@
 #ios-install ol{padding-left:22px}
 #ios-install summary{cursor:pointer;font-size:12px}
 #ios-install .profile-download{display:inline-block;text-decoration:none}
+
+.profile-download{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}
+.webclip-app{display:flex;align-items:center;gap:14px;margin:20px 0}
+.webclip-app img{flex:none;border-radius:14px}
+.webclip-app h2{font-size:25px;margin:0 0 5px}
+.webclip-app p{margin:0}
+#webclip-dialog h3{font-size:15px;margin:20px 0 12px}
+#webclip-guide:focus{outline:none}
+#webclip-status{color:var(--green)}
+.webclip-steps{list-style:none;counter-reset:install;padding:0}
+.webclip-steps>li{counter-increment:install;position:relative;padding:0 0 14px 38px;margin:0;color:var(--ink)}
+.webclip-steps>li:before{content:counter(install);position:absolute;left:0;top:0;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--paper);font-weight:600}
+.webclip-steps p{margin:5px 0 0}
+.webclip-settings-preview{display:grid;gap:10px;padding:12px;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff9;font-size:12px}
+.webclip-settings-preview span+span{border-top:1px solid var(--line);padding-top:10px;color:var(--green)}
+.webclip-settings-preview b{float:right}
+.webclip-note{padding:12px;border-radius:10px;background:#e7eddb}
+.webclip-details{border-top:1px solid var(--line);padding-top:14px;font-size:12px}
+.webclip-details summary{cursor:pointer}

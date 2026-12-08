@@ -340,3 +340,56 @@ test('manual downloads require an explicit action, report verified progress and 
     assert.equal(await page.locator('#automatic-updates').isEnabled(), false);
   } finally { fault = ''; assetDelay = 0; await context.close(); }
 });
+
+test('iOS Web Clip has its own install guide, matching icon and Safari handoff', async () => {
+  deployment = 'A';
+  const profile = await readFile(join(temporary, 'A/spider-club.mobileconfig'), 'utf8');
+  assert.match(profile, /<key>Label<\/key><string>Spider Solitaire<\/string>/);
+  const icon = profile.match(/<key>Icon<\/key><data>([^<]+)<\/data>/)[1];
+  assert.deepEqual(Buffer.from(icon, 'base64'), await readFile(join(root, 'modern/icon-512.png')));
+  assert.match(profile, /com.hieuintech.spider.webclip-profile/);
+  const safari = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1';
+  for (const platform of ['desktop', 'android', 'safari', 'ipad', 'chrome-ios', 'standalone']) {
+    const ios = ['safari', 'ipad', 'chrome-ios', 'standalone'].includes(platform);
+    const userAgent = platform === 'android' ? 'Mozilla/5.0 (Linux; Android 15) Chrome/130.0 Mobile Safari/537.36'
+      : platform === 'chrome-ios' ? safari.replace('Version/18.0', 'CriOS/130.0') : ios ? safari : undefined;
+    const context = await browser.newContext({ viewport: { width: 375, height: 812 }, userAgent, hasTouch: ios });
+    try {
+      if (platform === 'standalone') await context.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+      if (platform === 'ipad') await context.addInitScript(() => {
+        Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15' });
+        Object.defineProperty(navigator, 'platform', { value: 'MacIntel' });
+        Object.defineProperty(navigator, 'maxTouchPoints', { value: 5 });
+      });
+      const page = await context.newPage();
+      await page.goto(origin); await opened(page);
+      assert.equal(await page.locator('#webclip-install').isVisible(), ios, platform);
+      if (!ios) continue;
+      assert.equal(await page.locator('#install').isVisible(), false);
+      await page.locator('#webclip-install').click();
+      assert.equal(await page.locator('#webclip-dialog').isVisible(), true);
+      assert.equal(await page.locator('#about-dialog').isVisible(), false);
+      assert.equal(await page.locator('.webclip-steps > li').count(), 4);
+      assert.equal(await page.locator('#webclip-dialog').evaluate(el => el.scrollWidth <= el.clientWidth), true);
+      const handoff = platform === 'chrome-ios' || platform === 'standalone';
+      assert.equal(await page.locator('#webclip-open-safari').isVisible(), handoff);
+      assert.equal(await page.locator('#webclip-download').isVisible(), !handoff);
+      if (!handoff) {
+        await page.route('**/spider-club.mobileconfig', route => route.abort());
+        await page.locator('#webclip-download').click();
+        await page.waitForFunction(() => sessionStorage.getItem('spider-webclip-install-pending') === '1');
+        assert.match(await page.locator('#webclip-status').textContent(), /mở Cài đặt/);
+        await page.reload(); await opened(page);
+        assert.equal(await page.locator('#webclip-dialog').isVisible(), true);
+      }
+      await page.locator('#webclip-dialog .close').click();
+      assert.equal(await page.locator('#webclip-dialog').isVisible(), false);
+      if (platform === 'safari') {
+        await page.goto(origin + '/?install=webclip'); await opened(page);
+        assert.equal(await page.locator('#webclip-dialog').isVisible(), true);
+        await page.mouse.click(1, 1);
+        assert.equal(await page.locator('#webclip-dialog').isVisible(), false);
+      }
+    } finally { await context.close(); }
+  }
+});
