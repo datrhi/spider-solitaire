@@ -1,5 +1,6 @@
 // Run the production build and its browser checks in Safari on an installed iPhone simulator.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
@@ -34,8 +35,13 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const timeout = setTimeout(() => result.reject(new Error('Timed out waiting for Safari')), 120_000);
 try {
-  simctl('openurl', phone.udid, `http://127.0.0.1:${server.address().port}/__check?run=ios`);
-  const rows = JSON.parse(await result.promise);
+  // Safari can request the page before openurl returns. Keep the HTTP server responsive.
+  const [, body] = await Promise.all([
+    promisify(execFile)('xcrun', ['simctl', 'openurl', phone.udid,
+      `http://127.0.0.1:${server.address().port}/__check?run=ios`], { timeout: 120_000 }),
+    result.promise,
+  ]);
+  const rows = JSON.parse(body);
   console.table(rows);
   if (!rows.every(row => row.passed) || rows.at(-1)?.name !== 'All checks') {
     throw new Error('iPhone animation checks failed');
