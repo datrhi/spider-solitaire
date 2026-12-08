@@ -40,3 +40,14 @@
 #app-info{position:relative}
 .update-badge{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#c54436;border:2px solid var(--paper);pointer-events:none}
 #available-version{overflow-wrap:anywhere}
+.auto-update-setting{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;font-weight:600;min-height:44px}
+.auto-update-setting input{appearance:none;flex:none;width:44px;height:26px;margin:0;border:1px solid #9da99a;border-radius:20px;background:#cbd1c3;cursor:pointer;position:relative}
+.auto-update-setting input:before{content:"";position:absolute;width:20px;height:20px;top:2px;left:2px;border-radius:50%;background:var(--paper)}
+.auto-update-setting input:checked{background:var(--green);border-color:var(--green)}
+.auto-update-setting input:checked:before{left:20px}
+.auto-update-setting input:focus-visible{outline:2px solid #bd8e43;outline-offset:4px}
+#automatic-updates-help,#automatic-downloads-help{margin-top:4px;font-size:11px}
+.auto-update-setting input:disabled{opacity:.4;cursor:default}
+#update-download,#update-progress{width:100%;height:6px;accent-color:var(--green)}
+.update-feedback{position:fixed;inset:auto 16px max(16px,env(safe-area-inset-bottom));margin:0 auto;width:min(400px,calc(100% - 32px));padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 8px 32px #071d2840;z-index:10000;font-size:13px;pointer-events:none;overflow-wrap:anywhere}
+.update-feedback p{margin:6px 0 10px;font-size:12px;line-height:1.5}

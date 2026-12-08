@@ -325,7 +325,7 @@ try {
   const boardObserver = new ResizeObserver(() => requestAnimationFrame(fitBoard));
   boardObserver.observe(document.querySelector('.sp-felt'));
   ready = true; resumePolling();
-  pwa = createPWA({ prepare: prepareUpdate, lock: lockUpdate, onError: toast,
+  pwa = createPWA({ prepare: prepareUpdate, lock: lockUpdate, onError: toast, updated: Boolean(transaction),
     canOpenUpdate: () => ready && !interacted && !game.table.busy });
   $('sound').setAttribute('aria-pressed', String(soundEnabled));
   $('sound').setAttribute('aria-label', soundEnabled ? 'Tắt âm thanh' : 'Bật âm thanh');

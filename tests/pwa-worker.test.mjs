@@ -27,12 +27,12 @@ before(async () => {
   build = JSON.parse(await readFile(join(root, 'dist/version.json'))).build;
   files = JSON.parse(source.match(/const FILES = (.*);/)[1]);
 });
-function worker({ caches = storage(), clients = [], fault = '', corrupt = false } = {}) {
+function worker({ caches = storage(), clients = [], fault = '', corrupt = false, active = null, onFetch } = {}) {
   const handlers = new Map(); let network = 0, activations = 0;
-  const self = { location: { origin }, registration: {}, clients: { matchAll: async () => clients },
+  const self = { location: { origin }, registration: { active }, clients: { matchAll: async () => clients },
     addEventListener: (name, handler) => handlers.set(name, handler), skipWaiting: async () => { activations++; } };
   runInNewContext(source, { self, caches, crypto: webcrypto, URL, Response, Uint8Array, Date,
-    fetch: async input => { network++; const path = typeof input === 'string' ? input : new URL(input.url).pathname;
+    fetch: async input => { network++; await onFetch?.(network); const path = typeof input === 'string' ? input : new URL(input.url).pathname;
       if (fault && path.includes(fault)) { if (corrupt) return new Response('wrong build bytes'); throw Error('offline'); }
       try { return new Response(await readFile(join(root, 'dist', path, path.endsWith('/') ? 'index.html' : ''))); } catch { return new Response('missing', { status: 404 }); }
     } });
@@ -97,4 +97,65 @@ test('cleanup retains pinned clients and bounds unused generations; missing old 
   assert.equal(await response.text(), 'old wasm');
   const missing = await w.event('fetch', { request: { method: 'GET', mode: 'cors', url: `${origin}/builds/${old}/missing.js` } });
   assert.equal(missing.status, 503); assert.equal(w.network, before);
+});
+
+
+test('automatic-download gate blocks browser-triggered installs with zero resource requests; manual permission is exact and one-shot', async () => {
+  const caches = storage(), meta = await caches.open('spider-club-client-leases');
+  await meta.put('/__pwa_download_policy__', new Response(JSON.stringify({ automaticDownload: false })));
+  const w = worker({ caches, active: {} });
+  await assert.rejects(w.event('install'), /requires user action/);
+  assert.equal(w.network, 0);
+  assert.equal((await caches.keys()).some(key => key.startsWith('spider-club-build-')), false);
+  await meta.put('/__pwa_download_permit__/111111111111', new Response(String(Date.now() + 60000)));
+  await assert.rejects(w.event('install'), /requires user action/);
+  assert.equal(w.network, 0);
+  await meta.put(`/__pwa_download_permit__/${build}`, new Response(String(Date.now() - 1)));
+  await assert.rejects(w.event('install'), /requires user action/);
+  await meta.put(`/__pwa_download_permit__/${build}`, new Response(String(Date.now() + 60000)));
+  await w.event('install');
+  assert.equal(w.network, files.length);
+  assert.equal(await meta.match(`/__pwa_download_permit__/${build}`), undefined);
+  const retry = worker({ caches, active: {} });
+  await assert.rejects(retry.event('install'), /requires user action/);
+  assert.equal(retry.network, 0);
+  assert.equal((await w.message({ type: 'INFO' })).ready, true);
+});
+
+test('initial offline installation is permitted with automatic update downloads disabled', async () => {
+  const caches = storage();
+  await (await caches.open('spider-club-client-leases')).put('/__pwa_download_policy__', new Response(JSON.stringify({ automaticDownload: false })));
+  const w = worker({ caches }); await w.event('install');
+  assert.equal(w.network, files.length);
+});
+
+test('turning off automatic downloads interrupts subsequent resource requests and removes the incomplete generation', async () => {
+  const caches = storage(), meta = await caches.open('spider-club-client-leases');
+  const w = worker({ caches, active: {}, onFetch: async count => {
+    if (count === 2) await meta.put('/__pwa_download_policy__', new Response(JSON.stringify({ automaticDownload: false })));
+  } });
+  await assert.rejects(w.event('install'), /download disabled/);
+  assert.equal(w.network, 2);
+  assert.equal((await caches.keys()).includes(`spider-club-build-${build}`), false);
+});
+
+test('verified download progress is monotonic, ends ready only after complete cache, and preserves policy through cleanup', async () => {
+  const messages = [], caches = storage(), meta = await caches.open('spider-club-client-leases');
+  await meta.put('/__pwa_download_policy__', new Response(JSON.stringify({ automaticDownload: true })));
+  const w = worker({ caches, clients: [{ id: 'tab', postMessage: data => messages.push(data) }] });
+  await w.event('install');
+  assert.equal(messages[0].completed, 0);
+  assert.equal(messages.at(-1).state, 'ready');
+  assert.equal(messages.at(-1).completed, files.length);
+  assert(messages.every((item, i) => item.total === files.length && item.completed >= (messages[i-1]?.completed || 0)));
+  const info = await w.message({ type: 'INFO' });
+  assert.equal(info.download.completed, files.length);
+  assert.equal(info.ready, true);
+  await w.message({ type: 'HELLO', build }); await w.event('activate');
+  assert.equal((await (await meta.match('/__pwa_download_policy__')).json()).automaticDownload, true);
+  const failedMessages = [];
+  const failure = worker({ clients: [{ id: 'tab', postMessage: data => failedMessages.push(data) }], fault: 'spider.wasm' });
+  await assert.rejects(failure.event('install'));
+  assert.equal(failedMessages.at(-1).state, 'failed');
+  assert.equal(failedMessages.some(item => item.state === 'ready'), false);
 });

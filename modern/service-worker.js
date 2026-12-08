@@ -7,6 +7,20 @@ const META = 'spider-club-client-leases';
 const SHELL = `/builds/${BUILD}/`;
 const READY = `/__pwa_ready__/${BUILD}`;
 const leaseURL = id => `/__pwa_client__/${id}`;
+const DOWNLOAD_POLICY = '/__pwa_download_policy__';
+const DOWNLOAD_PERMIT = `/__pwa_download_permit__/${BUILD}`;
+const download = { completed: 0, total: FILES.length, state: 'idle' };
+async function reportDownload(state = 'downloading') {
+  download.state = state;
+  for (const client of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) {
+    try { client.postMessage?.({ type: 'UPDATE_DOWNLOAD_PROGRESS', build: BUILD, version: VERSION, ...download }); }
+    catch { /* A closing window must not fail an otherwise valid installation. */ }
+  }
+}
+async function automaticDownloadAllowed() {
+  const policy = await (await caches.open(META)).match(DOWNLOAD_POLICY);
+  return !policy || (await policy.json()).automaticDownload !== false;
+}
 async function complete() {
   const cache = await caches.open(CACHE);
   if (!await cache.match(READY)) return false;
@@ -14,12 +28,23 @@ async function complete() {
   return FILES.every(([url]) => keys.has(url));
 }
 self.addEventListener('install', event => event.waitUntil((async () => {
+  const meta = await caches.open(META);
+  const permit = await meta.match(DOWNLOAD_PERMIT);
+  const manual = permit && Number(await permit.text()) > Date.now();
+  await meta.delete(DOWNLOAD_PERMIT); // A permit authorizes one attempt for this exact build.
+  const firstInstall = !self.registration.active;
+  const allowed = async () => firstInstall || manual || await automaticDownloadAllowed();
+  // Reject browser-initiated updates before fetching any application resources.
+  // The initial offline installation remains essential even with updates disabled.
+  if (!await allowed()) throw new Error('Update download requires user action');
   const cache = await caches.open(CACHE);
   try {
+    await reportDownload();
     await cache.put('/__pwa_staging__', new Response(String(Date.now())));
     // Sequential downloads bound concurrency and peak memory. Integrity verification
     // runs on the worker thread before the complete generation is published.
     for (const [url, digest] of FILES) {
+      if (!await allowed()) throw new Error('Automatic update download disabled');
       const response = await fetch(url, { cache: 'no-store', redirect: 'error' });
       if (!response.ok) throw new Error(`Precache failed: ${url}`);
       const bytes = await response.clone().arrayBuffer();
@@ -27,10 +52,15 @@ self.addEventListener('install', event => event.waitUntil((async () => {
         .map(byte => byte.toString(16).padStart(2, '0')).join('');
       if (actual !== digest) throw new Error(`Build integrity failed: ${url}`);
       await cache.put(url, response);
+      download.completed++;
+      await reportDownload();
     }
+    if (!await allowed()) throw new Error('Automatic update download disabled');
     await cache.put(READY, new Response(JSON.stringify({ build: BUILD, version: VERSION, installed: Date.now() })));
+    await reportDownload('ready');
   } catch (error) {
     await caches.delete(CACHE);
+    await reportDownload('failed');
     throw error;
   }
   // Updates stay waiting; first installation activates through the browser lifecycle.
@@ -47,7 +77,12 @@ async function cleanup() {
     pinned.add(`spider-club-build-${(await lease.json()).build}`);
   }
   for (const key of await meta.keys()) {
-    if (!live.has(new URL(key.url).pathname.split('/').at(-1))) await meta.delete(key);
+    const path = new URL(key.url).pathname;
+    if (path.startsWith('/__pwa_client__/') && !live.has(path.split('/').at(-1))) await meta.delete(key);
+    if (path.startsWith('/__pwa_download_permit__/')) {
+      const permit = await meta.match(key);
+      if (permit && Number(await permit.text()) <= Date.now()) await meta.delete(key);
+    }
   }
   const unused = [];
   for (const name of await caches.keys()) {
@@ -72,9 +107,9 @@ self.addEventListener('message', event => {
   event.waitUntil((async () => {
     if (event.data?.type === 'HELLO' && event.source?.id && /^[a-f0-9]{12}$/.test(event.data.build)) {
       await (await caches.open(META)).put(leaseURL(event.source.id), new Response(JSON.stringify({ build: event.data.build })));
-      reply({ build: BUILD, version: VERSION, ready: await complete() });
+      reply({ build: BUILD, version: VERSION, ready: await complete(), download });
     } else if (event.data?.type === 'INFO') {
-      reply({ build: BUILD, version: VERSION, ready: await complete() });
+      reply({ build: BUILD, version: VERSION, ready: await complete(), download });
     } else if (event.data?.type === 'ACTIVATE') {
       if (!await complete()) { reply({ ok: false, reason: 'incomplete' }); return; }
       const meta = await caches.open(META);
