@@ -116,8 +116,16 @@
       <div><dt>Phiên bản</dt><dd><!-- app-version --></dd></div>
       <div><dt>Người tạo</dt><dd>Hiếu Đặng</dd></div>
     </dl>
+    <p id="update-status" role="status" aria-live="polite"></p>
+    <p id="available-version" class="credit"></p>
+    <button type="button" id="about-update" class="primary" hidden>Cập nhật ngay</button>
+    <button type="button" id="check-updates" class="secondary" disabled>Kiểm tra cập nhật</button>
   </form></dialog>
   <dialog id="win-dialog"><form method="dialog"><div class="win-suit">♠</div><span class="eyebrow">TÁM DÃY. MỘT VÁN THẬT HAY.</span><h2>Bạn đã thắng!</h2><p id="win-summary"></p><button id="win-new" type="button" class="primary">Thêm một ván nữa ↗</button><button class="secondary">Ngắm lại bàn bài</button></form></dialog>
+  <aside id="update-notice" class="update-notice" role="status" aria-live="polite" hidden>
+    <strong id="update-title"></strong><p id="update-detail"></p>
+    <div><button id="update-later" class="secondary" type="button"></button><button id="update-now" class="primary" type="button"></button></div>
+  </aside>
   <script type="module" src="/boot.js"></script>
 </body>
 </html>

@@ -30,18 +30,36 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      # Tests and the static build use only Node's standard library and the
-      # checked-in WASM. No dependency installation is needed.
+      # Rules, state migration, scheduling and worker unit tests use Node and checked-in WASM.
       - name: Test game rules, animations and all winning deal witnesses
         run: npm test
       - name: Check app syntax
-        run: node --check modern/app.js
+        run: npm run check
       - name: Build the production site
         run: npm run build
+      - name: Test production worker installation and cache isolation
+        run: npm run test:pwa:worker
+
+  pwa:
+    name: Production PWA lifecycle
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Install browser test dependencies
+        run: npm install --ignore-scripts --package-lock=false
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test offline and update lifecycle with production builds
+        run: npm run test:pwa
 
   deploy:
     name: Deploy to Cloudflare
-    needs: check
+    needs: [check, pwa]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 10

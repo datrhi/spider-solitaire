@@ -40,6 +40,34 @@ async function walk(dir){const files=[];for(const item of await readdir(dir,{wit
 const paths=(await walk(dist)).map(p=>'/'+relative(dist,p).replaceAll('\\','/')).filter(p=>!['/sw.js','/_headers'].includes(p)).sort();
 const hash=createHash('sha256');for(const p of paths)hash.update(p).update(await readFile(join(dist,p)));
 const version=hash.digest('hex').slice(0,12);
-const cache=`spider-club-${version}`;
-await writeFile(join(dist,'sw.js'),`const CACHE=${JSON.stringify(cache)};\nconst FILES=${JSON.stringify(['/',...paths])};\nself.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.filter(path=>!path.startsWith('/splash/')))).then(()=>self.skipWaiting())));\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('spider-club-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return;\nif(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('/')));return;}\nif(!FILES.includes(u.pathname))return;e.respondWith(caches.open(CACHE).then(async c=>(await c.match(e.request))||fetch(e.request)));});\n`);
-console.log(`Built Spider Club v${appVersion}: ${paths.length} files, cache ${version}. No npm packages or C compiler required for this build.`);
+// Relative JS imports, CSS URLs and WASM URLs stay in the immutable namespace.
+const workerSource=await readFile(join(root,'modern/service-worker.js'),'utf8');
+const buildHash=createHash('sha256').update(version).update(workerSource).digest('hex').slice(0,12);
+const prefix=`/builds/${buildHash}`;
+const versionDir=join(dist,prefix);
+await mkdir(versionDir,{recursive:true});
+const runtime=paths.filter(p=>!p.startsWith('/splash/') && !['/service-worker.js','/index.html','/LICENSE.txt','/credits.txt'].includes(p));
+for(const p of runtime){
+  await mkdir(dirname(join(versionDir,p)),{recursive:true});
+  await cp(join(dist,p),join(versionDir,p));
+  if(p==='/manifest.webmanifest'){
+    const manifest=JSON.parse(await readFile(join(versionDir,p),'utf8'));
+    for(const icon of manifest.icons) icon.src=prefix+icon.src;
+    await writeFile(join(versionDir,p),JSON.stringify(manifest));
+  }
+}
+let html=await readFile(indexPath,'utf8');
+html=html.replace('</head>',`<meta name="spider-build" content="${buildHash}"><meta name="spider-version" content="${appVersion}"></head>`)
+  .replace(/(href|src)="(\/(?!splash\/|manifest\.webmanifest)[^"#]+)"/g,(_,attr,url)=>`${attr}="${runtime.includes(url) ? prefix+url : url}"`);
+await writeFile(indexPath,html);
+await writeFile(join(versionDir,'index.html'),html);
+const precache=[];
+for(const p of [...runtime,'/index.html']){
+  precache.push([p==='/index.html' ? prefix+'/' : prefix+p,createHash('sha256').update(await readFile(join(versionDir,p))).digest('hex')]);
+}
+const worker=workerSource.replace("'__BUILD__'",JSON.stringify(buildHash))
+  .replace("'__VERSION__'",JSON.stringify(appVersion)).replace('__FILES__',JSON.stringify(precache));
+await writeFile(join(dist,'sw.js'),worker);
+await rm(join(dist,'service-worker.js'));
+await writeFile(join(dist,'version.json'),JSON.stringify({build:buildHash,version:appVersion}));
+console.log(`Built Spider Club v${appVersion}: ${precache.length} verified offline resources, build ${buildHash}.`);

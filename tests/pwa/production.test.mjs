@@ -1,0 +1,255 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { createServer } from 'node:http';
+import { readFile, cp, mkdtemp, rm, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+let browser, server, origin, temporary, deployment = 'A', fault = '', slow = false;
+const builds = {}, requests = [];
+const root = resolve(import.meta.dirname, '../..');
+const type = { js: 'text/javascript', css: 'text/css', html: 'text/html', wasm: 'application/wasm', png: 'image/png', svg: 'image/svg+xml', webmanifest: 'application/manifest+json', json: 'application/json' };
+before(async () => {
+  temporary = await mkdtemp(join(tmpdir(), 'spider-pwa-'));
+  for (const [i, name] of ['A', 'B', 'C', 'D'].entries()) {
+    execFileSync(process.execPath, ['scripts/build-modern.mjs'], { cwd: root, env: { ...process.env, GITHUB_ACTIONS: 'true', GITHUB_RUN_NUMBER: String(100+i), GITHUB_RUN_ATTEMPT: '1' } });
+    await cp(join(root, 'dist'), join(temporary, name), { recursive: true });
+    builds[name] = JSON.parse(await readFile(join(temporary, name, 'version.json')));
+  }
+  await cp(join(temporary, 'A'), join(temporary, 'Legacy'), { recursive: true });
+  server = createServer(async (req, res) => {
+    const path = new URL(req.url, 'http://test').pathname;
+    requests.push({ deployment, path });
+    if (path === '/legacy.html') {
+      res.setHeader('Content-Type', 'text/html');
+      res.end(`<html><body>Legacy client<script>
+        const controlled = Boolean(navigator.serviceWorker.controller);
+        navigator.serviceWorker.addEventListener('controllerchange', () => { if (controlled) sessionStorage.setItem('legacy-reloaded', 'yes'); });
+        navigator.serviceWorker.register('/sw.js');
+      </script></body></html>`); return;
+    }
+    if (deployment === 'Legacy' && path === '/sw.js') {
+      res.setHeader('Content-Type', 'text/javascript'); res.setHeader('Cache-Control', 'no-store');
+      // The deployed generation uses these exact unconditional lifecycle policies.
+      res.end(`const CACHE='spider-club-legacy';const FILES=['/'];
+        self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+        self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('spider-club-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+        self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('/')));});`); return;
+    }
+    if (slow && !path.startsWith('/builds/')) await new Promise(resolve => setTimeout(resolve, 2500));
+    if (fault && path.includes(fault)) { res.writeHead(503).end('interrupted download'); return; }
+    try {
+      if (path.endsWith('/index.html')) { res.writeHead(307, { Location: path.slice(0,-10) }).end(); return; }
+      const file = join(temporary, deployment, path, path.endsWith('/') ? 'index.html' : '');
+      if (!(await stat(file)).isFile()) throw Error('not a file');
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('Content-Type', type[path.split('.').at(-1)] || (path.endsWith('/') ? 'text/html' : 'application/octet-stream'));
+      res.end(await readFile(file));
+    } catch { res.writeHead(404).end('not found'); }
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  origin = `http://127.0.0.1:${server.address().port}`;
+  browser = await chromium.launch({ headless: true, ...(process.env.PWA_CHROMIUM ? { executablePath: process.env.PWA_CHROMIUM } : {}), args: ['--no-sandbox'] });
+}, { timeout: 60000 });
+after(async () => { await browser?.close(); await new Promise(resolve => server?.close(resolve)); if (temporary) await rm(temporary, { recursive: true, force: true }); });
+const running = page => page.locator('meta[name="spider-build"]').getAttribute('content');
+async function opened(page) {
+  await page.waitForFunction(() => !document.body.hasAttribute('aria-busy'));
+  await page.waitForFunction(() => localStorage.getItem('spider-club-game-v1'));
+}
+async function installed(page) {
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+}
+async function ready(page, url = origin) {
+  await page.goto(url); await opened(page); await installed(page);
+  await page.reload(); await opened(page);
+  // Record an interaction before the delayed update manager starts.
+  await page.locator('#hint').click();
+  await page.waitForFunction(() => !document.querySelector('#check-updates').disabled);
+}
+async function check(page) {
+  await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); });
+}
+async function waiting(page) {
+  for (let attempt = 0; attempt < 150; attempt++) {
+    if (await page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting))) break;
+    await page.waitForTimeout(100);
+  }
+  await page.locator('#update-notice').waitFor({ state: 'visible' });
+}
+async function saved(page) { return page.evaluate(() => JSON.parse(sessionStorage.getItem('spider-club-game-v1') || localStorage.getItem('spider-club-game-v1'))); }
+async function message(page, workerName, data) {
+  return page.evaluate(async ({workerName, data}) => {
+    const worker = (await navigator.serviceWorker.getRegistration())[workerName];
+    return new Promise(resolve => { const channel = new MessageChannel(); channel.port1.onmessage = event => resolve(event.data); worker.postMessage(data, [channel.port2]); });
+  }, { workerName, data });
+}
+
+test('production PWA lifecycle: offline shell, atomic update, failure, multi-client and migration', { timeout: 180000 }, async t => {
+  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  let failed = false;
+  async function scenario(name, fn) {
+    await t.test(name, { skip: failed }, async () => { try { await fn(); } catch (error) { failed = true; throw error; } });
+  }
+  const errors = []; page.on('pageerror', error => errors.push(error.message));
+  page.on('console', msg => { if (msg.type() === 'error') console.error('PAGE',msg.text()); });
+  await scenario('first install precaches complete WASM, dataset, CSS, icons and shell', async () => {
+    deployment = 'A'; await ready(page);
+    assert.equal(await running(page), builds.A.build);
+    const keys = await page.evaluate(async () => (await (await caches.open((await caches.keys()).find(key => key.startsWith('spider-club-build-')))).keys()).map(key => key.url));
+    assert(keys.some(key => key.endsWith(`/builds/${builds.A.build}/`)));
+    for (const suffix of ['spider.wasm','spider-deals-data.js','app.css','icon-512.png','manifest.webmanifest']) assert(keys.some(key => key.endsWith(suffix)), suffix);
+    assert(keys.every(key => key.includes(`/builds/${builds.A.build}/`) || key.includes('/__pwa_')));
+  });
+  let beforeSave;
+  await scenario('offline cold launch restores an unfinished game and can deal, undo and start a new game', async () => {
+    await page.locator('#deal').click();
+    await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
+    beforeSave = await saved(page);
+    await context.setOffline(true); await page.reload(); await opened(page);
+    assert.deepEqual((await saved(page)).replay, beforeSave.replay);
+    assert.equal(await page.locator('#moves').textContent(), '1');
+    await page.locator('#undo').click();
+    await page.waitForFunction(() => document.querySelector('#moves').textContent === '2');
+    await page.locator('#new-game').click(); await page.locator('#confirm-dialog [value="confirm"]').click();
+    await page.waitForFunction(() => document.querySelector('#moves').textContent === '0');
+    assert.notEqual((await saved(page)).replay.seed, beforeSave.replay.seed);
+    await context.setOffline(false);
+  });
+  await scenario('cached shell startup never waits for a slow network', async () => {
+    slow = true;
+    const shellRequests = requests.filter(request => request.path === '/').length;
+    await page.reload({ waitUntil: 'domcontentloaded' }); await opened(page);
+    // Prove independence from network navigation without a machine-speed threshold.
+    assert.equal(requests.filter(request => request.path === '/').length, shellRequests);
+    slow = false;
+    await page.locator('#hint').click(); await page.waitForFunction(() => !document.querySelector('#check-updates').disabled);
+  });
+  await scenario('new deployment downloads in background and Later keeps running version', async () => {
+    deployment = 'B'; await check(page); await waiting(page);
+    assert.equal(await running(page), builds.A.build);
+    assert((await page.locator('#available-version').textContent()).includes(builds.B.version));
+    await page.locator('#update-later').click();
+    await check(page);
+    assert.equal(await page.locator('#update-notice').isVisible(), false);
+    assert.equal(await running(page), builds.A.build);
+    await page.locator('#deal').click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
+    beforeSave = await saved(page);
+  });
+  const peer = await context.newPage();
+  peer.on('pageerror', error => errors.push(error.message));
+  await scenario('manual update reloads only the requesting tab; old tab retains versioned resources', async () => {
+    await ready(peer);
+    await peer.locator('#app-info').click();
+    await peer.locator('#about-update').click();
+    await peer.waitForFunction(build => document.querySelector('meta[name="spider-build"]').content === build, builds.B.build);
+    await opened(peer);
+    await peer.locator('#hint').click();
+    await peer.waitForFunction(() => !document.querySelector('#check-updates').disabled);
+    assert.equal(await running(page), builds.A.build);
+    await context.setOffline(true);
+    const oldWasm = await page.evaluate(async build => (await fetch(`/builds/${build}/cores/spider.wasm`)).status, builds.A.build);
+    assert.equal(oldWasm, 200);
+    assert.deepEqual((await saved(peer)).replay, beforeSave.replay);
+    await context.setOffline(false);
+    assert.equal(await page.evaluate(() => document.querySelector('meta[name="spider-build"]').content), builds.A.build);
+  });
+  await scenario('failed and interrupted installation preserves active build and removes partial cache', async () => {
+    deployment = 'C'; fault = 'spider.wasm'; await check(peer);
+    for (let i = 0; i < 150; i++) {
+      if (!await peer.evaluate(async () => (await navigator.serviceWorker.getRegistration()).installing !== null)) break;
+      await peer.waitForTimeout(100);
+    }
+    assert.equal(await running(peer), builds.B.build);
+    assert.equal(await peer.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting), null);
+    assert.equal(await peer.evaluate(async build => (await caches.keys()).includes(`spider-club-build-${build}`), builds.C.build), false);
+    fault = '';
+  });
+  await scenario('manual apply waits for stable board, saves replay and reloads exactly once', async () => {
+    await check(peer); await waiting(peer);
+    await peer.locator('#undo').click();
+    await peer.waitForFunction(() => document.querySelector('#moves').textContent === '2');
+    beforeSave = await saved(peer);
+    let navigations = 0;
+    peer.on('request', request => { if (request.isNavigationRequest() && request.frame() === peer.mainFrame()) navigations++; });
+    await peer.locator('#update-now').click(); await peer.waitForFunction(build => document.querySelector('meta[name="spider-build"]').content === build, builds.C.build);
+    await opened(peer);
+    await peer.locator('#hint').click();
+    await peer.waitForFunction(() => !document.querySelector('#check-updates').disabled);
+    assert.deepEqual((await saved(peer)).replay, beforeSave.replay);
+    await peer.waitForTimeout(2200);
+    assert.equal(navigations, 1);
+    assert.match(await peer.locator('#about-dialog .app-details').textContent(), /0\.1\.0\+build\.102\.1/);
+    assert.equal(await running(page), builds.A.build);
+  });
+  await scenario('intentional New Game boundary applies waiting build and consumes action once', async () => {
+    deployment = 'D'; await check(peer); await waiting(peer);
+    await peer.locator('#update-later').click();
+    await peer.locator('#new-game').click(); await peer.locator('#confirm-dialog [value="confirm"]').click();
+    await peer.waitForFunction(build => document.querySelector('meta[name="spider-build"]').content === build, builds.D.build); await opened(peer);
+    const fresh = await saved(peer);
+    assert.equal(fresh.replay.actions.length, 0);
+    assert.notEqual(fresh.replay.seed, beforeSave.replay.seed);
+    await peer.reload(); await opened(peer);
+    assert.equal((await saved(peer)).replay.seed, fresh.replay.seed);
+    assert.equal(await peer.evaluate(() => sessionStorage.getItem('spider-club-update')), null);
+  });
+  await scenario('cleanup keeps pinned old generation with two unused generations; old WASM works offline', async () => {
+    await peer.waitForTimeout(2000);
+    await message(peer, 'active', { type: 'CLEANUP' });
+    const cachesAfter = await peer.evaluate(() => caches.keys());
+    assert(cachesAfter.includes(`spider-club-build-${builds.A.build}`));
+    assert(cachesAfter.includes(`spider-club-build-${builds.D.build}`));
+    assert(cachesAfter.filter(key => key.startsWith('spider-club-build-')).length <= 4);
+    await context.setOffline(true);
+    assert.equal(await page.evaluate(async build => (await fetch(`/builds/${build}/cores/spider.wasm`)).status, builds.A.build), 200);
+    await context.setOffline(false);
+  }).catch(error => { throw error; });
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('migration refuses activation while an unidentified legacy client is open', { timeout: 60000 }, async () => {
+  deployment = 'Legacy';
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  try {
+    const legacy = await context.newPage(); await legacy.goto(`${origin}/legacy.html`); await installed(legacy);
+    await legacy.reload();
+    deployment = 'A';
+    const current = await context.newPage(); await current.goto(origin); await opened(current);
+    await current.locator('#hint').click(); await waiting(current);
+    await current.locator('#update-now').click();
+    await current.waitForFunction(() => document.querySelector('#update-status').textContent.includes('tab Spider'));
+    assert.equal(await legacy.evaluate(() => sessionStorage.getItem('legacy-reloaded')), null);
+    assert.equal((await message(current, 'waiting', { type: 'INFO' })).ready, true);
+    await legacy.close();
+    await Promise.all([
+      current.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+      current.locator('#update-now').click(),
+    ]);
+    await opened(current);
+    await context.setOffline(true); await current.reload(); await opened(current);
+    assert.equal(await running(current), builds.A.build);
+  } finally { await context.close(); }
+});
+
+test('reopening with a downloaded update applies it without discarding the saved game', { timeout: 60000 }, async () => {
+  deployment = 'A'; fault = ''; slow = false;
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage(); await ready(page, `${origin}/?deal=93&suits=1`);
+    await page.locator('#deal').click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
+    const previous = await saved(page);
+    deployment = 'B'; await check(page); await waiting(page); await page.locator('#update-later').click();
+    await page.reload();
+    await page.waitForFunction(build => document.querySelector('meta[name="spider-build"]')?.content === build, builds.B.build);
+    await opened(page);
+    assert.deepEqual((await saved(page)).replay, previous.replay);
+    await page.waitForTimeout(2000);
+    assert.equal(await running(page), builds.B.build);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('spider-club-update')), null);
+  } finally { await context.close(); }
+});
