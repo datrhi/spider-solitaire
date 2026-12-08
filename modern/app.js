@@ -1,5 +1,6 @@
 import { createPWA, consumeUpdateTransaction } from './pwa.js';
 import { SAVE_KEY as SAVE, readSave, preserveSave } from './game-storage.js';
+import { setupWebClipInstall } from './webclip.js';
 import { revealStartup } from './startup.js';
 import { mountSpider } from './src/spider-ui.js';
 import { cardArt, backArt } from './art.js';
@@ -169,9 +170,7 @@ const aboutDialog = $('about-dialog');
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
   || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 $('ios-install').hidden = !isIOS;
-if (isIOS && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
-  $('install').hidden = false;
-}
+setupWebClipInstall({ isIOS });
 
 let aboutBackdropPressed = false;
 function isAboutBackdrop(event) {
@@ -237,7 +236,7 @@ $('share').onclick = async () => {
   } catch { toast(`Link bàn bài: ${url}`); }
 };
 $('win-new').onclick = async () => { $('win-dialog').close(); await newGame(); };
-window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; $('install').hidden = false; });
+window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); if (!isIOS) { installPrompt = event; $('install').hidden = false; } });
 $('install').onclick = async () => { if (isIOS) { aboutDialog.showModal(); $('ios-install').scrollIntoView({ block: 'nearest' }); } else if (installPrompt) { await installPrompt.prompt(); installPrompt = null; $('install').hidden = true; } };
 function resumePolling() {
   clearInterval(polling);

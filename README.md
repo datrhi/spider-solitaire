@@ -182,3 +182,11 @@ npm run build
 - Service worker mới tự kích hoạt sau khi cache thành công. Nếu trình duyệt còn giữ phiên bản cũ, tải lại hoặc đóng và mở lại trang/PWA để nhận bản mới; ván đang chơi vẫn lưu trong localStorage.
 
 Giữ `LICENSE`, `credits.txt` và đường dẫn ghi công upstream trong mọi bản phân phối. MIT cho phép sửa đổi và tự host theo các điều kiện trong giấy phép đi kèm.
+
+## Cài Web Clip trên iOS
+
+Nút tải riêng cạnh thông tin ứng dụng chỉ xuất hiện trên iPhone/iPad (kể cả iPad dùng user agent máy tính). Hộp cài đặt hiển thị icon `apple-touch-icon` và tên Spider Solitaire; profile nhúng cùng file `modern/icon-512.png`. Giữ nguyên UUID, identifier và URL tải để cập nhật profile cũ.
+
+Safari tải profile trực tiếp; PWA và trình duyệt khác có liên kết mở trang `/?install=webclip` để tiếp tục bằng Safari. Nếu iOS chọn trình duyệt khác, hướng dẫn yêu cầu chép địa chỉ sang Safari. Sau khi bấm tải, các bước cài thủ công vẫn hiển thị và được mở lại nếu trang tải lại trong cùng phiên. Không suy ra tải/cài thành công từ sự kiện click. Chỉ iOS xác nhận cài đặt; cần thử profile thực tế trên iPhone.
+
+Tham khảo luồng tải rồi xem hướng dẫn/minh họa của [JarhomChen/webclip](https://github.com/JarhomChen/webclip/blob/master/install.html) và giao diện tạo profile của [aolose/webClip](https://github.com/aolose/webClip). Phần hướng dẫn được viết riêng, đối chiếu [cách cài profile của Apple](https://support.apple.com/en-gb/102400); không dùng các bước cài chứng chỉ hay mobileprovision của dự án tham khảo.
