@@ -252,8 +252,11 @@ def main():
         deals=deals,
     )
     atomic(CACHE / "proposal.json", json.dumps(catalog, indent=1) + "\n")
+    measurements = CACHE / "recovery.csv"
+    subprocess.run(["python3", HERE / "recovery.py", "--catalog", CACHE / "proposal.json",
+                    "--output", measurements], check=True)
     subprocess.run(
-        ["node", ROOT / "scripts/build-ranked-deals.mjs", CACHE / "proposal.json"],
+        ["node", ROOT / "scripts/build-ranked-deals.mjs", CACHE / "proposal.json", measurements],
         check=True,
     )
 

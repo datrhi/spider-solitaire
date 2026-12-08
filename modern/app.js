@@ -9,6 +9,7 @@ const preferences = dealPreferences(storageRead(DEAL_SETTINGS));
 let currentLevel = 'unranked', draftSuits = 1, draftLevel = 'medium';
 let game, elapsed = 0, lastTick = performance.now(), lastSave = '', currentSeed = null;
 let soundEnabled = false, audioContext, installPrompt, polling, toastUntil = 0;
+let openingDeal;
 let ready = false;
 let lastSavedRevision = '', lastSavedSecond = -1;
 
@@ -67,7 +68,9 @@ function update() {
   if (currentSeed !== `${state.seed}:${state.suits}`) {
     if (currentSeed !== null) elapsed = 0;
     currentSeed = `${state.seed}:${state.suits}`;
-    currentLevel = rankedDealLevel(state.seed, state.suits) ?? 'unranked';
+    const openingLevel = openingDeal?.seed === state.seed && openingDeal.suits === state.suits ? openingDeal.level : undefined;
+    currentLevel = rankedDealLevel(state.seed, state.suits, openingLevel) ?? 'unranked';
+    openingDeal = undefined;
   }
   if (state.moves > 0 && state.status !== 'won' && !document.hidden && !document.querySelector('dialog[open]')) elapsed += dt;
   // Keep layout, replay serialization and synchronous storage off animation frames.
@@ -163,7 +166,7 @@ $('sound').onclick = async () => {
 };
 $('share').onclick = async () => {
   if (!game) return;
-  const url = shareDealUrl(location.origin + location.pathname, game.state());
+  const url = shareDealUrl(location.origin + location.pathname, game.state(), currentLevel);
   try {
     await navigator.clipboard.writeText(url); toast('Đã chép link. Người mở sẽ nhận cùng bàn bài ban đầu.');
   } catch { toast(`Link bàn bài: ${url}`); }
@@ -206,16 +209,19 @@ function fitBoard() {
 try {
   const saved = storageRead(SAVE), query = new URLSearchParams(location.search);
   const sharedSuits = Number(query.get('suits')), sharedSeed = Number(query.get('deal'));
-  const sharedLevel = rankedDealLevel(sharedSeed, sharedSuits);
+  const sharedLevel = rankedDealLevel(sharedSeed, sharedSuits, query.get('level'));
   if (sharedLevel && query.get('level') === sharedLevel) preferences.levels[sharedSuits] = sharedLevel;
   const shouldResume = saved?.replay && !query.has('deal') && !query.has('suits');
   const validResumeSeed = shouldResume && [1,2,4].includes(saved.replay.suits)
     && Number.isInteger(saved.replay.seed) && saved.replay.seed >= 0 && saved.replay.seed <= 0xffffffff;
   if (shouldResume && [1,2,4].includes(saved.replay.suits)) {
     try { localStorage.setItem('stillplay-spider-options',JSON.stringify({suits:saved.replay.suits})); } catch {}
-    const restoredLevel = rankedDealLevel(saved.replay.seed, saved.replay.suits);
+    const restoredLevel = rankedDealLevel(saved.replay.seed, saved.replay.suits, saved.level);
     if (restoredLevel) preferences.levels[saved.replay.suits] = restoredLevel;
   }
+  openingDeal = validResumeSeed
+    ? {seed: saved.replay.seed, suits: saved.replay.suits, level: saved.level}
+    : {seed: sharedSeed, suits: sharedSuits, level: sharedLevel};
   game = await mountSpider($('game'), {chrome:true, cardArt, backArt, sound:playSound, autoMoveOnTap:true, chooseDeal,
     initialDeal: validResumeSeed ? saved.replay.seed : null,
     motionDriver: document.documentElement.dataset.motionDriver,

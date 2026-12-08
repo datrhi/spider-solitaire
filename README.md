@@ -77,9 +77,24 @@ PWA cache giao diện, JS và WASM để chơi offline sau khi đã mở thành 
 - Ván mới lấy seed từ nhóm đang hoạt động. Link chia sẻ và ván lưu tra cả nhóm đang hoạt động lẫn các seed đã ngừng phát mới. Ví dụ, link cũ của bàn 93 vẫn hiện Địa ngục.
 - Mỗi bàn đang hoạt động có một chuỗi nước đi thắng đã chạy lại trên `cores/spider.wasm`. Trình duyệt chỉ tải danh sách seed và nhãn. Tất cả việc tìm lời giải và đánh giá độ khó chạy offline.
 
-Catalog v3 có 1.429 bàn. Mười một nhóm đã đủ 128 bàn. Nhóm Dễ 4 chất có 21 bàn đạt chuẩn, thiếu 107 bàn. Toàn bộ 336 seed cũ vẫn tra được mức đã công bố.
+### Độ khó 1 chất trong catalog v4
 
-### Hiệu chỉnh độ khó
+Cả 512 bàn 1 chất được xếp lại sau khi người chơi thấy bàn #36332 dễ gỡ hơn nhiều so với #69222. Mỗi bàn có 32 lượt dùng để chọn mức và 32 lượt kiểm định với cách phá hòa khác. Khi mắc kẹt, bot có tối đa ba cơ hội hoàn tác, mỗi lần lùi tối đa sáu nước để thử hướng khác. Bot chỉ dùng các lá đang ngửa và những nước đã đi.
+
+| Mức mới | Số bàn | Bot thắng trong các lượt kiểm định có hoàn tác |
+| --- | ---: | ---: |
+| Dễ | 125 | 95,2% |
+| Vừa | 208 | 44,4% |
+| Khó | 143 | 20,0% |
+| Địa ngục | 36 | 3,4% |
+
+Bàn #36332 chuyển từ Địa ngục xuống Vừa vì bot thường mở gần hết bài (trung bình còn 1,5 lá úp) và tìm được cột trống sau khoảng 24 nước. Bàn #69222 vẫn thuộc Địa ngục vì trung bình còn 36,5 lá úp và đã xác minh được 19 tình huống chia kho dẫn đến bế tắc. Đây là phản hồi từ hai bàn chơi thực tế. Các tỷ lệ trong bảng là kết quả của bot.
+
+Để giữ nhãn Địa ngục, bàn phải qua vòng tuyển Địa ngục v3, có tối đa 4 lượt thắng trong 32 lượt có hoàn tác, còn trung bình ít nhất 18 lá úp và mất ít nhất 90 nước mới tạo được cột trống đầu tiên (quy ước 256 nếu chưa từng tạo được). Đồng thời, ít nhất 25% lượt phải hết nước hợp lệ hoặc phải có nhánh thua đã được chứng minh. Trong 128 bàn Địa ngục cũ có 36 bàn giữ mức, 60 bàn chuyển xuống Khó và 32 bàn xuống Vừa.
+
+Bàn mới dùng nhãn v4. Link đã chia sẻ có nhãn lịch sử hợp lệ và ván lưu có nhãn cũ vẫn mở đúng bàn với nhãn đó. 2/4 chất tiếp tục dùng phân hạng v3. Chạy `python3 scripts/rating/recovery.py` rồi `npm run verify:deals` để tái tạo phép đo và catalog từ bộ bàn hiện có. [Dữ liệu từng seed](data/one-suit-recovery.csv).
+
+### Phép tuyển bàn ban đầu (v3)
 
 Tỷ lệ dưới đây áp dụng cho nhóm bot khi tuyển bàn, theo riêng từng số chất. Tỷ lệ thắng thực tế của người chơi cần được đo riêng.
 

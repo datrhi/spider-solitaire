@@ -1,3 +1,4 @@
+import { RANKED_DEALS } from '../src/spider-deals-data.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -29,12 +30,12 @@ test('partial batches resume and independent reruns produce identical measuremen
 
 test('fresh policy attempts distinguish adjacent active pools within each suit count', () => {
   const results = JSON.parse(readFileSync('data/rating-validation.json','utf8'));
-  const catalog = JSON.parse(readFileSync('data/spider-ranked-deals.json','utf8'));
+  const counts = new Map(results.active.map(row => [row[0] + '/' + row[2], row]));
   for (const suits of [1,2,4]) {
     let previous;
     for (const level of ['easy','medium','hard','hell']) {
-      const seeds = catalog.deals.filter(d => d.suits === suits && d.level === level).map(d => d.seed);
-      const rows = results.active.filter(r => r[0] === suits && r[1] === level);
+      const seeds = RANKED_DEALS[suits][level];
+      const rows = seeds.map(seed => counts.get(suits + '/' + seed));
       assert.deepEqual(rows.map(r=>r[2]),seeds);
       const rates = rows.map(r => r[3].reduce((a,b)=>a+b,0)/(suits===4 ? 256 : 64));
       assert.ok(rates.length >= 2);
@@ -78,5 +79,20 @@ test('freshly compiled policies reproduce archived benchmark counts for seed 93 
     }
   } finally {
     rmSync(tmp,{recursive:true,force:true});
+  }
+});
+
+test('blind recovery trials reproduce both calibration examples', () => {
+  const temp = mkdtempSync(join(tmpdir(), 'spider-rewind-'));
+  try {
+    const exe = join(temp, 'recovery');
+    execFileSync('cc', ['-O3','-fno-builtin','scripts/rating/recovery.c','scripts/rating/policy.c','-o',exe]);
+    const seeds = '36332\n69222\n';
+    for (const offset of [0,512]) {
+      const actual = execFileSync(exe,[String(offset)],{input:seeds,encoding:'utf8'}).trim();
+      assert.equal(actual, offset === 0 ? '36332,1,1\n69222,0,0' : '36332,0,0\n69222,0,0');
+    }
+  } finally {
+    rmSync(temp, {recursive:true,force:true});
   }
 });
