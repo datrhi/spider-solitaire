@@ -37,8 +37,6 @@
 #settings-dialog .deal-levels small{font-size:9px;line-height:1.4}
 #settings-dialog .deal-explanation{font-size:11px;margin:16px 0 0}
 
-.update-notice{position:fixed;z-index:9000;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:min(310px,calc(100vw - 20px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:0 4px 16px #132b2122;font-size:13px}
-.update-notice p{margin:6px 0 10px;font-size:12px;color:var(--muted)}
-.update-notice>div{display:flex;justify-content:flex-end;gap:8px}
-.update-notice button{padding:9px 12px;border-radius:8px;font-size:12px}
+#app-info{position:relative}
+.update-badge{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#c54436;border:2px solid var(--paper);pointer-events:none}
 #available-version{overflow-wrap:anywhere}

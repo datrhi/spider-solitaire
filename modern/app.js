@@ -13,7 +13,7 @@ let game, elapsed = 0, lastTick = performance.now(), lastSave = '', currentSeed 
 let soundEnabled = storageRead('spider-club-sound') === true, audioContext, installPrompt, polling, toastUntil = 0;
 let openingDeal;
 let ready = false, pwa, saveBlocked = false, updateLock = false, interacted = false;
-const markInteraction = event => { if (!event.target.closest?.('#update-notice')) interacted = true; };
+const markInteraction = () => { interacted = true; };
 window.addEventListener('pointerdown', event => {
   if (updateLock) { event.preventDefault(); event.stopImmediatePropagation(); return; }
   markInteraction(event);

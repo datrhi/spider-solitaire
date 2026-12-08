@@ -1,16 +1,18 @@
 export const DEFAULT_UPDATE_POLICY = Object.freeze({ interval: 5 * 60_000, throttle: 30_000, startupDelay: 1500, automatic: true });
 export const MESSAGES = {
   vi: {
-    ready: 'Phiên bản mới đã sẵn sàng', detail: 'Ván bài của bạn sẽ được giữ nguyên.', later: 'Để sau', now: 'Cập nhật ngay',
+    ready: 'Phiên bản mới đã sẵn sàng', detail: 'Ván bài của bạn sẽ được giữ nguyên.', now: 'Cập nhật ngay',
     checking: 'Đang kiểm tra cập nhật…', latest: 'Bạn đang sử dụng phiên bản mới nhất.',
     offline: 'Không có kết nối Internet.', error: 'Không thể kiểm tra cập nhật. Vui lòng thử lại.',
+    info: 'Thông tin ứng dụng', infoUpdate: 'Thông tin ứng dụng — Có bản cập nhật mới',
     check: 'Kiểm tra cập nhật', available: 'Phiên bản có sẵn',
     blocked: 'Hãy đóng các tab Spider Club cũ khác rồi thử lại.', saving: 'Chưa lưu được ván bài. Vui lòng thử lại.',
   },
   en: {
-    ready: 'A new version is ready', detail: 'Your current game will be preserved.', later: 'Later', now: 'Update now',
+    ready: 'A new version is ready', detail: 'Your current game will be preserved.', now: 'Update now',
     checking: 'Checking for updates…', latest: 'You are using the latest version.', offline: 'No Internet connection.',
-    error: 'Unable to check for updates. Please try again.', check: 'Check for updates', available: 'Available version',
+    error: 'Unable to check for updates. Please try again.',
+    info: 'App information', infoUpdate: 'App information — Update available', check: 'Check for updates', available: 'Available version',
     blocked: 'Close other older Spider Club tabs and try again.', saving: 'Your game could not be saved. Please try again.',
   },
 };
@@ -30,16 +32,19 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
   const currentVersion = document.querySelector('meta[name="spider-version"]')?.content;
   const $ = id => document.getElementById(id);
   let registration, pending, checking, starting, lastCheck = -Infinity, timer, applying = false, reloadStarted = false;
-  let status = 'latest', dismissed = '', opening = true;
-  try { dismissed = localStorage.getItem('spider-club-dismissed-build') || ''; } catch {}
+  let status = 'latest', opening = true;
   const showStatus = value => { status = value; $('update-status').textContent = text[value] || value; };
-  for (const [id, key] of [['update-title','ready'],['update-detail','detail'],['update-later','later'],['update-now','now'],['check-updates','check'],['about-update','now']]) $(id).textContent = text[key];
+  for (const [id, key] of [['update-detail','detail'],['check-updates','check'],['about-update','now']]) $(id).textContent = text[key];
   function renderPending(updateStatus = true) {
     $('about-update').hidden = !pending;
-    $('update-notice').hidden = !pending || pending.build === dismissed || applying;
+    $('app-info-badge').hidden = !pending;
+    $('app-info').ariaLabel = $('app-info').title = pending ? text.infoUpdate : text.info;
+    $('update-detail').hidden = !pending;
+    $('about-update').disabled = applying;
     $('available-version').textContent = pending ? `${text.available}: v${pending.version} (${pending.build})` : '';
     if (pending && updateStatus) showStatus('ready');
   }
+  renderPending(false);
   async function hello(worker) {
     if (worker) return message(worker, { type: 'HELLO', build });
   }
@@ -128,12 +133,7 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
       }
     }
   }
-  $('update-later').onclick = () => {
-    dismissed = pending?.build || '';
-    try { localStorage.setItem('spider-club-dismissed-build', dismissed); } catch {}
-    renderPending();
-  };
-  $('update-now').onclick = $('about-update').onclick = () => void apply();
+  $('about-update').onclick = () => void apply();
   $('check-updates').onclick = () => void check({ manual: true });
   async function start() {
     if (!build || !('serviceWorker' in navigator) || !isSecureContext) return;

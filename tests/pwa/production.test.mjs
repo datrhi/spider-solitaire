@@ -77,7 +77,7 @@ async function waiting(page) {
     if (await page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting))) break;
     await page.waitForTimeout(100);
   }
-  await page.locator('#update-notice').waitFor({ state: 'visible' });
+  await page.locator('#app-info-badge').waitFor({ state: 'visible' });
 }
 async function saved(page) { return page.evaluate(() => JSON.parse(sessionStorage.getItem('spider-club-game-v1') || localStorage.getItem('spider-club-game-v1'))); }
 async function message(page, workerName, data) {
@@ -128,13 +128,16 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     slow = false;
     await page.locator('#hint').click(); await page.waitForFunction(() => !document.querySelector('#check-updates').disabled);
   });
-  await scenario('new deployment downloads in background and Later keeps running version', async () => {
+  await scenario('new deployment shows a persistent About badge without opening a popup', async () => {
     deployment = 'B'; await check(page); await waiting(page);
     assert.equal(await running(page), builds.A.build);
     assert((await page.locator('#available-version').textContent()).includes(builds.B.version));
-    await page.locator('#update-later').click();
+    assert.equal(await page.locator('#about-dialog').isVisible(), false);
+    assert.equal(await page.locator('#update-notice').count(), 0);
+    await page.locator('#app-info').click();
+    await page.locator('#about-dialog .close').click();
     await check(page);
-    assert.equal(await page.locator('#update-notice').isVisible(), false);
+    assert.equal(await page.locator('#app-info-badge').isVisible(), true);
     assert.equal(await running(page), builds.A.build);
     await page.locator('#deal').click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
     beforeSave = await saved(page);
@@ -164,6 +167,7 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
       await peer.waitForTimeout(100);
     }
     assert.equal(await running(peer), builds.B.build);
+    assert.equal(await peer.locator('#app-info-badge').isVisible(), false);
     assert.equal(await peer.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting), null);
     assert.equal(await peer.evaluate(async build => (await caches.keys()).includes(`spider-club-build-${build}`), builds.C.build), false);
     fault = '';
@@ -175,7 +179,8 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     beforeSave = await saved(peer);
     let navigations = 0;
     peer.on('request', request => { if (request.isNavigationRequest() && request.frame() === peer.mainFrame()) navigations++; });
-    await peer.locator('#update-now').click(); await peer.waitForFunction(build => document.querySelector('meta[name="spider-build"]').content === build, builds.C.build);
+    await peer.locator('#app-info').click();
+    await peer.locator('#about-update').click(); await peer.waitForFunction(build => document.querySelector('meta[name="spider-build"]').content === build, builds.C.build);
     await opened(peer);
     await peer.locator('#hint').click();
     await peer.waitForFunction(() => !document.querySelector('#check-updates').disabled);
@@ -187,7 +192,6 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
   });
   await scenario('intentional New Game boundary applies waiting build and consumes action once', async () => {
     deployment = 'D'; await check(peer); await waiting(peer);
-    await peer.locator('#update-later').click();
     await peer.locator('#new-game').click(); await peer.locator('#confirm-dialog [value="confirm"]').click();
     await peer.waitForFunction(build => document.querySelector('meta[name="spider-build"]').content === build, builds.D.build); await opened(peer);
     const fresh = await saved(peer);
@@ -221,14 +225,15 @@ test('migration refuses activation while an unidentified legacy client is open',
     deployment = 'A';
     const current = await context.newPage(); await current.goto(origin); await opened(current);
     await current.locator('#hint').click(); await waiting(current);
-    await current.locator('#update-now').click();
+    await current.locator('#app-info').click();
+    await current.locator('#about-update').click();
     await current.waitForFunction(() => document.querySelector('#update-status').textContent.includes('tab Spider'));
     assert.equal(await legacy.evaluate(() => sessionStorage.getItem('legacy-reloaded')), null);
     assert.equal((await message(current, 'waiting', { type: 'INFO' })).ready, true);
     await legacy.close();
     await Promise.all([
       current.waitForNavigation({ waitUntil: 'domcontentloaded' }),
-      current.locator('#update-now').click(),
+      current.locator('#about-update').click(),
     ]);
     await opened(current);
     await context.setOffline(true); await current.reload(); await opened(current);
@@ -243,7 +248,7 @@ test('reopening with a downloaded update applies it without discarding the saved
     const page = await context.newPage(); await ready(page, `${origin}/?deal=93&suits=1`);
     await page.locator('#deal').click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
     const previous = await saved(page);
-    deployment = 'B'; await check(page); await waiting(page); await page.locator('#update-later').click();
+    deployment = 'B'; await check(page); await waiting(page);
     await page.reload();
     await page.waitForFunction(build => document.querySelector('meta[name="spider-build"]')?.content === build, builds.B.build);
     await opened(page);
