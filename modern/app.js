@@ -1,17 +1,45 @@
+import { createPWA, consumeUpdateTransaction } from './pwa.js';
+import { SAVE_KEY as SAVE, readSave, preserveSave } from './game-storage.js';
 import { revealStartup } from './startup.js';
 import { mountSpider } from './src/spider-ui.js';
 import { cardArt, backArt } from './art.js';
 import { DEAL_LABELS, rankedDealLevel, pickRankedDeal, dealPreferences, shareDealUrl } from './src/spider-deals.js';
 
 const $ = id => document.getElementById(id);
-const SAVE = 'spider-club-game-v1';
 const DEAL_SETTINGS = 'spider-club-deal-settings-v1';
 const preferences = dealPreferences(storageRead(DEAL_SETTINGS));
 let currentLevel = 'unranked', draftSuits = 1, draftLevel = 'medium';
 let game, elapsed = 0, lastTick = performance.now(), lastSave = '', currentSeed = null;
-let soundEnabled = false, audioContext, installPrompt, polling, toastUntil = 0;
+let soundEnabled = storageRead('spider-club-sound') === true, audioContext, installPrompt, polling, toastUntil = 0;
 let openingDeal;
-let ready = false;
+let ready = false, pwa, saveBlocked = false, updateLock = false, interacted = false;
+const markInteraction = event => { if (!event.target.closest?.('#update-notice')) interacted = true; };
+window.addEventListener('pointerdown', event => {
+  if (updateLock) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+  markInteraction(event);
+}, {capture:true});
+window.addEventListener('keydown', event => {
+  if (updateLock) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+  markInteraction(event);
+  if (event.key === 'F2' && pwa?.pending) {
+    event.preventDefault(); event.stopImmediatePropagation(); void newGame();
+  }
+}, {capture:true});
+function lockUpdate(value) {
+  updateLock = value;
+  document.querySelector('.shell').inert = value;
+  for (const dialog of document.querySelectorAll('dialog')) dialog.inert = value;
+}
+async function prepareUpdate() {
+  const deadline = performance.now() + 15000;
+  while (!ready || game?.table.busy) {
+    if (performance.now() > deadline || document.hidden) return false;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  lockUpdate(true);
+  update();
+  return save(undefined, true) === true;
+}
 let lastSavedRevision = '', lastSavedSecond = -1;
 
 function setText(id, value) {
@@ -38,6 +66,10 @@ function playSound(name) {
   if (name === 'invalid' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     try { navigator.vibrate?.(35); } catch { /* Haptics are optional. */ }
   }
+  if (soundEnabled && !audioContext && navigator.userActivation?.isActive) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    void audioContext.resume().catch(() => {});
+  }
   if (!soundEnabled || !audioContext || audioContext.state !== 'running') return;
   const oscillator = audioContext.createOscillator(), gain = audioContext.createGain();
   oscillator.connect(gain); gain.connect(audioContext.destination);
@@ -47,20 +79,23 @@ function playSound(name) {
   oscillator.start(now); oscillator.stop(now + .1);
 }
 function save(state = game?.state(), force = false) {
-  if (!game || !ready) return;
-  if (!force && game.table.busy) return;
+  if (!game || !ready || saveBlocked) return false;
+  if (!force && game.table.busy) return false;
   const second = Math.floor(elapsed);
   const revision = `${state.seed}:${state.suits}:${currentLevel}:${state.moves}:${state.score}:${state.stock}:${state.status}`;
   if (!force && revision === lastSavedRevision && second - lastSavedSecond < 5) return;
   try {
-    if (state.status === 'won') localStorage.removeItem(SAVE);
-    else {
-      const record = { replay: game.exportReplay(), elapsed: second, level: currentLevel };
-      const signature = JSON.stringify(record);
-      if (signature !== lastSave) { localStorage.setItem(SAVE, signature); lastSave = signature; setText('save-status', 'Đã lưu ván trên thiết bị'); }
+    const record = { schema: 2, replay: game.exportReplay(), elapsed: second, level: currentLevel, source: location.pathname + location.search };
+    const signature = JSON.stringify(record);
+    if (force || signature !== lastSave) {
+      localStorage.setItem(SAVE, signature);
+      // Keep each open tab's board independent when another tab saves a game.
+      sessionStorage.setItem(SAVE, signature);
+      lastSave = signature; setText('save-status', 'Đã lưu ván trên thiết bị');
     }
     lastSavedRevision = revision; lastSavedSecond = second;
-  } catch { setText('save-status', 'Trình duyệt chưa cho phép lưu ván'); }
+    return true;
+  } catch { setText('save-status', 'Trình duyệt chưa cho phép lưu ván'); return false; }
 }
 function update() {
   if (!game) return;
@@ -117,7 +152,8 @@ async function confirmNew() {
   return new Promise(resolve => dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), {once:true}));
 }
 async function newGame() {
-  if (!game || !ready || !(await confirmNew())) return;
+  if (!game || !ready || updateLock || !(await confirmNew())) return;
+  if (await pwa?.safeBoundary({ type: 'new', suits: game.state().suits, level: preferences.levels[game.state().suits] })) return;
   ready = false;
   try { await game.newGame(); elapsed = 0; lastTick = performance.now(); lastSave = ''; }
   finally { ready = true; update(); }
@@ -156,12 +192,15 @@ $('apply-difficulty').onclick = async () => {
   if (!game || !ready) return;
   const suits = draftSuits, level = draftLevel; $('settings-dialog').close();
   if (!(await confirmNew())) return;
-  preferences.levels[suits] = level; rememberPreferences(); ready = false;
+  preferences.levels[suits] = level; rememberPreferences();
+  if (await pwa?.safeBoundary({ type: 'new', suits, level })) return;
+  ready = false;
   try { await game.newGame(null, { suits }); elapsed = 0; lastTick = performance.now(); lastSave = ''; }
   finally { ready = true; update(); }
 };
 $('sound').onclick = async () => {
   soundEnabled = !soundEnabled;
+  try { localStorage.setItem('spider-club-sound', JSON.stringify(soundEnabled)); } catch {}
   if (soundEnabled) { audioContext ||= new (window.AudioContext || window.webkitAudioContext)(); await audioContext.resume(); }
   $('sound').setAttribute('aria-pressed', String(soundEnabled));
   $('sound').setAttribute('aria-label', soundEnabled ? 'Tắt âm thanh' : 'Bật âm thanh'); playSound('card-place');
@@ -209,11 +248,31 @@ function fitBoard() {
 }
 
 try {
-  const saved = storageRead(SAVE), query = new URLSearchParams(location.search);
+  let saved, tabSaved;
+  try { tabSaved = readSave(sessionStorage); saved = tabSaved || readSave(); }
+  catch {
+    try { preserveSave(); preserveSave(sessionStorage); } catch { saveBlocked = true; }
+    toast('Không thể khôi phục ván cũ. Dữ liệu được giữ lại để khôi phục.');
+  }
+  const transaction = consumeUpdateTransaction(document.querySelector('meta[name="spider-build"]')?.content);
+  const intent = transaction?.intent;
+  if (intent?.type === 'new' && [1,2,4].includes(intent.suits)) {
+    localStorage.setItem('stillplay-spider-options', JSON.stringify({suits:intent.suits}));
+    if (['easy','medium','hard','hell'].includes(intent.level)) preferences.levels[intent.suits] = intent.level;
+    saved = null; tabSaved = null;
+  }
+  if (transaction) {
+    // A shared-deal URL must not override the saved board after an update.
+    const url = new URL(location.href);
+    for (const key of ['deal','suits','level']) url.searchParams.delete(key);
+    history.replaceState(null, '', url);
+  }
+  const query = new URLSearchParams(location.search);
   const sharedSuits = Number(query.get('suits')), sharedSeed = Number(query.get('deal'));
   const sharedLevel = rankedDealLevel(sharedSeed, sharedSuits, query.get('level'));
   if (sharedLevel && query.get('level') === sharedLevel) preferences.levels[sharedSuits] = sharedLevel;
-  const shouldResume = saved?.replay && !query.has('deal') && !query.has('suits');
+  const shouldResume = saved?.replay && ((!query.has('deal') && !query.has('suits'))
+    || tabSaved?.source === location.pathname + location.search);
   const validResumeSeed = shouldResume && [1,2,4].includes(saved.replay.suits)
     && Number.isInteger(saved.replay.seed) && saved.replay.seed >= 0 && saved.replay.seed <= 0xffffffff;
   if (shouldResume && [1,2,4].includes(saved.replay.suits)) {
@@ -228,7 +287,7 @@ try {
     initialDeal: validResumeSeed ? saved.replay.seed : null,
     deferOpening: true,
     motionDriver: document.documentElement.dataset.motionDriver,
-    onWin(summary) { $('win-summary').textContent = `${summary.moves} nước · ${clock(elapsed)} · ${summary.score.toLocaleString('vi-VN')} điểm`; $('win-dialog').showModal(); }
+    onWin(summary) { setTimeout(() => { if (game?.state().status === 'won') void pwa?.safeBoundary(); }, 0); $('win-summary').textContent = `${summary.moves} nước · ${clock(elapsed)} · ${summary.score.toLocaleString('vi-VN')} điểm`; $('win-dialog').showModal(); }
   });
   let resumed = false;
   if (shouldResume) {
@@ -238,7 +297,10 @@ try {
       elapsed = Number.isFinite(saved.elapsed) ? Math.max(0,saved.elapsed) : 0;
       // Keep the difficulty settings used by New game in sync with the restored game.
       localStorage.setItem('stillplay-spider-options',JSON.stringify({suits:game.state().suits}));
-    } catch { try { localStorage.removeItem(SAVE); } catch {} }
+    } catch {
+      try { preserveSave(); preserveSave(sessionStorage); } catch { saveBlocked = true; }
+      toast('Không thể khôi phục ván cũ. Dữ liệu được giữ lại để khôi phục.');
+    }
   }
   fitBoard();
   lastTick = performance.now();
@@ -247,13 +309,11 @@ try {
   const boardObserver = new ResizeObserver(() => requestAnimationFrame(fitBoard));
   boardObserver.observe(document.querySelector('.sp-felt'));
   ready = true; resumePolling();
-  if ('serviceWorker' in navigator && window.isSecureContext) {
-    const wasControlled = Boolean(navigator.serviceWorker.controller);
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (wasControlled) { save(undefined, true); location.reload(); }
-    });
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
-  }
+  pwa = createPWA({ prepare: prepareUpdate, lock: lockUpdate, onError: toast,
+    canOpenUpdate: () => ready && !interacted && !game.table.busy });
+  $('sound').setAttribute('aria-pressed', String(soundEnabled));
+  $('sound').setAttribute('aria-label', soundEnabled ? 'Tắt âm thanh' : 'Bật âm thanh');
+
 } catch (error) {
   const message = document.createElement('p'); message.className = 'loading';
   message.textContent = 'Chưa tải được bàn bài. Hãy thử tải lại trang.'; $('game').replaceChildren(message);

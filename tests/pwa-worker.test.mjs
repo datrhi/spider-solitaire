@@ -1,0 +1,100 @@
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
+import { webcrypto } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { resolve, join } from 'node:path';
+const root = resolve(import.meta.dirname, '..');
+const origin = 'https://spider.test';
+const url = key => new URL(typeof key === 'string' ? key : key.url, origin).href;
+class Cache {
+  entries = new Map();
+  async match(key) { return this.entries.get(url(key))?.clone(); }
+  async put(key, value) { this.entries.set(url(key), value.clone()); }
+  async delete(key) { return this.entries.delete(url(key)); }
+  async keys() { return [...this.entries.keys()].map(url => ({ url })); }
+}
+function storage() {
+  const entries = new Map();
+  return { async open(key) { if (!entries.has(key)) entries.set(key, new Cache()); return entries.get(key); },
+    async keys() { return [...entries.keys()]; }, async delete(key) { return entries.delete(key); } };
+}
+let source, build, files;
+before(async () => {
+  execFileSync(process.execPath, ['scripts/build-modern.mjs'], { cwd: root });
+  source = await readFile(join(root, 'dist/sw.js'), 'utf8');
+  build = JSON.parse(await readFile(join(root, 'dist/version.json'))).build;
+  files = JSON.parse(source.match(/const FILES = (.*);/)[1]);
+});
+function worker({ caches = storage(), clients = [], fault = '', corrupt = false } = {}) {
+  const handlers = new Map(); let network = 0, activations = 0;
+  const self = { location: { origin }, registration: {}, clients: { matchAll: async () => clients },
+    addEventListener: (name, handler) => handlers.set(name, handler), skipWaiting: async () => { activations++; } };
+  runInNewContext(source, { self, caches, crypto: webcrypto, URL, Response, Uint8Array, Date,
+    fetch: async input => { network++; const path = typeof input === 'string' ? input : new URL(input.url).pathname;
+      if (fault && path.includes(fault)) { if (corrupt) return new Response('wrong build bytes'); throw Error('offline'); }
+      try { return new Response(await readFile(join(root, 'dist', path, path.endsWith('/') ? 'index.html' : ''))); } catch { return new Response('missing', { status: 404 }); }
+    } });
+  return { caches, get network() { return network; }, get activations() { return activations; },
+    async event(name, extras = {}) {
+      let promise, response;
+      handlers.get(name)({ waitUntil: p => { promise = p; }, respondWith: p => { response = p; }, ...extras });
+      await promise; return response && await response;
+    },
+    async message(data, id = 'tab') {
+      let reply;
+      await this.event('message', { data, source: { id }, ports: [{ postMessage: value => { reply = value; } }] });
+      return reply;
+    } };
+}
+test('production worker precaches and validates all resources before waiting; cached shell performs zero fetches', async () => {
+  const w = worker(); await w.event('install');
+  assert.equal(w.activations, 0);
+  const before = w.network;
+  const response = await w.event('fetch', { request: { method: 'GET', mode: 'navigate', url: `${origin}/?deal=93` } });
+  assert.match(await response.text(), new RegExp(build));
+  assert.equal(w.network, before);
+  const cache = await w.caches.open(`spider-club-build-${build}`);
+  for (const [path] of files) assert(await cache.match(path));
+});
+test('interrupted download and incorrect deployment bytes remove only the partial generation', async () => {
+  for (const corrupt of [false, true]) {
+    const caches = storage(); await (await caches.open('spider-club-old')).put('/', new Response('working old shell'));
+    const w = worker({ caches, fault: 'spider.wasm', corrupt });
+    await assert.rejects(w.event('install'));
+    assert.equal((await caches.keys()).includes(`spider-club-build-${build}`), false);
+    assert.equal(await (await (await caches.open('spider-club-old')).match('/')).text(), 'working old shell');
+    assert.equal(w.activations, 0);
+  }
+});
+test('activation refuses incomplete cache and unknown legacy clients; HELLO enables controlled activation', async () => {
+  const w = worker({ clients: [{ id: 'tab' }, { id: 'legacy' }] });
+  assert.equal((await w.message({ type: 'ACTIVATE' })).reason, 'incomplete');
+  await w.event('install');
+  await w.message({ type: 'HELLO', build });
+  assert.equal((await w.message({ type: 'ACTIVATE' })).reason, 'legacy-client');
+  await w.message({ type: 'HELLO', build }, 'legacy');
+  assert.equal((await w.message({ type: 'ACTIVATE' })).ok, true);
+  assert.equal(w.activations, 1);
+  await (await w.caches.open(`spider-club-build-${build}`)).delete(files[0][0]);
+  assert.equal((await w.message({ type: 'ACTIVATE' })).reason, 'incomplete');
+});
+test('cleanup retains pinned clients and bounds unused generations; missing old resources fail closed', async () => {
+  const w = worker({ clients: [{ id: 'tab' }] }); await w.event('install');
+  const old = '111111111111'; await w.message({ type: 'HELLO', build: old });
+  const cache = await w.caches.open(`spider-club-build-${old}`);
+  await cache.put(`/builds/${old}/cores/spider.wasm`, new Response('old wasm'));
+  for (let i = 0; i < 5; i++) {
+    await (await w.caches.open(`spider-club-build-00000000000${i}`)).put(`/__pwa_ready__/00000000000${i}`, new Response(JSON.stringify({ installed: i })));
+  }
+  await w.event('activate');
+  const names = await w.caches.keys();
+  assert(names.includes(`spider-club-build-${old}`));
+  assert(names.filter(name => name.startsWith('spider-club-build-')).length <= 4);
+  const before = w.network;
+  const response = await w.event('fetch', { request: { method: 'GET', mode: 'cors', url: `${origin}/builds/${old}/cores/spider.wasm` } });
+  assert.equal(await response.text(), 'old wasm');
+  const missing = await w.event('fetch', { request: { method: 'GET', mode: 'cors', url: `${origin}/builds/${old}/missing.js` } });
+  assert.equal(missing.status, 503); assert.equal(w.network, before);
+});
