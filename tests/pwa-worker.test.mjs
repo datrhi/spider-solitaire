@@ -159,3 +159,12 @@ test('verified download progress is monotonic, ends ready only after complete ca
   assert.equal(failedMessages.at(-1).state, 'failed');
   assert.equal(failedMessages.some(item => item.state === 'ready'), false);
 });
+
+test('Web Clip download bypasses offline navigation shell and is excluded from precache', async () => {
+  const w = worker();
+  const response = await w.event('fetch', {
+    request: { method: 'GET', mode: 'navigate', url: origin + '/spider-club.mobileconfig' }
+  });
+  assert.equal(response, undefined); // Browser handles the actual profile response.
+  assert(!files.some(([path]) => path.endsWith('.mobileconfig')));
+});

@@ -3,6 +3,8 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {dirname,resolve,join,relative} from 'node:path';
 
+import {buildWebClip} from './build-webclip.mjs';
+
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const {version: baseVersion}=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
 const {GITHUB_ACTIONS, GITHUB_RUN_NUMBER, GITHUB_RUN_ATTEMPT}=process.env;
@@ -30,6 +32,7 @@ if(dailyStart<0)throw new Error('The upstream daily helper changed; review this 
 await writeFile(join(dist,'src/shared.js'),shared.slice(dailyStart));
 await cp(join(root,'cores/spider.wasm'),join(dist,'cores/spider.wasm'));
 await cp(join(root,'modern'),dist,{recursive:true});
+await buildWebClip(dist);
 const indexPath=join(dist,'index.html');
 const indexHtml=await readFile(indexPath,'utf8');
 await writeFile(indexPath,indexHtml.replaceAll('<!-- app-version -->',`v${appVersion}`));
@@ -46,7 +49,7 @@ const buildHash=createHash('sha256').update(version).update(workerSource).digest
 const prefix=`/builds/${buildHash}`;
 const versionDir=join(dist,prefix);
 await mkdir(versionDir,{recursive:true});
-const runtime=paths.filter(p=>!p.startsWith('/splash/') && !['/service-worker.js','/index.html','/LICENSE.txt','/credits.txt'].includes(p));
+const runtime=paths.filter(p=>!p.startsWith('/splash/') && !['/service-worker.js','/index.html','/LICENSE.txt','/credits.txt','/spider-club.mobileconfig'].includes(p));
 for(const p of runtime){
   await mkdir(dirname(join(versionDir,p)),{recursive:true});
   await cp(join(dist,p),join(versionDir,p));

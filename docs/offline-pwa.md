@@ -260,3 +260,29 @@ must appear only after a verified complete download. Apply it and verify the boa
 undo and elapsed time. Turning downloads back on must leave automatic application
 off. An already-downloaded version and the initial offline installation are not
 cancelled by this preference.
+
+## Optional iOS Web Clip installation
+
+App information shows iOS/iPadOS users the recommended Safari Add to Home
+Screen steps and an optional profile download. The build generates
+`/spider-club.mobileconfig` for the production URL
+`https://spider.hieuintech.com/`, with a separate “Spider Club Clip” label.
+The unsigned profile contains only one removable Web Clip. Its two UUIDs and
+identifiers stay stable for replacement. Signing is optional and must be
+performed separately with an appropriate signing identity; no private keys are
+stored in this repository.
+
+The root download has Apple's profile MIME type and attachment headers. It is
+excluded from the immutable runtime/precache, and the service worker lets the
+browser fetch it directly instead of substituting the offline HTML shell.
+Offline gameplay still needs an initial online launch and completed PWA cache.
+
+Before release, verify on real iPhone/iPad:
+- Safari and installed-app instructions, plus the desktop user agent on iPad.
+- Download after the service worker controls the page; approve and install in Settings.
+- Both icons coexist, standalone launch, save/restore, first online launch then airplane mode.
+- Updates in each installation; do not assume storage/settings transfer between them.
+- Remove the clip/profile and verify the original PWA's saved game remains intact.
+- Android/desktop show no profile installation section.
+
+Profile installation and lifecycle cannot be validated by desktop Chromium.
