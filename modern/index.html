@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#133e35">
   <meta name="description" content="Một ván Spider Solitaire yên tĩnh. Kéo thả, lưu ván tự động, chơi ngay trên trình duyệt.">
@@ -17,7 +17,7 @@
   <link rel="preload" as="style" href="/viewport.css" data-app-style>
   <style id="splash-styles">
     #splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#f4f2ea;color:#203c32;text-align:center}
-    html,body{margin:0;background:#f4f2ea}
+    html,body{margin:0;background:#f4f2ea;touch-action:pan-x pan-y}
     body:not(.app-styles-ready) .shell{visibility:hidden}
     .splash-brand{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:112px}
     .splash-icon{width:112px;height:112px;border-radius:25px;display:block}
