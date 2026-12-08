@@ -51,28 +51,61 @@ run at startup, focus, visible `visibilitychange`, `pageshow`, reconnect, and ev
 checks have a 30 s throttle. Hidden/pagehide clients stop their interval. Failed
 initial registration can retry from lifecycle events or the manual action.
 `DEFAULT_UPDATE_POLICY` and the `createPWA({policy})` option configure this policy;
-`automatic: false` sets the default for safe-boundary activation. The About
-"Automatic updates" switch overrides that default per device using
-`spider-club-automatic-updates` in localStorage (enabled for existing users).
-Turning it off disables application-requested activation on reopening, winning
-and new-game boundaries; checks, downloads, the badge and manual apply remain
-available. Changing it does not reload the current game. Other open tabs receive
-the preference through storage events, and failed persistence restores the switch
-and reports the error. The switch is disabled during an apply transaction.
+`automatic: false` sets the default for safe-boundary activation. About exposes
+separate "Automatically download updates" and "Automatic updates" switches.
+Both default on for existing users; the earlier `spider-club-automatic-updates`
+preference migrates without changing its meaning. New choices are stored together
+in the atomic `spider-club-update-preferences` localStorage record.
+
+| Download automatically | Apply automatically | Behavior |
+| --- | --- | --- |
+| On | On | Download in the background, apply at safe boundaries |
+| On | Off | Download in the background, then offer Update now |
+| Off | Off (locked) | Detect metadata, offer Download update, then Update now |
+
+Turning off downloads also turns off and disables automatic application. Turning
+downloads back on leaves automatic application off until explicitly enabled.
+Preference changes never reload the current board. Open tabs sync through storage
+events; failed persistence restores the controls and reports the error.
+
+With downloads off, checks fetch only uncached `/version.json` metadata to show
+availability and the badge. They reuse the existing registration without calling
+`register()` or `update()`. The Download update action grants an expiring one-use
+permit for the exact advertised build before requesting a worker update. The
+Update now action is unavailable until a complete, integrity-verified worker is
+waiting; downloading alone never reloads the board.
+
+A durable record in the existing worker metadata cache gates **installation**,
+including browser-initiated update checks, before any build-resource request.
+An automatic install rechecks the gate before each resource and before publishing
+the ready marker. Switching downloads off stops subsequent requests and removes
+the partial generation; an already in-flight request may finish. Explicit manual
+downloads continue under their permit. Expired or wrong-build permits authorize
+nothing, and a failed attempt needs another click. The initial offline installation
+is still permitted, and complete versions already downloaded are retained.
+Policy records and unexpired permits survive lease cleanup. Settings are mirrored
+to Cache Storage before the atomic localStorage write, with rollback on failure.
+
 As with the existing worker lifecycle, the browser may activate a downloaded
 worker naturally after **all** clients close; this setting does not pin an old
 version indefinitely or disable the browser's service-worker lifecycle.
 iOS does not need Background Sync or any execution while suspended.
 
 An installed update stays waiting. Its build/version comes from the worker, not
-a server metadata race. Updates are announced only inside the About dialog,
+a server metadata race. Before download, availability uses validated version metadata. Updates are announced only inside the About dialog,
 which shows the running version, creator, available version, preservation message,
 update status and an explicit Update now button. A static red badge on the app
 information icon stays visible while an update is pending, including after closing
 the dialog or a failed apply. Its accessible label announces update availability.
 There is no floating update notice or dismissal state. Manual checks bypass the throttle.
-While a worker installs, About shows "Downloading and verifying" with an
-indeterminate progress bar (no invented download percentage).
+While a worker installs, About shows "Downloading and verifying", the number
+of resources verified and cached, and the corresponding completion percentage.
+The worker reports monotonic progress after SHA-256 verification and cache writes,
+with an INFO snapshot for clients that attach mid-download. Progress is based on
+resource count, not bytes; before a snapshot arrives the bar is indeterminate.
+Only the tracked installing worker can update it. Failed downloads keep the old
+build, retain availability, and offer retry; 100% never enables apply before the
+ready marker and waiting-worker handshake.
 
 An actual apply transaction, automatic or manual, shows a noninteractive in-app
 status notice with three stages: wait/save, activate, and reopen. The notice uses
@@ -216,3 +249,14 @@ pacing, OS launch images, BFCache behavior and edge cache settings require the
 manual checks above. There is no claim that desktop reduced-motion tests certify
 iOS animation smoothness. Recovery keeps one raw failed-save backup per storage
 area; export it before experimenting with unsupported future schemas.
+
+## Download preference device checks
+
+Disable automatic downloads and verify automatic application is off and locked.
+Deploy a new build: About must show Download update and the badge, while build
+asset requests stay absent even after reopening. Click Download update, observe
+resource count/percentage progress, interrupt connectivity, then retry. Update now
+must appear only after a verified complete download. Apply it and verify the board,
+undo and elapsed time. Turning downloads back on must leave automatic application
+off. An already-downloaded version and the initial offline installation are not
+cancelled by this preference.

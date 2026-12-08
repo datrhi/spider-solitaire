@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createPWA } from '../modern/pwa.js';
-const flush = async () => { for (let i = 0; i < 10; i++) await Promise.resolve(); };
+import { UPDATE_PREFERENCES_KEY } from '../modern/update-preferences.js';
+import { memoryCaches } from './helpers/cache-storage.mjs';
+const flush = async () => { for (let i = 0; i < 60; i++) await Promise.resolve(); };
 test('lifecycle scheduler deduplicates, throttles, pauses hidden timers and recovers from offline/errors', async t => {
   const elements = new Map();
   const element = id => { if (!elements.has(id)) elements.set(id, Object.assign(new EventTarget(), { hidden: false, textContent: '' })); return elements.get(id); };
@@ -15,7 +17,7 @@ test('lifecycle scheduler deduplicates, throttles, pauses hidden timers and reco
   });
   serviceWorker.register = async (url, options) => { assert.equal(url, '/sw.js'); assert.equal(options.updateViaCache, 'none'); if (++registrations === 1) throw Error('initial network failure'); return registration; };
   const storage = { getItem: () => null };
-  for (const [key, value] of Object.entries({ document, window, navigator: { serviceWorker, onLine: true }, isSecureContext: true, localStorage: storage, sessionStorage: storage })) {
+  for (const [key, value] of Object.entries({ document, window, navigator: { serviceWorker, onLine: true }, isSecureContext: true, caches: memoryCaches(), localStorage: storage, sessionStorage: storage })) {
     const original = Object.getOwnPropertyDescriptor(globalThis, key);
     Object.defineProperty(globalThis, key, { configurable: true, value });
     t.after(() => original ? Object.defineProperty(globalThis, key, original) : delete globalThis[key]);

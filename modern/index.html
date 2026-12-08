@@ -116,12 +116,15 @@
       <div><dt>Phiên bản</dt><dd><!-- app-version --></dd></div>
       <div><dt>Người tạo</dt><dd>Hiếu Đặng</dd></div>
     </dl>
+    <label class="auto-update-setting" for="automatic-downloads"><span id="automatic-downloads-label">Tự động tải bản cập nhật</span><input type="checkbox" role="switch" id="automatic-downloads" aria-describedby="automatic-downloads-help" checked></label>
+    <p id="automatic-downloads-help">Khi tắt, chỉ kiểm tra phiên bản mới. Bạn cần tải về trước khi cập nhật.</p>
     <label class="auto-update-setting" for="automatic-updates"><span id="automatic-updates-label">Tự động cập nhật</span><input type="checkbox" role="switch" id="automatic-updates" aria-describedby="automatic-updates-help" checked></label>
     <p id="automatic-updates-help">Tự áp dụng khi mở lại ứng dụng, thắng ván hoặc bắt đầu ván mới. Khi tắt, vẫn tải sẵn nhưng không tự tải lại lúc đang mở. Bản đã tải có thể được dùng sau khi đóng toàn bộ ứng dụng.</p>
     <p id="update-status" role="status" aria-live="polite"></p>
     <progress id="update-download" aria-labelledby="update-status" hidden></progress>
     <p id="update-detail" hidden></p>
     <p id="available-version" class="credit"></p>
+    <button type="button" id="download-update" class="primary" hidden>Tải bản cập nhật</button>
     <button type="button" id="about-update" class="primary" hidden>Cập nhật ngay</button>
     <button type="button" id="check-updates" class="secondary" disabled>Kiểm tra cập nhật</button>
   </form></dialog>

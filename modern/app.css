@@ -46,7 +46,8 @@
 .auto-update-setting input:checked{background:var(--green);border-color:var(--green)}
 .auto-update-setting input:checked:before{left:20px}
 .auto-update-setting input:focus-visible{outline:2px solid #bd8e43;outline-offset:4px}
-#automatic-updates-help{margin-top:4px;font-size:11px}
+#automatic-updates-help,#automatic-downloads-help{margin-top:4px;font-size:11px}
+.auto-update-setting input:disabled{opacity:.4;cursor:default}
 #update-download,#update-progress{width:100%;height:6px;accent-color:var(--green)}
 .update-feedback{position:fixed;inset:auto 16px max(16px,env(safe-area-inset-bottom));margin:0 auto;width:min(400px,calc(100% - 32px));padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 8px 32px #071d2840;z-index:10000;font-size:13px;pointer-events:none;overflow-wrap:anywhere}
 .update-feedback p{margin:6px 0 10px;font-size:12px;line-height:1.5}

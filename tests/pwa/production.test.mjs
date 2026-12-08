@@ -7,7 +7,7 @@ import { readFile, cp, mkdtemp, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-let browser, server, origin, temporary, deployment = 'A', fault = '', slow = false;
+let browser, server, origin, temporary, deployment = 'A', fault = '', slow = false, assetDelay = 0;
 const builds = {}, requests = [];
 const root = resolve(import.meta.dirname, '../..');
 const type = { js: 'text/javascript', css: 'text/css', html: 'text/html', wasm: 'application/wasm', png: 'image/png', svg: 'image/svg+xml', webmanifest: 'application/manifest+json', json: 'application/json' };
@@ -39,6 +39,7 @@ before(async () => {
         self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('/')));});`); return;
     }
     if (slow && !path.startsWith('/builds/')) await new Promise(resolve => setTimeout(resolve, 2500));
+    if (assetDelay && path.startsWith('/builds/')) await new Promise(resolve => setTimeout(resolve, assetDelay));
     if (fault && path.includes(fault)) { res.writeHead(503).end('interrupted download'); return; }
     try {
       if (path.endsWith('/index.html')) { res.writeHead(307, { Location: path.slice(0,-10) }).end(); return; }
@@ -282,4 +283,60 @@ test('reopening with a downloaded update applies it without discarding the saved
     assert.equal(await running(page), builds.B.build);
     assert.equal(await page.evaluate(() => sessionStorage.getItem('spider-club-update')), null);
   } finally { await context.close(); }
+});
+
+test('manual downloads require an explicit action, report verified progress and precede manual application', { timeout: 60000 }, async () => {
+  deployment = 'A'; fault = ''; slow = false; assetDelay = 0;
+  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage(); await ready(page);
+    await page.locator('#deal').click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
+    const previous = await saved(page);
+    await page.locator('#app-info').click();
+    await page.locator('#automatic-downloads').uncheck();
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('spider-club-update-preferences'))?.download === false);
+    assert.equal(await page.locator('#automatic-updates').isEnabled(), false);
+    assert.equal(await page.locator('#automatic-updates').isChecked(), false);
+    await page.locator('#about-dialog .close').click();
+    await page.reload(); await opened(page);
+    await page.waitForFunction(() => !document.querySelector('#check-updates').disabled);
+    deployment = 'B';
+    const requestStart = requests.length;
+    await page.locator('#app-info').click(); await page.locator('#check-updates').click();
+    await page.waitForFunction(() => !document.querySelector('#download-update').hidden);
+    assert.equal(await page.locator('#about-update').isVisible(), false);
+    assert.equal(await page.locator('#app-info-badge').isVisible(), true);
+    // A browser-initiated update must also obey the persisted worker gate.
+    await check(page);
+    await page.waitForFunction(async () => !(await navigator.serviceWorker.getRegistration()).installing);
+    assert.equal(requests.slice(requestStart).filter(request => request.path.startsWith(`/builds/${builds.B.build}/`)).length, 0);
+    assert.equal(await running(page), builds.A.build);
+    assert.equal(await page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration()).waiting)), false);
+    // Interrupted manual downloads keep the old build and provide an explicit retry.
+    fault = 'spider.wasm'; await page.locator('#download-update').click();
+    await page.waitForFunction(() => document.querySelector('#update-status').textContent.includes('Chưa tải'));
+    assert.equal(await page.locator('#download-update').isEnabled(), true);
+    assert.equal(await page.locator('#about-update').isVisible(), false);
+    assert.equal(await running(page), builds.A.build);
+    fault = ''; assetDelay = 60;
+    await page.locator('#download-update').click();
+    await page.waitForFunction(() => {
+      const progress = document.querySelector('#update-download');
+      return !progress.hidden && progress.value > 0 && progress.value < progress.max;
+    });
+    assert.match(await page.locator('#update-status').textContent(), /tài nguyên · \d+%/);
+    assert.equal(await page.locator('#about-update').isVisible(), false);
+    await page.locator('#about-update').waitFor({ state: 'visible' });
+    assetDelay = 0;
+    assert.equal(await page.locator('#download-update').isVisible(), false);
+    assert.equal(await page.locator('#automatic-updates').isEnabled(), false);
+    assert.equal(await running(page), builds.A.build);
+    await page.locator('#about-update').click();
+    await page.waitForFunction(build => document.querySelector('meta[name="spider-build"]')?.content === build, builds.B.build);
+    await opened(page);
+    assert.deepEqual((await saved(page)).replay, previous.replay);
+    await page.locator('#app-info').click();
+    assert.equal(await page.locator('#automatic-downloads').isChecked(), false);
+    assert.equal(await page.locator('#automatic-updates').isEnabled(), false);
+  } finally { fault = ''; assetDelay = 0; await context.close(); }
 });
