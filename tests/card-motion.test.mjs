@@ -12,7 +12,7 @@ test('slow card preparation cannot consume the start of a flight', async () => {
   const { clock, step } = harness(), samples = [];
   const motion = clock.animate({ duration: 200, update: progress => samples.push(progress) });
   step(800); // The first browser frame was delayed by layout/rasterization.
-  assert.deepEqual(samples, [0, 0], 'the first visible frame must still be the source');
+  assert.deepEqual(samples, [0], 'the first visible frame must still be the source');
   step(816); assert.equal(samples.at(-1), .08);
   step(900); assert.equal(samples.at(-1), .5);
   step(1000); await motion.finished; assert.equal(samples.at(-1), 1);
@@ -22,7 +22,8 @@ test('a dealt row shares one clock and keeps each card at the stock until its de
   const { clock, step, queued } = harness(), samples = [[], []];
   const motions = samples.map((values, i) => clock.animate({ duration: 200, delay: i * 42, update: value => values.push(value) }));
   assert.equal(queued.size, 1, 'one scheduled browser callback for all cards');
-  step(1000); step(1030);
+  step(1000); step(1016); step(1030);
+  assert.deepEqual(samples[1], [0], 'a parked card must not rewrite its transform on every frame');
   assert.equal(samples[0].at(-1), .15); assert.equal(samples[1].at(-1), 0);
   step(1052); assert.equal(samples[1].at(-1), .05);
   step(1242); await Promise.all(motions.map(motion => motion.finished)); assert.equal(queued.size, 0);

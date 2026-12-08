@@ -37,6 +37,7 @@
  *   fanOffset: px or (cardWidth) => px                                       ('right' piles)
  *   compress: true  squeeze a 'down' fan so it ends inside the table
  *   layout: (count, cardW, cardH, pile) => [{ x, y }]   custom spots (replaces the fan)
+ *   covered(index, count)          true when a higher card completely covers this card at rest
  *   passive: true   shown and animated, but left out of keyboard navigation (e.g. completed runs)
  *   grow: true      writes --ct-extent on the pile element (height of the fan) for CSS
  *   depth: true     stacked piles show a little thickness
@@ -71,20 +72,12 @@
  * Everything honours prefers-reduced-motion. Motion uses transforms only.
  */
 import { cardSvg, cardBackSvg, cardName } from './cards.js';
-import { createMotionClock, cubicBezier } from './card-motion.js';
+import { createIOSMotion } from './card-motion-ios.js';
+import { nativeMotion } from './card-motion-native.js';
 
 const EASE_MOVE = 'cubic-bezier(.2,.8,.25,1)';
 const EASE_SNAP = 'cubic-bezier(.3,1.35,.55,1)';
 const CARD_RATIO = 1.4;
-const FRAME_EASE = new Map([
-  [EASE_MOVE, cubicBezier(.2, .8, .25, 1)],
-  [EASE_SNAP, cubicBezier(.3, 1.35, .55, 1)],
-  ['cubic-bezier(.5,0,.75,0)', cubicBezier(.5, 0, .75, 0)],
-]);
-const FLIP_OUT = cubicBezier(.55, 0, 1, .45);
-const FLIP_IN = cubicBezier(0, .55, .45, 1);
-const SHAKE_EASE = cubicBezier(.42, 0, .58, 1);
-
 function injectStyles() {
   if (document.querySelector('link[data-card-table-styles]')) return;
   const link = document.createElement('link');
@@ -160,8 +153,8 @@ export function createCardTable(root, options = {}) {
   // reparented SVG cards to separate compositor animation timelines.
   const frameMotion = opts.motionDriver === 'frame' || (opts.motionDriver !== 'native'
     && typeof CSS !== 'undefined' && CSS.supports('-webkit-touch-callout', 'none'));
-  root.dataset.motionDriver = frameMotion ? 'frame' : 'native';
-  const motionClock = createMotionClock();
+  const driver = frameMotion ? createIOSMotion() : nativeMotion;
+  root.dataset.motionDriver = driver.name;
 
   const piles = new Map();
   let pileList = [];
@@ -338,35 +331,52 @@ export function createCardTable(root, options = {}) {
     return spots;
   }
 
+  function placeCard(entry, x, y) {
+    if (entry.rest?.x === x && entry.rest.y === y) return;
+    entry.el.style.transform = `translate(${x}px, ${y}px)`;
+    entry.rest = { x, y };
+  }
+
+  // Resting cards share a pile origin. Sample one live rect per pile to account
+  // for scrolling or resize, and sample moving/dragged cards at their actual position.
+  function screenPositions() {
+    const positions = new Map();
+    for (const pile of piles.values()) {
+      let origin;
+      for (const entry of pile.entries) {
+        if (!entry.rest) {
+          positions.set(entry.key, entry.el.getBoundingClientRect());
+          continue;
+        }
+        if (!origin) {
+          const rect = entry.el.getBoundingClientRect();
+          origin = { x: rect.left - entry.rest.x, y: rect.top - entry.rest.y };
+        }
+        positions.set(entry.key, { left: origin.x + entry.rest.x, top: origin.y + entry.rest.y });
+      }
+    }
+    return positions;
+  }
+
   function stopCardMotion(entry) {
     const animation = entry.move;
+    if (!animation) return;
     entry.move = null;
     entry.el.classList.remove('ct-moving');
     animation?.cancel();
   }
   function animateMove(entry, start, end, timing) {
     stopCardMotion(entry);
+    entry.rest = null;
     entry.el.classList.add('ct-moving');
-    const transform = point => `translate3d(${point.x}px, ${point.y}px, 0)`;
-    let animation;
-    if (frameMotion) {
-      animation = motionClock.animate({
-        duration: timing.duration, delay: timing.delay,
-        ease: FRAME_EASE.get(timing.easing),
-        update: progress => {
-          entry.el.style.transform = transform({ x: start.x + (end.x - start.x) * progress, y: start.y + (end.y - start.y) * progress });
-        },
-      });
-    } else {
-      entry.el.style.transform = `translate(${end.x}px, ${end.y}px)`;
-      animation = entry.el.animate([{ transform: transform(start) }, { transform: transform(end) }], timing);
-    }
+    const animation = driver.move(entry.el, start, end, timing);
     entry.move = animation;
     const release = () => {
       if (entry.move === animation) {
-        entry.el.style.transform = `translate(${end.x}px, ${end.y}px)`;
+        placeCard(entry, end.x, end.y);
         entry.move = null;
         entry.el.classList.remove('ct-moving');
+        entry.el.classList.toggle('ct-covered', entry.covered);
         entry.el.style.zIndex = '';
       }
       // Release the native effect or the completed frame handle and its layer.
@@ -392,8 +402,7 @@ export function createCardTable(root, options = {}) {
     const activeTarget = document.activeElement?.dataset?.ctTarget;
 
     // Read: where every card is on screen right now (including mid-animation or mid-drag).
-    const first = new Map();
-    if (motion) for (const [key, entry] of cards) first.set(key, entry.el.getBoundingClientRect());
+    const first = motion ? screenPositions() : new Map();
 
     // Write: membership, order, faces and labels.
     const seen = new Set();
@@ -408,6 +417,7 @@ export function createCardTable(root, options = {}) {
           cards.set(item.key, entry);
           paint(entry, deal ? false : item.faceUp);
         }
+        if (entry.flip && (!motion || entry.faceUp !== item.faceUp || entry.card !== item.card)) cancelFlip(entry);
         entry.card = item.card;
         entry.faceUp = item.faceUp;
         entry.pile = id;
@@ -456,12 +466,19 @@ export function createCardTable(root, options = {}) {
     // Read pile widths, then write fan heights, then read pile origins.
     measurePiles();
     const rootRect = root.getBoundingClientRect();
+    let extentChanged = false;
     const spotsByPile = new Map();
     for (const pile of piles.values()) {
       spotsByPile.set(pile.id, layoutPile(pile, rootRect));
-      if (pile.grow) pile.element.style.setProperty('--ct-extent', `${Math.ceil(pile.extent)}px`);
+      if (pile.grow) {
+        const height = `${Math.ceil(pile.extent)}px`;
+        if (pile.element.style.getPropertyValue('--ct-extent') !== height) {
+          pile.element.style.setProperty('--ct-extent', height);
+          extentChanged = true;
+        }
+      }
     }
-    measurePiles();
+    if (extentChanged) measurePiles();
 
     // Deal origin in viewport pixels.
     let origin = null;
@@ -476,7 +493,6 @@ export function createCardTable(root, options = {}) {
 
     // Write: resting transforms, then FLIP from the first positions.
     const promises = [];
-    const movedPerPile = new Map();
     let z = 0;
     for (const pile of pileList) {
       const spots = spotsByPile.get(pile.id);
@@ -499,15 +515,18 @@ export function createCardTable(root, options = {}) {
         }
         const dx = start ? start.left - (pile.ox + x) : 0;
         const dy = start ? start.top - (pile.oy + y) : 0;
-        const moving = motion && start && Math.abs(dx) + Math.abs(dy) > 0.5;
+        const wasCovered = entry.el.classList.contains('ct-covered');
+        entry.covered = pile.covered?.(index, pile.entries.length) === true;
+        // Stacked backs share the same pixels. Cards entering or leaving the
+        // stack still fly visibly, including all ten cards on undo.
+        const moving = motion && start && !(wasCovered && entry.covered) && Math.abs(dx) + Math.abs(dy) > 0.5;
+        entry.el.classList.toggle('ct-covered', entry.covered && !moving);
         if (moving) {
           if (staged) {
             delay = dealIndex.get(entry.key) * stagger;
             length = duration ?? 260;
           } else if (!deal) {
-            const count = movedPerPile.get(pile.id) ?? 0;
-            movedPerPile.set(pile.id, count + 1);
-            delay = count * 18;
+            // A picked run leaves together. Only dealt cards use a stagger.
             length = duration ?? Math.min(340, 150 + Math.hypot(dx, dy) * 0.32);
           }
           z += 1;
@@ -520,7 +539,7 @@ export function createCardTable(root, options = {}) {
           promises.push(animation.finished.catch(() => {}));
         } else {
           stopCardMotion(entry);
-          entry.el.style.transform = `translate(${x}px, ${y}px)`;
+          placeCard(entry, x, y);
           entry.el.style.zIndex = '';
         }
         // Faces. A key can carry a new card (Spider's next deal reuses the same keys).
@@ -559,40 +578,19 @@ export function createCardTable(root, options = {}) {
     // Parse the next SVG before the clock starts, never at the middle of a flight.
     prepareFace(entry, entry.faceUp);
     entry.face.classList.add('ct-flipping');
-    if (frameMotion) {
-      let turned = false;
-      const animation = motionClock.animate({ duration: 195, delay, update: (_, progress) => {
-        const time = progress * 195;
-        if (time >= 85 && !turned) { paint(entry, entry.faceUp); emit('card-flip', 60); turned = true; }
-        const scale = time < 85 ? 1 - .98 * FLIP_OUT(time / 85) : .02 + .98 * FLIP_IN((time - 85) / 110);
-        entry.face.style.transform = `translateZ(0) scaleX(${scale})`;
-      } });
-      entry.flip = animation;
-      const release = () => {
-        if (entry.flip !== animation) return;
-        entry.flip = null; entry.face.classList.remove('ct-flipping'); entry.face.style.transform = '';
-      };
-      return animation.finished.then(release, release);
-    }
-    const out = entry.face.animate([{ transform: 'translateZ(0) scaleX(1)' }, { transform: 'translateZ(0) scaleX(0.02)' }],
-      { duration: 85, delay, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards' });
-    entry.flip = out;
-    return out.finished.then(() => {
-      if (entry.flip !== out) return;
+    const animation = driver.flip(entry.face, delay, () => {
       paint(entry, entry.faceUp);
       emit('card-flip', 60);
-      const back = entry.face.animate([{ transform: 'translateZ(0) scaleX(0.02)' }, { transform: 'translateZ(0) scaleX(1)' }],
-        { duration: 110, easing: 'cubic-bezier(0,.55,.45,1)' });
-      out.cancel();
-      entry.flip = back;
-      return back.finished.then(() => {
-        if (entry.flip === back) {
-          entry.flip = null;
-          entry.face.classList.remove('ct-flipping');
-        }
-        back.cancel();
-      });
-    }).catch(() => { if (entry.shown !== entry.faceUp && !entry.flip) paint(entry, entry.faceUp); });
+    });
+    entry.flip = animation;
+    const release = () => {
+      if (entry.flip !== animation) return;
+      entry.flip = null;
+      entry.face.classList.remove('ct-flipping');
+      entry.face.style.transform = '';
+      animation.cancel();
+    };
+    return animation.finished.then(release, release);
   }
 
   /** Move every card to `from`, then deal `state` out of it. */
@@ -609,13 +607,11 @@ export function createCardTable(root, options = {}) {
   let dealing = 0;
   let gathering = false;
   function finishDeal() {
-    // Twice: a flip's second half only starts once its first half has finished.
-    const finishAll = () => {
-      motionClock.finishAll();
-      for (const animation of root.getAnimations({ subtree: true })) { try { animation.finish(); } catch { /* infinite or idle */ } }
-    };
-    finishAll();
-    setTimeout(finishAll, 0);
+    // Finish only the current deal. A tap can start a new flight in the same event.
+    for (const entry of cards.values()) {
+      entry.move?.finish();
+      entry.flip?.finish();
+    }
   }
   function dealInput(event) {
     if (!dealing) return;
@@ -657,7 +653,7 @@ export function createCardTable(root, options = {}) {
       held = null;
       gathering = true;
       const gathers = [];
-      const first = new Map([...cards].map(([key, entry]) => [key, entry.el.getBoundingClientRect()]));
+      const first = screenPositions();
       let index = 0;
       for (const pile of pileList) {
         for (const entry of pile.entries) {
@@ -665,6 +661,10 @@ export function createCardTable(root, options = {}) {
           cancelFlip(entry);
           const x = point.left - pile.ox, y = point.top - pile.oy;
           const rect = first.get(entry.key);
+          if (entry.el.classList.contains('ct-covered') || Math.abs(rect.left - point.left) + Math.abs(rect.top - point.top) <= 0.5) {
+            placeCard(entry, x, y);
+            continue;
+          }
           const animation = animateMove(entry, { x: rect.left - pile.ox, y: rect.top - pile.oy }, { x, y },
             { duration: 200, delay: Math.min(index++ * 3, 100), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'backwards' });
           gathers.push(animation.finished.catch(() => {}));
@@ -695,6 +695,7 @@ export function createCardTable(root, options = {}) {
     return answer === true ? rest : Math.max(1, Math.min(rest, Number(answer)));
   }
   function setHeld(next, quiet = false) {
+    if (!next && !held) return;
     held = next;
     for (const entry of cards.values()) {
       const on = isHeld(entry);
@@ -736,11 +737,7 @@ export function createCardTable(root, options = {}) {
     if (entry.flip) return;
     cancelShake(entry);
     entry.face.classList.add('ct-shaking');
-    const offsets = [0, -4, 4, -2, 0];
-    const animation = frameMotion ? motionClock.animate({ duration: 260, ease: SHAKE_EASE, update: progress => {
-      const part = Math.min(3, Math.floor(progress * 4)), fraction = progress * 4 - part;
-      entry.face.style.transform = `translate3d(${offsets[part] + (offsets[part + 1] - offsets[part]) * fraction}px, 0, 0)`;
-    } }) : entry.face.animate(offsets.map(x => ({ transform: `translate3d(${x}px, 0, 0)` })), { duration: 260, easing: 'ease-in-out' });
+    const animation = driver.shake(entry.face);
     entry.shake = animation;
     const release = () => {
       if (entry.shake === animation) {
@@ -766,7 +763,10 @@ export function createCardTable(root, options = {}) {
   function updateTabStops() {
     for (const pile of piles.values()) {
       const stop = pile.passive ? null : focusTarget(pile);
-      for (const entry of pile.entries) entry.el.tabIndex = entry.el === stop ? 0 : -1;
+      for (const entry of pile.entries) {
+        const tabIndex = entry.el === stop ? 0 : -1;
+        if (entry.el.tabIndex !== tabIndex) entry.el.tabIndex = tabIndex;
+      }
       if (pile.target) {
         pile.target.tabIndex = pile.target === stop ? 0 : -1;
         if (pile.target !== stop) pile.target.setAttribute('aria-hidden', 'true'); else pile.target.removeAttribute('aria-hidden');
@@ -843,16 +843,24 @@ export function createCardTable(root, options = {}) {
     opts.activate(pileId, entry ? index : -1);
   }
 
+  let highlightedPile, highlightedCard;
   function updateDropHighlight(target = null) {
     let hover = target;
     if (!hover && held) {
       const focus = currentFocus();
       if (focus && focus.pile !== held.pile && opts.canDrop(held, focus.pile)) hover = focus.pile;
     }
-    for (const pile of piles.values()) {
-      const on = pile.id === hover;
-      pile.element.classList.toggle('ct-drop-target', on);
-      pile.entries.forEach((entry, index) => entry.el.classList.toggle('ct-drop-card', on && index === pile.entries.length - 1));
+    const pile = piles.get(hover);
+    const card = pile?.entries.at(-1)?.el;
+    if (highlightedPile !== pile) {
+      highlightedPile?.element.classList.remove('ct-drop-target');
+      pile?.element.classList.add('ct-drop-target');
+      highlightedPile = pile;
+    }
+    if (highlightedCard !== card) {
+      highlightedCard?.classList.remove('ct-drop-card');
+      card?.classList.add('ct-drop-card');
+      highlightedCard = card;
     }
   }
 
@@ -941,10 +949,11 @@ export function createCardTable(root, options = {}) {
     gesture.from = { pile: gesture.pile, index: gesture.index, count: gesture.count };
     if (held && !(held.pile === gesture.pile && held.index === gesture.index)) setHeld(null, true);
     measureDrag(gesture);
+    const rects = gesture.entries.map(entry => entry.el.getBoundingClientRect());
     gesture.entries.forEach((entry, i) => {
-      // Keep the card exactly where it is, even if it was mid-flight.
-      const rect = entry.el.getBoundingClientRect();
+      const rect = rects[i];
       stopCardMotion(entry);
+      entry.rest = null;
       entry.baseX = rect.left - pile.ox;
       entry.baseY = rect.top - pile.oy;
       entry.el.style.zIndex = String(5000 + i);
@@ -1023,7 +1032,7 @@ export function createCardTable(root, options = {}) {
     // Snap back with a little spring.
     for (const entry of current.entries) {
       const rect = positions.get(entry.key), pile = piles.get(entry.pile);
-      if (reduced()) { entry.el.style.transform = `translate(${entry.x}px, ${entry.y}px)`; entry.el.style.zIndex = ''; continue; }
+      if (reduced()) { placeCard(entry, entry.x, entry.y); entry.el.style.zIndex = ''; continue; }
       animateMove(entry, { x: rect.left - pile.ox, y: rect.top - pile.oy }, { x: entry.x, y: entry.y }, { duration: 300, easing: EASE_SNAP });
     }
   }
@@ -1032,6 +1041,7 @@ export function createCardTable(root, options = {}) {
     suppressClickUntil = performance.now() + 450;
     if (gesture.dragging) {
       gesture.x = event.clientX; gesture.y = event.clientY;
+      if (frame) cancelAnimationFrame(frame);
       paintDrag();
       endDrag(true);
       return;
@@ -1227,7 +1237,7 @@ export function createCardTable(root, options = {}) {
       pile.entries.forEach((entry, index) => {
         if (entry.move) return;
         entry.x = spots[index].x; entry.y = spots[index].y;
-        entry.el.style.transform = `translate(${entry.x}px, ${entry.y}px)`;
+        placeCard(entry, entry.x, entry.y);
       });
     }
   }) : null;
@@ -1272,7 +1282,6 @@ export function createCardTable(root, options = {}) {
       clearCascade();
       resizeObserver?.disconnect();
       for (const entry of cards.values()) { stopCardMotion(entry); cancelFlip(entry); cancelShake(entry); entry.el.remove(); }
-      motionClock.destroy();
       cards.clear();
       releaseGesture();
       root.removeEventListener('pointerdown', pointerdown);

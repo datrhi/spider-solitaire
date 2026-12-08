@@ -150,7 +150,10 @@ npm run build
 - Cache trạng thái có thể di chuyển một lần cho mỗi lần vẽ, thay vì dựng lại toàn bộ trạng thái cho từng lá bài; tính khoảng cách xếp bài một lần cho mỗi cột.
 - Làm tối bằng lớp phủ thay cho CSS filter trên mặt bài SVG.
 - Di chuyển, lật bài và rung dùng transform; chỉ các lá đang chuyển động được gợi ý tạo layer. Hủy native animation đã hoàn tất và bỏ layer tạm sau mỗi hiệu ứng.
-- Trên iOS WebKit, di bài/lật/rung chạy bằng một vòng `requestAnimationFrame` chung, nhận diện qua hỗ trợ `-webkit-touch-callout`. Khung hình đầu tiên là mốc thời gian 0: việc chuẩn bị DOM không ăn vào đoạn đầu đường bay. Vị trí inline luôn là vị trí hiện tại; ngắt/đổi hướng lấy lại đúng vị trí đang nhìn thấy. Chrome/Android tiếp tục dùng native Web Animations.
+- iOS dùng `src/card-motion-ios.js`. Các lá dùng chung một vòng `requestAnimationFrame` bắt đầu ở khung hình đầu tiên. Mỗi lá chờ tại kho cho tới lượt bay mới cập nhật transform. Android và desktop dùng Web Animations trong `src/card-motion-native.js`. Hai đường hiển thị dùng chung bàn bài, luật và dữ liệu ván.
+- Mỗi lượt chia còn lại chỉ vẽ một lưng bài ở kho. Khi chia hàng hoặc hoàn tác, cả 10 lá vẫn có đường bay riêng. Các lá trong dãy di chuyển cùng lúc khi ghép cột.
+- Đối chiếu cùng ván #8, 2 chất: một lần chạm ghép đo 11 vị trí lá bài (bản trước 104). Khi chia hàng đầu tiên, 4 lưng bài còn trong kho chạy hiệu ứng (bản trước 40). Đây là số thao tác hiển thị, chưa xác nhận 60 FPS trên iPhone thật.
+- Trên macOS có Xcode và iPhone Simulator, chạy `npm run build && node scripts/test-ios-motion.mjs` để kiểm tra Safari và xem thời gian giữa các khung hình của từng thao tác.
 - Giữ sẵn hai bề mặt trước/sau của lá bài và chuẩn bị SVG trước khi chạy hiệu ứng; không thay SVG giữa lúc bay/lật. Chỉ chuyển các lá thực sự đổi cột sang cha mới trong DOM, giữ nguyên các lá còn lại.
 - Giữ giao diện và ghi localStorage ngoài lúc animation đang chạy; chỉ ghi lại chữ/nút khi giá trị thay đổi. Ván được lưu sau nước đi, mỗi 5 giây khi rảnh và khi ẩn/đóng trang.
 - Giữ đầy đủ hiệu ứng thu bài, chia bài, di chuyển, hoàn tác, lật bài và rung. Tôn trọng cài đặt giảm chuyển động của hệ thống.

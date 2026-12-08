@@ -257,7 +257,8 @@ export async function mountSpider(container, { daily = false, chrome = false, on
         faceDownOffset: (height, pile) => columnGaps(pile).down,
         faceUpOffset: (height, pile) => columnGaps(pile).up,
       })),
-      { id: 's', element: pileElement('s'), row: 1, label: 'the stock', layout: stockLayout },
+      { id: 's', element: pileElement('s'), row: 1, label: 'the stock', layout: stockLayout,
+        covered: (index, count) => index < count - 1 && index % 10 !== 9 },
       ...RUN_PILES.map((id) => ({ id, element: pileElement(id), row: 1, label: pileLabel(id), passive: true })),
     ],
     canPick(pile, index) {
