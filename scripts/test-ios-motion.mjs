@@ -14,7 +14,10 @@ const phones = Object.entries(devices)
 const phone = phones.find(d => d.name === 'iPhone 14 Plus') ?? phones.find(d => d.name.endsWith('Plus')) ?? phones[0];
 if (!phone) throw new Error('No iPhone simulator is installed');
 console.log(`Testing ${phone.name}, ${phone.runtime}`);
+execFileSync('open', ['-a', 'Simulator', '--args', '-CurrentDeviceUDID', phone.udid]);
 simctl('bootstatus', phone.udid, '-b');
+// Start Safari before asking LaunchServices to route the test URL.
+simctl('launch', phone.udid, 'com.apple.mobilesafari');
 
 const assetServer = createStaticServer({ dist: true });
 const page = await readFile(new URL('../tests/animation-check.html', import.meta.url));
