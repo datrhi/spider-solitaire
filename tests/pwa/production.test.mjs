@@ -120,9 +120,11 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     await context.setOffline(false);
   });
   await scenario('cached shell startup never waits for a slow network', async () => {
-    slow = true; const start = performance.now();
+    slow = true;
+    const shellRequests = requests.filter(request => request.path === '/').length;
     await page.reload({ waitUntil: 'domcontentloaded' }); await opened(page);
-    assert(performance.now() - start < 2000);
+    // Prove independence from network navigation without a machine-speed threshold.
+    assert.equal(requests.filter(request => request.path === '/').length, shellRequests);
     slow = false;
     await page.locator('#hint').click(); await page.waitForFunction(() => !document.querySelector('#check-updates').disabled);
   });
