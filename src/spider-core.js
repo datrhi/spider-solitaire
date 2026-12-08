@@ -68,6 +68,19 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
     return 0;
   }
 
+  // The WASM hint list intentionally omits legal moves it considers unhelpful.
+  // Only the move rules can decide whether play is actually blocked.
+  function hasLegalMoves() {
+    if (core.sp_status()) return false;
+    if (core.sp_can_deal()) return true;
+    for (let from = 0; from < 10; from++) {
+      for (let to = 0; to < 10; to++) {
+        if (from !== to && fittingCount(from, to) > 0) return true;
+      }
+    }
+    return false;
+  }
+
   const api = {
     newGame(options = {}) {
       const nextSeed = options.seed ?? 1;
@@ -101,7 +114,7 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
         completed: Array.from({ length: core.sp_completed() }, (_, index) => core.sp_completed_suit(index)),
         canDeal: core.sp_can_deal() === 1,
         canUndo: core.sp_can_undo() === 1,
-        hasMoves: core.sp_has_moves() === 1,
+        hasMoves: hasLegalMoves(),
       };
       if (reveal) {
         state.stockCards = Array.from({ length: stock }, (_, index) => {
@@ -173,8 +186,8 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
       return hint;
     },
 
-    /** False when no useful move and no deal remain. */
-    hasMoves() { return core.sp_has_moves() === 1; },
+    /** True when any legal move or deal remains, including moves omitted by hints. */
+    hasMoves() { return hasLegalMoves(); },
 
     /** Position key for loop detection (faces and layout, not score). */
     positionKey() { return (core.sp_hash(0) >>> 0) * 2097152 + (core.sp_hash(0x9e3779b9) & 0x1fffff); },
