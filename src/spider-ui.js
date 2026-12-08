@@ -172,7 +172,7 @@ const SHORTCUTS = [
   ['Ctrl / ⌘ + Z', 'Undo'], ['Arrow keys · Enter', 'Pick up and put down'], ['F2', 'New game'], ['F1', 'How to play'],
 ];
 
-export async function mountSpider(container, { daily = false, chrome = false, onWin = () => {}, onStart = () => {}, onLose = () => {}, sound = () => {}, cardArt = null, backArt = null, autoMoveOnTap = false, motionDriver = 'auto', chooseDeal = randomDeal, initialDeal = null } = {}) {
+export async function mountSpider(container, { daily = false, chrome = false, onWin = () => {}, onStart = () => {}, onLose = () => {}, sound = () => {}, cardArt = null, backArt = null, autoMoveOnTap = false, motionDriver = 'auto', chooseDeal = randomDeal, initialDeal = null, deferOpening = false } = {}) {
   injectStyles();
   const params = new URLSearchParams(location.search);
   const settings = loadSettings();
@@ -722,7 +722,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     }
   }
   function keydown(event) {
-    if (destroyed || !host.isConnected || document.querySelector('dialog[open]') || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+    if (destroyed || !host.isConnected || host.closest('[inert]') || document.querySelector('dialog[open]') || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
     if (openMenu && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
       event.preventDefault();
       const items = [...host.querySelectorAll(`[data-menu="${openMenu}"] button:not(:disabled)`)];
@@ -747,9 +747,11 @@ export async function mountSpider(container, { daily = false, chrome = false, on
   renderChrome();
   const initial = engine.state();
   announce(daily ? 'Today’s deal, the same for everyone. The daily is always one suit.' : 'Build each suit from king down to ace. Drag a card, or tap it and then its new place.');
-  const opening = dealOut(piles(initial), { from: 's', order: dealOrder(initial), stagger: 18 }).catch(() => {});
-  try { onStart(); } catch { /* optional */ }
-  await opening;
+  if (!deferOpening) {
+    const opening = dealOut(piles(initial), { from: 's', order: dealOrder(initial), stagger: 18 }).catch(() => {});
+    try { onStart(); } catch { /* optional */ }
+    await opening;
+  }
 
   return {
     destroy() {
@@ -763,7 +765,20 @@ export async function mountSpider(container, { daily = false, chrome = false, on
       host.remove();
     },
     exportReplay() { return engine.replay(); },
-    async loadReplay(replay) {
+    prepareOpeningStock() {
+      return draw({ s: piles(engine.state()).s }, { animate: false });
+    },
+    async opening({ resume = false, origins = null } = {}) {
+      const state = engine.state();
+      if (resume) {
+        await draw(piles(state), { animate: 'deal', from: 's', origins, stagger: 6, duration: 430 });
+        settle(state);
+      } else {
+        await dealOut(piles(state), { from: 's', order: dealOrder(state), stagger: 18 });
+      }
+      try { onStart(); } catch { /* optional */ }
+    },
+    async loadReplay(replay, { render = true } = {}) {
       const next = await loadSpiderReplay(replay);
       const fresh = await createSpider({ seed: replay.seed, suits: replay.suits });
       ticket += 1;
@@ -778,8 +793,10 @@ export async function mountSpider(container, { daily = false, chrome = false, on
       updateRuns(state);
       renderChrome(state);
       announce(chrome ? '' : 'Replay loaded. Pick up where this deal left off.');
-      await draw(piles(state), { animate: false });
-      settle(state);
+      if (render) {
+        await draw(piles(state), { animate: false });
+        settle(state);
+      }
     },
     newGame(deal = null, { suits = settings.suits } = {}) {
       if (!SUIT_CHOICES.includes(suits)) throw new RangeError('Invalid Spider suit count');

@@ -16,19 +16,21 @@
   <link rel="stylesheet" href="/viewport.css">
   <style id="splash-styles">
     #splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#f4f2ea;color:#203c32;text-align:center}
-    .splash-brand{display:flex;flex-direction:column;align-items:center;padding:32px;transform:translateY(-12px)}
+    .splash-brand{position:relative;display:flex;flex-direction:column;align-items:center;padding:32px;transform:translateY(-12px)}
     .splash-icon{width:112px;height:112px;border-radius:25px;display:block}
-    .splash-name{font:400 36px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-1.6px;margin:23px 0 0}
+    .splash-name{font:400 36px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-1.6px;margin:58px 0 0}
     .splash-name span{color:#79857a}
     .splash-line{width:34px;height:1px;background:#b7c3a5;margin:24px 0}
+    .splash-orbit{position:absolute;top:88px;left:50%;width:0;height:0;pointer-events:none}
+    .splash-orbit-card,.startup-card{display:block;position:absolute;left:-16px;top:-22.4px;width:32px;height:44.8px;border:1px solid #dce9c1;border-radius:3px;box-sizing:border-box;background:repeating-linear-gradient(135deg,#315e4e 0px,#315e4e 5px,#3c6756 5px,#3c6756 6px)}
+    .splash-orbit-card{transform:rotate(calc(var(--i)*36deg)) translateX(98px) rotate(calc(var(--i)*-36deg));animation:splash-orbit 5s linear infinite;animation-delay:calc(var(--i)*-.5s)}
+    .board-wrap.startup-reveal,.board-wrap.startup-reveal .sp-felt{overflow:visible}
+    .sp-startup-stock .sp-stock .ct-card{visibility:hidden}
+    @keyframes splash-orbit{from{transform:rotate(0deg) translateX(98px) rotate(0deg)}to{transform:rotate(360deg) translateX(98px) rotate(-360deg)}}
     #splash-status{font:12px/1.5 system-ui,sans-serif;color:#79857a;margin:0}
-    .splash-dots{display:flex;gap:6px;justify-content:center;margin-top:15px}
-    .splash-dots i{width:4px;height:4px;border-radius:50%;background:#839477;animation:splash-pulse 1.2s ease-in-out infinite}
-    .splash-dots i:nth-child(2){animation-delay:.15s}.splash-dots i:nth-child(3){animation-delay:.3s}
     #splash-retry{margin-top:18px;padding:10px 22px;border:1px solid #c6d0b9;border-radius:8px;background:transparent;color:#203c32;font:13px system-ui}
     #splash [hidden]{display:none}
-    @keyframes splash-pulse{0%,80%,100%{opacity:.25}40%{opacity:1}}
-    @media(prefers-reduced-motion:reduce){.splash-dots i{animation:none;opacity:.6}}
+    @media(prefers-reduced-motion:reduce){.splash-orbit-card{animation:none}}
   </style>
   <!-- iOS launch images -->
   <link rel="apple-touch-startup-image" href="/splash/ios-750x1334.png" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
@@ -58,11 +60,12 @@
 <body class="app" aria-busy="true">
   <div id="splash" role="status" aria-live="polite" aria-label="Đang mở Spider Club">
     <div class="splash-brand">
+      <div class="splash-orbit" aria-hidden="true"><i class="splash-orbit-card" style="--i:0"></i><i class="splash-orbit-card" style="--i:1"></i><i class="splash-orbit-card" style="--i:2"></i><i class="splash-orbit-card" style="--i:3"></i><i class="splash-orbit-card" style="--i:4"></i><i class="splash-orbit-card" style="--i:5"></i><i class="splash-orbit-card" style="--i:6"></i><i class="splash-orbit-card" style="--i:7"></i><i class="splash-orbit-card" style="--i:8"></i><i class="splash-orbit-card" style="--i:9"></i></div>
       <img class="splash-icon" src="/icon-512.png" width="112" height="112" alt="">
       <p class="splash-name">spider<span>club.</span></p>
       <div class="splash-line" aria-hidden="true"></div>
       <p id="splash-status">Đang xếp bài…</p>
-      <div class="splash-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+
       <button id="splash-retry" type="button" hidden>Thử lại</button>
     </div>
   </div>

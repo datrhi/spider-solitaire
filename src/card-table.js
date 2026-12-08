@@ -53,6 +53,8 @@
  *     options.order:   keys in the order they should be dealt. Without 'deal', the listed
  *                      cards move one after another (`stagger` ms apart) and turn over as
  *                      they land, like dealing a row from a stock; the rest move as usual.
+ *     options.origins: viewport rectangles, reused cyclically in pile definition order, used
+ *                      when restoring a table from an external loading animation.
  *   Returns a promise that settles when the motion ends. Undo is just a sync.
  *
  * ── Other methods ──────────────────────────────────────────────────────────
@@ -387,7 +389,7 @@ export function createCardTable(root, options = {}) {
   }
 
   /* ── sync: the heart of the table ────────────────────────────────────── */
-  async function sync(state, { animate = true, from = null, order = null, stagger = 22, duration = null } = {}) {
+  async function sync(state, { animate = true, from = null, order = null, stagger = 22, duration = null, origins = null } = {}) {
     if (destroyed) return;
     syncCount += 1;
     clearCascade();
@@ -513,13 +515,14 @@ export function createCardTable(root, options = {}) {
           length = duration ?? DEAL_FLIGHT;
           if (entry.shown) paint(entry, false);
         }
+        if (deal && origins?.length) start = origins[pile.order % origins.length];
         const dx = start ? start.left - (pile.ox + x) : 0;
         const dy = start ? start.top - (pile.oy + y) : 0;
         const wasCovered = entry.el.classList.contains('ct-covered');
         entry.covered = pile.covered?.(index, pile.entries.length) === true;
         // Stacked backs share the same pixels. Cards entering or leaving the
         // stack still fly visibly, including all ten cards on undo.
-        const moving = motion && start && !(wasCovered && entry.covered) && Math.abs(dx) + Math.abs(dy) > 0.5;
+        const moving = motion && start && !(origins && entry.covered) && !(wasCovered && entry.covered) && Math.abs(dx) + Math.abs(dy) > 0.5;
         entry.el.classList.toggle('ct-covered', entry.covered && !moving);
         if (moving) {
           if (staged) {

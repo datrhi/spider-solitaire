@@ -1,3 +1,4 @@
+import { revealStartup } from './startup.js';
 import { mountSpider } from './src/spider-ui.js';
 import { cardArt, backArt } from './art.js';
 import { DEAL_LABELS, rankedDealLevel, pickRankedDeal, dealPreferences, shareDealUrl } from './src/spider-deals.js';
@@ -224,18 +225,24 @@ try {
     : {seed: sharedSeed, suits: sharedSuits, level: sharedLevel};
   game = await mountSpider($('game'), {chrome:true, cardArt, backArt, sound:playSound, autoMoveOnTap:true, chooseDeal,
     initialDeal: validResumeSeed ? saved.replay.seed : null,
+    deferOpening: true,
     motionDriver: document.documentElement.dataset.motionDriver,
     onWin(summary) { $('win-summary').textContent = `${summary.moves} nước · ${clock(elapsed)} · ${summary.score.toLocaleString('vi-VN')} điểm`; $('win-dialog').showModal(); }
   });
+  let resumed = false;
   if (shouldResume) {
     try {
-      await game.loadReplay(saved.replay);
+      await game.loadReplay(saved.replay, { render: false });
+      resumed = true;
       elapsed = Number.isFinite(saved.elapsed) ? Math.max(0,saved.elapsed) : 0;
       // Keep the difficulty settings used by New game in sync with the restored game.
       localStorage.setItem('stillplay-spider-options',JSON.stringify({suits:game.state().suits}));
     } catch { try { localStorage.removeItem(SAVE); } catch {} }
   }
   fitBoard();
+  lastTick = performance.now();
+  update();
+  await revealStartup(game, { resumed });
   const boardObserver = new ResizeObserver(() => requestAnimationFrame(fitBoard));
   boardObserver.observe(document.querySelector('.sp-felt'));
   ready = true; resumePolling();
