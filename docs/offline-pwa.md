@@ -55,11 +55,12 @@ initial registration can retry from lifecycle events or the manual action.
 iOS does not need Background Sync or any execution while suspended.
 
 An installed update stays waiting. Its build/version comes from the worker, not
-a server metadata race. The Vietnamese/English notice is fixed-position, uses
-safe-area insets and has no animation or layout effect. Later records the build
-ID locally, so checks do not redisplay that notice. The About dialog retains an
-explicit Update now button for a dismissed update and shows the running version,
-creator, available version and update status. Manual checks bypass the throttle.
+a server metadata race. Updates are announced only inside the About dialog,
+which shows the running version, creator, available version, preservation message,
+update status and an explicit Update now button. A static red badge on the app
+information icon stays visible while an update is pending, including after closing
+the dialog or a failed apply. Its accessible label announces update availability.
+There is no floating update notice or dismissal state. Manual checks bypass the throttle.
 
 Only a requesting document reloads: it waits for `table.busy` (including gestures,
 flips and movement) to end, blocks input, forces a successful save, records its
@@ -74,7 +75,7 @@ build becomes the transaction target.
 Automatic activation is limited to a previously downloaded update on reopening
 with no interaction yet, winning, or an intentional new game (toolbar, difficulty
 change or F2). New-game intent carries suit/difficulty choices through the reload.
-A download completing during active play only shows the notice. The existing
+A download completing during active play only shows the About badge. The existing
 splash, restore/new-deal animations and card motion drivers are unchanged. An
 accepted update uses one normal document reload with the existing startup flow;
 there is no additional updater screen.
@@ -154,7 +155,7 @@ not invoke the removed iOS animation pipeline.
 | 5–7: new/unfinished games, WASM, ranked data offline | Production browser suite, replay/core tests |
 | 8: new deployment | Four distinct production builds, old server assets removed between deployments |
 | 9–11: foreground, online, periodic checks | Scheduler tests with a controlled clock and lifecycle events |
-| 12–14: background download, Later, manual apply | Production browser and activation tests; no reload from external controller changes |
+| 12–14: background download, About badge, manual apply | Production browser and activation tests; no reload from external controller changes |
 | 15: automatic safe boundaries | Production reopen and intentional-new-game tests; shared activation/animation gate tests (win hook uses the same gate) |
 | 16: save preservation | Browser replay equality, elapsed envelope migration and full hidden-state/undo round trip |
 | 17–18: interrupted downloads, bad bytes, failed installation | Worker failure injection and production HTTP failure tests |
@@ -173,8 +174,8 @@ HTML redirect; it does not emulate a real Cloudflare edge or physical iOS.
    Force-close, enable airplane mode, reopen, deal, undo, and resume a saved game.
 2. Leave a played board open, deploy a newer build, foreground/reconnect and use
    About → Check for updates. Confirm the board and motion stay responsive while
-   the notice appears; verify safe areas in portrait/landscape.
-3. Choose Later, keep playing, then Update now during/after a card movement. Check
+   the information icon badge appears in portrait/landscape.
+3. Open About, close it, keep playing, then use About → Update now during/after a card movement. Check
    board, moves, score, time and undo after reload. Repeat using New Game/difficulty.
 4. Open two tabs and a standalone instance; update one. Others must keep playing.
    During first migration, leave a legacy tab open and verify activation is deferred

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createPWA } from '../modern/pwa.js';
 const flush = async () => { for (let i = 0; i < 30; i++) await Promise.resolve(); };
-test('Later, failed persistence, animation wait, activation and external controller changes never cause unintended reloads', async t => {
+test('About badge, failed persistence, animation wait, activation and external controller changes never cause unintended reloads', async t => {
   const elements = new Map();
   const element = id => { if (!elements.has(id)) elements.set(id, Object.assign(new EventTarget(), { hidden: false, textContent: '' })); return elements.get(id); };
   const document = Object.assign(new EventTarget(), { hidden: false, documentElement: { lang: 'en' }, getElementById: element,
@@ -41,14 +41,18 @@ test('Later, failed persistence, animation wait, activation and external control
   t.mock.timers.enable({ apis: ['Date','setTimeout','setInterval'] });
   const pwa = createPWA({ policy: { startupDelay: 0 }, prepare: () => allowSave ? new Promise(resolve => { settle = resolve; }) : false, lock: value => locks.push(value) });
   t.mock.timers.tick(0); await flush();
-  assert.equal(element('update-notice').hidden, false);
-  assert.equal(element('update-title').textContent, 'A new version is ready');
-  element('update-later').onclick(); assert.equal(element('update-notice').hidden, true);
-  await pwa.check({ manual: true }); assert.equal(element('update-notice').hidden, true);
+  assert.equal(element('app-info-badge').hidden, false);
+  assert.equal(element('app-info').ariaLabel, 'App information — Update available');
+  assert.equal(element('update-status').textContent, 'A new version is ready');
+  assert.equal(elements.has('update-notice'), false);
+  await pwa.check({ manual: true });
+  assert.equal(element('app-info-badge').hidden, false);
   assert.equal(element('about-update').hidden, false);
   serviceWorker.dispatchEvent(new Event('controllerchange')); await flush(); assert.equal(reloads, 0);
   assert.equal(await pwa.apply(), false); assert.equal(activations, 0); assert.equal(reloads, 0); assert.equal(locks.at(-1), false);
   assert.match(element('update-status').textContent, /could not be saved/);
+  assert.equal(element('app-info-badge').hidden, false);
+  assert.equal(element('about-update').disabled, false);
   allowSave = true;
   const applying = pwa.safeBoundary({ type: 'new', suits: 4, level: 'hell' }); await flush();
   assert.equal(await pwa.apply(), false); assert.equal(activations, 0); assert.equal(reloads, 0);
