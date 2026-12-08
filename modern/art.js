@@ -1,4 +1,12 @@
 import { RANKS, suitSvg } from './src/cards.js';
+import { COURT_PORTRAITS } from './court-art.js';
+
+// Decode once before the opening deal so card flights never wait for portraits.
+export function prepareCardArt() {
+  return Promise.all(Object.values(COURT_PORTRAITS).map(src => {
+    const image = new Image(); image.src = src; return image.decode();
+  }));
+}
 
 // One drawing at every table width: a shared rank baseline, a small suit to its
 // right and the large suit below. In particular, 10 has the same 32-unit type
@@ -10,17 +18,9 @@ export function cardArt(card) {
   return `<svg viewBox="0 0 70 98" aria-hidden="true" focusable="false" style="color:${color}" fill="currentColor"><rect x=".7" y=".7" width="68.6" height="96.6" rx="4" fill="#fff" stroke="#c2c4cf" stroke-width="1.4"/><text class="card-rank" x="4" y="30" font-size="32" font-family="Arial,Helvetica,sans-serif" font-weight="400" letter-spacing="-2">${rank}</text>${suitSvg(suit, 47, 11, 19)}${illustration}</svg>`;
 }
 
-// Small, mirrored court portraits in traditional red, gold and blue inks.
-// They are self-contained vectors so dealing and the win canvas use the same
-// face, without an image request or per-card SVG filter on mobile GPUs.
+// Embedded portraits also render offline and inside the win-animation canvas.
 function courtArt(rank, suit) {
-  const crown = rank === 12
-    ? '<path d="m19 12-3-9 6 4 5-6 5 6 6-4-3 9Z" fill="#e8b83d"/>'
-    : rank === 11
-      ? '<path d="m17 11 3-8 7 4 7-4 4 8Z" fill="#e8b83d"/>'
-      : '<path d="m16 11 4-8 14 3 5 7Z" fill="#c52c35"/><path d="m18 4 14-3 8 7-7-1" fill="#e8b83d"/>';
-  const half = `<path d="M3 49V31l13-9h22l13 9v18Z" fill="#244a8b"/><path d="m7 27 8-5 26 27H24Z" fill="#c52c35"/><path d="m34 23 9 4-8 22H24Z" fill="#e8b83d"/><path d="M18 11h18v9l-8 7-9-8Z" fill="#f6dfb5"/><path d="m18 11-2 12 7 5-3-9m16-8 3 13-6 5 1-10" fill="#252338"/>${crown}<path d="M23 15h2m6 0h2m-6 6h5" fill="none" stroke="#262335" stroke-width="1"/><path d="m7 33 10 4m-8 1 11 4m-8 1 10 4m22-13-5 11M27 29l3 4-3 4-3-4Zm0 10 3 4-3 4-3-4Z" fill="none" stroke="#f8dc8b" stroke-width="1.2"/><path d="M3 30 1 47m49-17 2 17" stroke="#c52c35" stroke-width="2"/>`;
-  return `<svg x="7" y="39" width="56" height="54" viewBox="0 0 54 98" preserveAspectRatio="none"><rect x=".5" y=".5" width="53" height="97" fill="#fff9e6" stroke="#29263b" stroke-width="1"/>${half}<g transform="rotate(180 27 49)">${half}</g>${suitSvg(suit, 1, 1, 9)}${suitSvg(suit, 44, 88, 9, true)}</svg>`;
+  return `<image x="6" y="39" width="58" height="54" preserveAspectRatio="xMidYMin slice" href="${COURT_PORTRAITS[suit * 13 + rank]}"/>`;
 }
 
 let back;
