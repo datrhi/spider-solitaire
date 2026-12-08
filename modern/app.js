@@ -138,7 +138,8 @@ function translate(message) {
   if (message.startsWith('A new row')) return `Đã chia một hàng mới. Còn ${game.state().dealsLeft} lượt chia.`;
   if (message.startsWith('No deals left')) return 'Đã hết bài để chia thêm.';
   if (message.startsWith('Nothing useful')) return 'Chưa thấy nước đi hữu ích. Chia thêm một hàng từ chồng bài.';
-  if (message.startsWith('No useful moves')) return 'Chưa thấy nước đi hữu ích. Thử hoàn tác hoặc chia thêm bài.';
+  if (message.startsWith('No legal moves')) return 'Không còn nước đi hợp lệ. Thử hoàn tác để tìm hướng khác.';
+  if (message.startsWith('No suggestion found')) return 'Chưa tìm thấy gợi ý. Bạn vẫn có thể di chuyển bài và tiếp tục tìm nước đi.';
   if (message.startsWith('A king can only')) return 'Lá K chỉ có thể chuyển sang một cột trống.';
   if (/^Columns? .*empty/.test(message)) return 'Cần đặt bài vào tất cả các cột trống trước khi chia một hàng mới.';
   if (message.startsWith('Put back') || message.startsWith('Back where')) return 'Đã đặt bài về vị trí cũ.';

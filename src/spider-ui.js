@@ -560,9 +560,9 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     if (!state.hasMoves) showStuck(state);
   }
   function showStuck(state) {
-    stuckEl.innerHTML = `<strong>No useful moves left.</strong><p>${state.canDeal ? 'Deal a new row, undo a few steps, or start again.' : 'Undo a few steps to try another way, or start a new game.'}</p><div class="sp-panel-actions">${state.canDeal ? '<button type="button" class="sp-classic-button sp-default-button" data-action="deal-row">Deal a row</button>' : ''}<button type="button" class="sp-classic-button${state.canDeal ? '' : ' sp-default-button'}" data-action="undo"${state.canUndo ? '' : ' disabled'}>Undo</button><button type="button" class="sp-classic-button" data-action="new">New game</button><button type="button" class="sp-text-button" data-action="dismiss">Keep looking</button></div>`;
+    stuckEl.innerHTML = `<strong>No legal moves left.</strong><p>${state.canDeal ? 'Deal a new row, undo a few steps, or start again.' : 'Undo a few steps to try another way, or start a new game.'}</p><div class="sp-panel-actions">${state.canDeal ? '<button type="button" class="sp-classic-button sp-default-button" data-action="deal-row">Deal a row</button>' : ''}<button type="button" class="sp-classic-button${state.canDeal ? '' : ' sp-default-button'}" data-action="undo"${state.canUndo ? '' : ' disabled'}>Undo</button><button type="button" class="sp-classic-button" data-action="new">New game</button><button type="button" class="sp-text-button" data-action="dismiss">Keep looking</button></div>`;
     stuckEl.hidden = false;
-    announce('No useful moves left. Undo, or start a new game.');
+    announce('No legal moves left. Undo, or start a new game.');
   }
 
   async function celebrate() {
@@ -635,7 +635,11 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     const state = engine.state();
     if (state.status === 'won') return;
     const suggestion = engine.hint();
-    if (!suggestion) { showStuck(state); return; }
+    if (!suggestion) {
+      if (!state.hasMoves) showStuck(state);
+      else announce('No suggestion found. You can still move cards and keep looking.');
+      return;
+    }
     if (suggestion.type === 'deal') {
       table.showHint({ pile: 's', index: state.stock - 1, count: 1 }, null);
       announce('Nothing useful on the table. Deal a new row from the stock.');

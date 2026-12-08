@@ -218,6 +218,53 @@ test('the hint cycles through the ranked list and resets after any action', asyn
   assert.deepEqual(game.hint(), game.hints()[0]);
 });
 
+test('no hints does not mean no moves: 4–3–2–A can move between same-suit fives', async () => {
+  const game = await createSpider({ seed: 4, suits: 1 });
+  for (let step = 0; step < 46; step++) {
+    const hint = game.hints()[0];
+    assert.ok(hint);
+    assert.ok(hint.type === 'deal' ? game.deal() : game.move(hint.from, hint.to, hint.count));
+  }
+  const before = game.state();
+  assert.deepEqual(game.hints(), [], 'heuristic has no suggestions');
+  assert.equal(game.hint(), null);
+  assert.equal(before.stock, 0);
+  assert.deepEqual(before.columns[2].slice(-5).map(card => rank(card.card) + 1), [5, 4, 3, 2, 1]);
+  assert.equal(rank(before.columns[5].at(-1).card) + 1, 5);
+  assert.equal(game.canMove(2, 5, 4), true);
+  assert.equal(before.hasMoves, true, 'state must keep the board playable');
+  assert.equal(game.hasMoves(), true);
+  assert.ok(game.move(2, 5, 4));
+  assert.deepEqual(game.state().columns[5].slice(-4), before.columns[2].slice(-4));
+  assert.ok(game.undo());
+  assert.equal(game.state().hasMoves, true);
+  assert.deepEqual((await loadSpiderReplay(game.replay())).state(), game.state());
+});
+
+test('move availability agrees with all legal moves and dealing across suit counts', async () => {
+  for (const suits of [1, 2, 4]) {
+    for (let seed = 1; seed <= 16; seed++) {
+      const game = await createSpider({ seed, suits });
+      for (let step = 0; step < 100; step++) {
+        const state = game.state();
+        let expected = game.canDeal();
+        for (let from = 0; from < 10 && !expected; from++) {
+          for (let to = 0; to < 10 && !expected; to++) {
+            for (let count = 1; count <= game.movableCount(from); count++) {
+              if (game.canMove(from, to, count)) { expected = true; break; }
+            }
+          }
+        }
+        assert.equal(state.hasMoves, expected, `suits ${suits}, seed ${seed}, step ${step}`);
+        assert.equal(game.hasMoves(), expected);
+        const hint = game.hints()[0];
+        if (!hint) break;
+        assert.ok(hint.type === 'deal' ? game.deal() : game.move(hint.from, hint.to, hint.count));
+      }
+    }
+  }
+});
+
 test('replay loading rejects tampered logs and goes through shared.js', async () => {
   const game = await createSpider({ seed: 77, suits: 2 });
   const option = game.hints()[0];
