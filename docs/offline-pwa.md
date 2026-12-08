@@ -51,7 +51,17 @@ run at startup, focus, visible `visibilitychange`, `pageshow`, reconnect, and ev
 checks have a 30 s throttle. Hidden/pagehide clients stop their interval. Failed
 initial registration can retry from lifecycle events or the manual action.
 `DEFAULT_UPDATE_POLICY` and the `createPWA({policy})` option configure this policy;
-`automatic: false` disables safe-boundary activation, preserving manual updates.
+`automatic: false` sets the default for safe-boundary activation. The About
+"Automatic updates" switch overrides that default per device using
+`spider-club-automatic-updates` in localStorage (enabled for existing users).
+Turning it off disables application-requested activation on reopening, winning
+and new-game boundaries; checks, downloads, the badge and manual apply remain
+available. Changing it does not reload the current game. Other open tabs receive
+the preference through storage events, and failed persistence restores the switch
+and reports the error. The switch is disabled during an apply transaction.
+As with the existing worker lifecycle, the browser may activate a downloaded
+worker naturally after **all** clients close; this setting does not pin an old
+version indefinitely or disable the browser's service-worker lifecycle.
 iOS does not need Background Sync or any execution while suspended.
 
 An installed update stays waiting. Its build/version comes from the worker, not
@@ -61,6 +71,19 @@ update status and an explicit Update now button. A static red badge on the app
 information icon stays visible while an update is pending, including after closing
 the dialog or a failed apply. Its accessible label announces update availability.
 There is no floating update notice or dismissal state. Manual checks bypass the throttle.
+While a worker installs, About shows "Downloading and verifying" with an
+indeterminate progress bar (no invented download percentage).
+
+An actual apply transaction, automatic or manual, shows a noninteractive in-app
+status notice with three stages: wait/save, activate, and reopen. The notice uses
+the popover top layer when supported so it remains visible over About/win dialogs;
+it does not request OS notification permissions or steal focus. The complete
+transaction remains visible for at least 1.2 seconds before reload. Failures
+restore controls, keep the pending badge and show a brief failure notice.
+After successful startup, a six-second notice confirms the running version.
+The consumed per-tab transaction drives this acknowledgment, with a last-seen
+build marker also covering browser-managed activation after all clients close.
+First installation does not announce an update.
 
 Only a requesting document reloads: it waits for `table.busy` (including gestures,
 flips and movement) to end, blocks input, forces a successful save, records its

@@ -1,4 +1,5 @@
 export const DEFAULT_UPDATE_POLICY = Object.freeze({ interval: 5 * 60_000, throttle: 30_000, startupDelay: 1500, automatic: true });
+export const AUTOMATIC_UPDATE_KEY = 'spider-club-automatic-updates';
 export const MESSAGES = {
   vi: {
     ready: 'Phiên bản mới đã sẵn sàng', detail: 'Ván bài của bạn sẽ được giữ nguyên.', now: 'Cập nhật ngay',
@@ -7,6 +8,12 @@ export const MESSAGES = {
     info: 'Thông tin ứng dụng', infoUpdate: 'Thông tin ứng dụng — Có bản cập nhật mới',
     check: 'Kiểm tra cập nhật', available: 'Phiên bản có sẵn',
     blocked: 'Hãy đóng các tab Spider Club cũ khác rồi thử lại.', saving: 'Chưa lưu được ván bài. Vui lòng thử lại.',
+    automatic: 'Tự động cập nhật', automaticHelp: 'Tự áp dụng khi mở lại ứng dụng, thắng ván hoặc bắt đầu ván mới. Khi tắt, vẫn tải sẵn nhưng không tự tải lại lúc đang mở. Bản đã tải có thể được dùng sau khi đóng toàn bộ ứng dụng.',
+    preferenceError: 'Chưa lưu được lựa chọn cập nhật. Vui lòng thử lại.', downloading: 'Đang tải và kiểm tra bản cập nhật…',
+    autoApplying: 'Đang tự động cập nhật', manualApplying: 'Đang cập nhật ứng dụng',
+    preparing: 'Bước 1/3 · Đợi thao tác hoàn tất và lưu ván bài…', activating: 'Bước 2/3 · Đang áp dụng phiên bản mới…',
+    restarting: 'Bước 3/3 · Đang mở lại ứng dụng…', updated: 'Đã cập nhật ứng dụng', updatedDetail: 'Đang sử dụng phiên bản',
+    applyError: 'Chưa cập nhật được ứng dụng', retry: 'Bạn có thể tiếp tục chơi và thử lại trong Thông tin ứng dụng.',
   },
   en: {
     ready: 'A new version is ready', detail: 'Your current game will be preserved.', now: 'Update now',
@@ -14,6 +21,12 @@ export const MESSAGES = {
     error: 'Unable to check for updates. Please try again.',
     info: 'App information', infoUpdate: 'App information — Update available', check: 'Check for updates', available: 'Available version',
     blocked: 'Close other older Spider Club tabs and try again.', saving: 'Your game could not be saved. Please try again.',
+    automatic: 'Automatic updates', automaticHelp: 'Apply on reopening, winning or starting a new game. When off, downloads continue without automatically reloading an open app. A downloaded version may still take effect after all app windows close.',
+    preferenceError: 'Could not save your update preference. Please try again.', downloading: 'Downloading and verifying the update…',
+    autoApplying: 'Updating automatically', manualApplying: 'Updating the application',
+    preparing: 'Step 1/3 · Waiting for your move and saving the game…', activating: 'Step 2/3 · Applying the new version…',
+    restarting: 'Step 3/3 · Reopening the application…', updated: 'Application updated', updatedDetail: 'Now using version',
+    applyError: 'Application could not be updated', retry: 'You can keep playing and retry in App information.',
   },
 };
 function message(worker, data, timeout = 5000) {
@@ -24,7 +37,7 @@ function message(worker, data, timeout = 5000) {
     worker.postMessage(data, [channel.port2]);
   });
 }
-export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false, policy = {},
+export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false, policy = {}, updated = false,
   language = document.documentElement.lang } = {}) {
   const config = { ...DEFAULT_UPDATE_POLICY, ...policy };
   const text = MESSAGES[language?.startsWith('en') ? 'en' : 'vi'];
@@ -33,18 +46,58 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
   const $ = id => document.getElementById(id);
   let registration, pending, checking, starting, lastCheck = -Infinity, timer, applying = false, reloadStarted = false;
   let status = 'latest', opening = true;
-  const showStatus = value => { status = value; $('update-status').textContent = text[value] || value; };
-  for (const [id, key] of [['update-detail','detail'],['check-updates','check'],['about-update','now']]) $(id).textContent = text[key];
+  let feedbackTimer, automatic = config.automatic;
+  try { const stored = localStorage.getItem(AUTOMATIC_UPDATE_KEY); if (stored === 'true' || stored === 'false') automatic = stored === 'true'; } catch {}
+  const toggle = $('automatic-updates');
+  toggle.checked = automatic;
+  function feedback(title, detail, step = null) {
+    clearTimeout(feedbackTimer);
+    $('update-feedback-title').textContent = title;
+    $('update-feedback-detail').textContent = detail;
+    $('update-progress').hidden = step === null;
+    if (step !== null) $('update-progress').value = step;
+    const notice = $('update-feedback');
+    notice.hidden = false;
+    // Top-layer presentation also stays visible above the win/About dialogs.
+    notice.showPopover?.();
+    if (step === null) feedbackTimer = setTimeout(() => { notice.hidePopover?.(); notice.hidden = true; }, 6000);
+  }
+  const showStatus = value => {
+    status = value; $('update-status').textContent = text[value] || value;
+    $('update-download').hidden = value !== 'downloading';
+  };
+  for (const [id, key] of [['update-detail','detail'],['check-updates','check'],['about-update','now'],
+    ['automatic-updates-label','automatic'],['automatic-updates-help','automaticHelp']]) $(id).textContent = text[key];
+  toggle.onchange = () => {
+    try { localStorage.setItem(AUTOMATIC_UPDATE_KEY, String(toggle.checked)); automatic = toggle.checked; }
+    catch { toggle.checked = automatic; showStatus('preferenceError'); }
+    // Enabling is a preference change, not permission to reload the current board.
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === AUTOMATIC_UPDATE_KEY || event.key === null) {
+      automatic = event.newValue === 'true' ? true : event.newValue === 'false' ? false : config.automatic;
+      toggle.checked = automatic;
+    }
+  });
   function renderPending(updateStatus = true) {
     $('about-update').hidden = !pending;
     $('app-info-badge').hidden = !pending;
     $('app-info').ariaLabel = $('app-info').title = pending ? text.infoUpdate : text.info;
     $('update-detail').hidden = !pending;
     $('about-update').disabled = applying;
+    toggle.disabled = applying;
     $('available-version').textContent = pending ? `${text.available}: v${pending.version} (${pending.build})` : '';
     if (pending && updateStatus) showStatus('ready');
   }
   renderPending(false);
+  // Also acknowledge browser-managed activation after all app windows were closed.
+  let changedBuild = false;
+  try {
+    const previous = localStorage.getItem('spider-club-last-seen-build');
+    changedBuild = Boolean(previous && build && previous !== build);
+    if (build) localStorage.setItem('spider-club-last-seen-build', build);
+  } catch {}
+  if (updated || changedBuild) feedback(text.updated, `${text.updatedDetail} v${currentVersion}. ${text.detail}`);
   async function hello(worker) {
     if (worker) return message(worker, { type: 'HELLO', build });
   }
@@ -56,7 +109,7 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
       if (!info.ready || registration.waiting !== worker) return;
       pending = { ...info, worker };
       renderPending();
-      if (autoOpen && config.automatic && canOpenUpdate()) void apply();
+      if (autoOpen && automatic && canOpenUpdate()) void apply(null, true);
     } catch { /* Worker may have been replaced by a subsequent deployment. */ }
   }
   async function check({ manual = false } = {}) {
@@ -69,7 +122,7 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
       try {
         await registration.update();
         await inspectWaiting();
-        if (!pending && !registration.installing) showStatus('latest');
+        if (!pending) showStatus(registration.installing ? 'downloading' : 'latest');
       } catch { showStatus(navigator.onLine === false ? 'offline' : 'error'); }
       finally { checking = null; }
     })();
@@ -88,16 +141,23 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
     reloadStarted = true;
     location.reload();
   }
-  async function apply(intent = null) {
+  async function apply(intent = null, auto = false) {
     if (!pending || applying) return false;
     applying = true; renderPending();
     const target = pending;
+    const title = auto ? text.autoApplying : text.manualApplying;
+    const began = Date.now();
+    let failure = text.retry;
+    feedback(title, text.preparing, 1);
     let prepared = false;
     let cancelActivationWait = () => {};
     try {
       // Wait for table animations/gestures, then synchronously freeze input and save.
       prepared = await prepare(intent);
-      if (!prepared) { showStatus(text.saving); onError?.(text.saving); return false; }
+      if (!prepared) { failure = text.saving; showStatus(text.saving); onError?.(text.saving); return false; }
+      // A different tab may have turned automatic application off while we waited.
+      if (auto && !automatic) return false;
+      feedback(title, text.activating, 2);
       // Record the transaction per tab. A failed/stale activation is never retried
       // automatically after a reload, preventing loops on a broken registration.
       sessionStorage.setItem('spider-club-update', JSON.stringify({ build: target.build, from: build, intent }));
@@ -117,12 +177,15 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
       activated.catch(() => {});
       if (worker.state !== 'activated') {
         const response = await message(worker, { type: 'ACTIVATE' });
-        if (!response.ok) { showStatus(text.blocked); onError?.(text.blocked); return false; }
+        if (!response.ok) { failure = text.blocked; showStatus(text.blocked); onError?.(text.blocked); return false; }
       }
       await activated;
       const active = await message(registration.active, { type: 'INFO' });
       if (!active.ready) throw new Error('Active cache unavailable');
       sessionStorage.setItem('spider-club-update', JSON.stringify({ build: active.build, from: build, intent }));
+      feedback(title, text.restarting, 3);
+      // Give the notice time to be read, even when activation is nearly instant.
+      await new Promise(resolve => setTimeout(resolve, Math.max(0, 1200 - (Date.now() - began))));
       reloadOnce(); return true;
     } catch { showStatus('error'); return false; }
     finally {
@@ -130,6 +193,7 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
         try { sessionStorage.removeItem('spider-club-update'); } catch {}
         cancelActivationWait();
         applying = false; lock?.(false); renderPending(false);
+        feedback(text.applyError, failure);
       }
     }
   }
@@ -153,6 +217,7 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
         function installing() {
           const worker = registration.installing;
           if (!worker) return;
+          showStatus('downloading');
           const changed = () => {
             if (worker.state === 'installed') { void inspectWaiting(); if (!registration.waiting) showStatus('latest'); }
             if (worker.state === 'redundant') showStatus('error');
@@ -183,7 +248,8 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
     if ('requestIdleCallback' in window) requestIdleCallback(() => void start(), { timeout: 2000 });
     else void start();
   }, config.startupDelay);
-  return { check, apply, safeBoundary(intent = null) { return config.automatic ? apply(intent) : Promise.resolve(false); },
+  return { check, apply, safeBoundary(intent = null) { return automatic ? apply(intent, true) : Promise.resolve(false); },
+    get automatic() { return automatic; },
     get pending() { return pending; }, get status() { return status; }, currentVersion, startTimer };
 }
 export function consumeUpdateTransaction(build, storage = sessionStorage) {

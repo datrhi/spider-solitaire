@@ -192,8 +192,33 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
   });
   await scenario('intentional New Game boundary applies waiting build and consumes action once', async () => {
     deployment = 'D'; await check(peer); await waiting(peer);
+    await peer.locator('#app-info').click();
+    await peer.locator('#automatic-updates').uncheck();
+    await peer.locator('#about-dialog .close').click();
+    await peer.reload(); await opened(peer);
+    await peer.waitForFunction(() => !document.querySelector('#check-updates').disabled);
+    assert.equal(await running(peer), builds.C.build);
+    await peer.locator('#app-info').click();
+    assert.equal(await peer.locator('#automatic-updates').isChecked(), false);
+    await peer.locator('#about-dialog .close').click();
     await peer.locator('#new-game').click(); await peer.locator('#confirm-dialog [value="confirm"]').click();
+    await peer.waitForFunction(() => document.querySelector('#moves').textContent === '0');
+    assert.equal(await running(peer), builds.C.build);
+    assert.equal(await peer.locator('#update-feedback').isVisible(), false);
+    await peer.locator('#app-info').click();
+    await peer.locator('#automatic-updates').check();
+    await peer.locator('#about-dialog .close').click();
+    assert.equal(await running(peer), builds.C.build);
+    // Changing the preference does not apply mid-game; the next boundary does.
+    await peer.locator('#new-game').click();
+    await peer.locator('#update-feedback').waitFor({ state: 'visible' });
+    assert.match(await peer.locator('#update-feedback-title').textContent(), /tự động/);
+    assert.equal(await peer.locator('#update-progress').isVisible(), true);
     await peer.waitForFunction(build => document.querySelector('meta[name="spider-build"]').content === build, builds.D.build); await opened(peer);
+    await peer.locator('#update-feedback').waitFor({ state: 'visible' });
+    assert.equal(await peer.locator('#update-feedback-title').textContent(), 'Đã cập nhật ứng dụng');
+    assert((await peer.locator('#update-feedback-detail').textContent()).includes(builds.D.version));
+    assert.equal(await peer.locator('#update-progress').isVisible(), false);
     const fresh = await saved(peer);
     assert.equal(fresh.replay.actions.length, 0);
     assert.notEqual(fresh.replay.seed, beforeSave.replay.seed);
