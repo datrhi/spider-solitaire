@@ -5,6 +5,16 @@ const retry = document.getElementById('splash-retry');
 retry.addEventListener('click', () => location.reload());
 
 try {
+  // Preloads let the inline splash paint without waiting for table CSS.
+  // Attach handlers before activating the sheets, including cached responses.
+  await Promise.all([...document.querySelectorAll('[data-app-style]')].map(link =>
+    new Promise((resolve, reject) => {
+      link.addEventListener('load', resolve, { once: true });
+      link.addEventListener('error', () => reject(new Error(`Cannot load ${link.href}`)), { once: true });
+      link.rel = 'stylesheet';
+    })
+  ));
+  document.body.classList.add('app-styles-ready');
   await import('./app.js');
   shell.inert = false;
   document.body.removeAttribute('aria-busy');

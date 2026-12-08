@@ -10,28 +10,32 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon-512.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/src/card-table.css" data-card-table-styles>
-  <link rel="stylesheet" href="/src/spider.css" data-spider-styles>
-  <link rel="stylesheet" href="/app.css">
-  <link rel="stylesheet" href="/viewport.css">
+  <!-- Fetch table styles without delaying the first frame of the inline splash. -->
+  <link rel="preload" as="style" href="/src/card-table.css" data-app-style data-card-table-styles>
+  <link rel="preload" as="style" href="/src/spider.css" data-app-style data-spider-styles>
+  <link rel="preload" as="style" href="/app.css" data-app-style>
+  <link rel="preload" as="style" href="/viewport.css" data-app-style>
   <style id="splash-styles">
     #splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#f4f2ea;color:#203c32;text-align:center}
-    .splash-brand{position:relative;display:flex;flex-direction:column;align-items:center;padding:32px;transform:translateY(-12px)}
+    html,body{margin:0;background:#f4f2ea}
+    body:not(.app-styles-ready) .shell{visibility:hidden}
+    .splash-brand{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:112px}
     .splash-icon{width:112px;height:112px;border-radius:25px;display:block}
-    .splash-name{font:400 36px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-1.6px;margin:58px 0 0}
+    .splash-name{position:absolute;top:170px;font:400 36px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-1.6px;margin:0}
     .splash-name span{color:#79857a}
-    .splash-line{width:34px;height:1px;background:#b7c3a5;margin:24px 0}
-    .splash-orbit{position:absolute;top:88px;left:50%;width:0;height:0;pointer-events:none}
+    .splash-line{position:absolute;top:237px;width:34px;height:1px;background:#b7c3a5}
+    .splash-orbit{position:absolute;top:56px;left:50%;width:0;height:0;pointer-events:none}
     .splash-orbit-card,.startup-card{display:block;position:absolute;left:-16px;top:-22.4px;width:32px;height:44.8px;border:1px solid #dce9c1;border-radius:3px;box-sizing:border-box;background:repeating-linear-gradient(135deg,#315e4e 0px,#315e4e 5px,#3c6756 5px,#3c6756 6px)}
     .splash-orbit-card{transform:rotate(calc(var(--i)*36deg)) translateX(98px) rotate(calc(var(--i)*-36deg));animation:splash-orbit 5s linear infinite;animation-delay:calc(var(--i)*-.5s)}
     .board-wrap.startup-reveal,.board-wrap.startup-reveal .sp-felt{overflow:visible}
     .sp-startup-stock .sp-stock .ct-card{visibility:hidden}
     @keyframes splash-orbit{from{transform:rotate(0deg) translateX(98px) rotate(0deg)}to{transform:rotate(360deg) translateX(98px) rotate(-360deg)}}
-    #splash-status{font:12px/1.5 system-ui,sans-serif;color:#79857a;margin:0}
+    #splash-status{position:absolute;top:262px;font:12px/1.5 system-ui,sans-serif;color:#79857a;margin:0}
     .splash-version{position:absolute;inset-inline:0;bottom:calc(12px + env(safe-area-inset-bottom, 0px));margin:0;font:12px/1.5 system-ui,sans-serif;color:#59685b;font-variant-numeric:tabular-nums;pointer-events:none}
-    #splash-retry{margin-top:18px;padding:10px 22px;border:1px solid #c6d0b9;border-radius:8px;background:transparent;color:#203c32;font:13px system-ui}
+    #splash-retry{position:absolute;top:298px;padding:10px 22px;border:1px solid #c6d0b9;border-radius:8px;background:transparent;color:#203c32;font:13px system-ui}
     #splash [hidden]{display:none}
     @media(prefers-reduced-motion:reduce){.splash-orbit-card{animation:none}}
+    @media(max-height:600px){.splash-brand{transform:translateY(-48px)}.splash-name{top:138px;font-size:28px}.splash-line{display:none}#splash-status{top:182px}#splash-retry{top:210px}}
   </style>
   <!-- iOS launch images -->
   <link rel="apple-touch-startup-image" href="/splash/ios-750x1334.png" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
