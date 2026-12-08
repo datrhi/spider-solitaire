@@ -244,7 +244,7 @@ test('metadata failure in manual-download mode cannot enable update or download 
 });
 
 test('download progress uses validated completed resources and ignores unrelated worker messages', async t => {
-  const fixture = await preferenceFixture(t);
+  const fixture = await preferenceFixture(t, { savedPreferences: { download: false, automatic: false } });
   // Simulate a newer worker installing while this page keeps playing.
   fixture.registration.installing = Object.assign(new EventTarget(), { postMessage() {} });
   fixture.registration.dispatchEvent(new Event('updatefound'));
@@ -258,4 +258,9 @@ test('download progress uses validated completed resources and ignores unrelated
   assert.match(fixture.element('update-status').textContent, /9\/30 resources · 30%/);
   serviceWorker.dispatchEvent(Object.assign(new Event('message'), { source: fixture.registration.installing, data: { ...progress, completed: 31 } }));
   assert.equal(fixture.element('update-download').value, 9);
+  serviceWorker.dispatchEvent(Object.assign(new Event('message'), { source: fixture.registration.installing, data: { ...progress, state: 'failed' } }));
+  assert.equal(fixture.pwa.status, 'downloadError');
+  fixture.registration.installing.state = 'redundant';
+  fixture.registration.installing.dispatchEvent(new Event('statechange'));
+  assert.equal(fixture.pwa.status, 'downloadError');
 });

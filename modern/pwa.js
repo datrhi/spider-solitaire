@@ -304,7 +304,7 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
             if (worker.state === 'redundant') {
               const failedManual = manualDownloading;
               manualDownloading = false; renderPending(false);
-              showStatus(failedManual || preferences.download ? 'downloadError' : available ? 'availableDownload' : 'latest');
+              showStatus(failedManual || preferences.download || status === 'downloadError' ? 'downloadError' : available ? 'availableDownload' : 'latest');
             }
           };
           worker.addEventListener('statechange', changed); changed();
