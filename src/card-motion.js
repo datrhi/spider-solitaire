@@ -25,8 +25,10 @@ export function createMotionClock({ requestFrame = callback => requestAnimationF
       tick(time) {
         if (state !== 'running') return;
         started ??= time;
-        const elapsed = Math.max(0, time - started - delay);
-        const progress = time < started + delay ? 0 : duration ? Math.min(1, elapsed / duration) : 1;
+        const elapsed = time - started - delay;
+        // animate() already painted the source. Waiting cards need no style writes.
+        if (elapsed < 0 || (elapsed === 0 && duration > 0)) return;
+        const progress = duration ? Math.min(1, elapsed / duration) : 1;
         update(ease(progress), progress);
         if (progress === 1) { state = 'finished'; remove(); resolve(); }
       },

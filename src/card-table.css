@@ -28,6 +28,7 @@
   -webkit-touch-callout: none;
   appearance: none;
 }
+.ct-card.ct-covered { visibility: hidden; }
 .ct-face {
   position: relative;
   display: block;

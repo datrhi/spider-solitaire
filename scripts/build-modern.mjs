@@ -8,7 +8,7 @@ const dist=join(root,'dist');
 await rm(dist,{recursive:true,force:true});
 await mkdir(join(dist,'src'),{recursive:true});
 await mkdir(join(dist,'cores'),{recursive:true});
-for(const name of ['spider-ui.js','spider-core.js','spider-tap.js','spider-deals.js','spider-deals-data.js','spider.css','card-table.js','card-motion.js','card-table.css','cards.js']){
+for(const name of ['spider-ui.js','spider-core.js','spider-tap.js','spider-deals.js','spider-deals-data.js','spider.css','card-table.js','card-motion.js','card-motion-ios.js','card-motion-native.js','card-table.css','cards.js']){
   await cp(join(root,'src',name),join(dist,'src',name));
 }
 // Spider UI only needs the deterministic daily seed helper. Keep that exact

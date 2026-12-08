@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><title>Spider Club animation checks</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spider Club animation checks</title>
 <style>
 body{margin:16px;font:14px system-ui;background:#edf0e9;color:#203c32}
 button{padding:10px 16px;margin:0 8px 12px 0;cursor:pointer}
@@ -8,10 +8,11 @@ pre{white-space:pre-wrap;max-width:650px}
 </style>
 <button id="run">Run animation checks</button><button id="portrait">iPhone 14 Plus size</button><button id="landscape">Landscape size</button>
 <button id="frame-driver">Frame driver</button><button id="auto-driver">Automatic driver</button>
-<section><iframe title="Game under test" src="/__frame_game?deal=8&amp;suits=2"></iframe><pre id="report">Waiting for game…</pre></section>
+<section><iframe title="Game under test" src="/?deal=8&amp;suits=2"></iframe><pre id="report">Waiting for game…</pre></section>
 <script>
 const frame=document.querySelector('iframe'),report=document.getElementById('report');
 const rows=[];
+const automation=new URLSearchParams(location.search).get('run');
 const nextFrame=()=>new Promise(resolve=>frame.contentWindow.requestAnimationFrame(resolve));
 function assert(condition,message){if(!condition)throw new Error(message);}
 function card(label){return [...frame.contentDocument.querySelectorAll('.ct-card')].find(el=>el.getAttribute('aria-label')===label);}
@@ -32,12 +33,21 @@ async function idle(){
 function show(){report.textContent=JSON.stringify({results:rows},null,2);}
 async function action(name,perform,verify){
  const doc=frame.contentDocument,start=performance.now();
+ const intervals=[];
+ let last, raf;
+ function sampleFrame(time){
+  if(last!==undefined)intervals.push(time-last);
+  last=time;raf=frame.contentWindow.requestAnimationFrame(sampleFrame);
+ }
+ raf=frame.contentWindow.requestAnimationFrame(sampleFrame);
  perform();
  const motionSeen=markers()+doc.querySelector('.sp-felt').getAnimations({subtree:true}).length;
  await idle();
+ frame.contentWindow.cancelAnimationFrame(raf);
+ intervals.sort((a,b)=>a-b);
  verify?.();
  assert(markers()===0,'Animation layers were not released');
- rows.push({name,passed:true,motionSeen,settledMs:Math.round(performance.now()-start),leftoverAnimations:doc.querySelector('.sp-felt').getAnimations({subtree:true}).length});show();
+ rows.push({name,passed:true,motionSeen,frameIntervals:intervals.length,p95FrameMs:Math.round(intervals[Math.ceil(intervals.length*.95)-1]),settledMs:Math.round(performance.now()-start),leftoverAnimations:doc.querySelector('.sp-felt').getAnimations({subtree:true}).length});show();
 }
 document.getElementById('portrait').onclick=()=>{frame.style.width='428px';frame.style.height='926px';};
 document.getElementById('landscape').onclick=()=>{frame.style.width='926px';frame.style.height='428px';};
@@ -50,16 +60,22 @@ document.getElementById('run').onclick=async()=>{
   await until(()=>doc.querySelector('#new-game')&&!doc.querySelector('#new-game').disabled);
   await idle();
   const driver=doc.querySelector('.sp-felt').dataset.motionDriver;
+  if(automation==='ios')assert(driver==='frame','iOS should select its frame driver automatically');
   rows.push({name:'Opening deal',passed:true,driver,leftoverAnimations:doc.querySelector('.sp-felt').getAnimations({subtree:true}).length,reducedMotion:frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches});show();
   const movingCard=card('Two of hearts, column 3, card 6'),source=movingCard.getBoundingClientRect();
-  let detachedCards=0;
+  let detachedCards=0,cardRectReads=0;
   const membershipObserver=new frame.contentWindow.MutationObserver(()=>{});
   membershipObserver.observe(doc.querySelector('.sp-felt'),{subtree:true,childList:true});
   let sampling=true;const samples=[];
   function sample(time){if(!sampling)return;const rect=movingCard.getBoundingClientRect();samples.push({time,x:rect.x,y:rect.y});frame.contentWindow.requestAnimationFrame(sample);}
   frame.contentWindow.requestAnimationFrame(sample);
   await action('Single-tap move',()=>{
-   movingCard.click();
+   const proto=frame.contentWindow.Element.prototype,rect=proto.getBoundingClientRect;
+   proto.getBoundingClientRect=function(){
+    if(this.classList.contains('ct-card'))cardRectReads++;
+    return rect.call(this);
+   };
+   try{movingCard.click();}finally{proto.getBoundingClientRect=rect;}
    detachedCards=membershipObserver.takeRecords().flatMap(record=>[...record.removedNodes]).filter(node=>node.classList?.contains('ct-card')).length;
    membershipObserver.disconnect();
    if(driver==='frame'){
@@ -74,12 +90,16 @@ document.getElementById('run').onclick=async()=>{
    assert(covered.classList.contains('sp-blocked'),'Blocked card lost its shading');
    assert(frame.contentWindow.getComputedStyle(covered.querySelector('.ct-face')).filter==='none','Shading still uses a filter');
    assert(detachedCards===1,'Moving one card reparented other cards');
+   assert(cardRectReads<=12,'Moving one card measured the entire deck');
   });
   sampling=false;
   const target=movingCard.getBoundingClientRect(),dx=target.x-source.x,dy=target.y-source.y;
   const progress=samples.map(point=>((point.x-source.x)*dx+(point.y-source.y)*dy)/(dx*dx+dy*dy));
-  if(driver==='frame')assert(Math.abs(progress[0])<.02,'First sampled frame skipped the source');
-  rows.push({name:'Flight source and card membership',passed:true,driver,preparationStallMs:driver==='frame'?180:0,detachedCards,sampledFrames:progress.length,firstSampleProgress:progress[0],intermediateSamples:progress.filter(value=>value>.02&&value<.98).length});show();
+  if(driver==='frame'){
+   assert(Math.abs(progress[0])<.02,'First sampled frame skipped the source');
+   assert(progress.some(value=>value>.02&&value<.98),'Card jumped straight to its destination');
+  }
+  rows.push({name:'Flight source and card membership',passed:true,driver,preparationStallMs:driver==='frame'?180:0,detachedCards,cardRectReads,sampledFrames:progress.length,firstSampleProgress:progress[0],intermediateSamples:progress.filter(value=>value>.02&&value<.98).length});show();
   await until(()=>!doc.querySelector('#undo').disabled);
   await action('Undo',()=>doc.querySelector('#undo').click(),()=>{
    assert(card('Two of hearts, column 3, card 6'),'Undo did not restore the card');
@@ -92,16 +112,34 @@ document.getElementById('run').onclick=async()=>{
   const faceObserver=new frame.contentWindow.MutationObserver(records=>{
    faceRebuilds+=records.filter(record=>record.target.closest?.('.ct-surface')).length;
   });
+  let stockFlights;
   await action('Deal another row',()=>{
    const nextCards=[...doc.querySelectorAll('.sp-stock .ct-card')].slice(-10),sources=nextCards.map(el=>el.getBoundingClientRect());
    doc.querySelector('#deal').click();
+   stockFlights=doc.querySelectorAll('.sp-stock .ct-moving').length;
    if(driver==='frame')nextCards.forEach((el,i)=>{const rect=el.getBoundingClientRect();assert(Math.hypot(rect.x-sources[i].x,rect.y-sources[i].y)<.75,'A dealt card skipped the stock position');});
    faceObserver.observe(doc.querySelector('.sp-felt'),{subtree:true,childList:true});
   },()=>{
    assert(doc.querySelectorAll('.sp-column .ct-card').length===64,'A deal must add exactly ten cards');
    faceObserver.disconnect();assert(faceRebuilds===0,'A card SVG was rebuilt during a flight');
+   assert(stockFlights<=4,'Covered stock backs ran duplicate flights');
+   assert(doc.querySelectorAll('.sp-stock .ct-card:not(.ct-covered)').length===4,'Expected four visible stock backs');
   });
+  rows.push({name:'Remaining stock flights',passed:true,stockFlights});
   await until(()=>doc.querySelector('#stock-label').textContent.startsWith('4'));
+  await action('Undo dealt row',()=>doc.querySelector('#undo').click(),()=>{
+   assert(doc.querySelectorAll('.sp-column .ct-card').length===54,'Undo row did not restore tableau');
+   assert(doc.querySelectorAll('.sp-stock .ct-card:not(.ct-covered)').length===5,'Undo row did not restore five visible backs');
+  });
+  await action('Touch drag between columns',()=>{
+   const win=frame.contentWindow,el=card('Two of hearts, column 3, card 6'),felt=doc.querySelector('.sp-felt');
+   const from=el.getBoundingClientRect(),to=card('Three of spades, column 2, card 6').getBoundingClientRect();
+   const pointer=(target,type,rect)=>target.dispatchEvent(new win.PointerEvent(type,{
+    bubbles:true,cancelable:true,pointerId:4,pointerType:'touch',buttons:type==='pointerup'?0:1,
+    clientX:rect.x+rect.width/2,clientY:rect.y+rect.height*.7,
+   }));
+   pointer(el,'pointerdown',from);pointer(felt,'pointermove',to);pointer(felt,'pointerup',to);
+  },()=>assert(card('Two of hearts, column 2, card 7'),'Drag missed its destination'));
   let mutations=0;
   const observer=new frame.contentWindow.MutationObserver(records=>mutations+=records.length);
   observer.observe(doc.querySelector('.shell'),{subtree:true,attributes:true,childList:true,characterData:true});
@@ -118,5 +156,10 @@ document.getElementById('run').onclick=async()=>{
   rows.push({name:'All checks',passed:true});show();
  }catch(error){rows.push({name:'Failure',passed:false,message:error.message});show();}
 };
-frame.addEventListener('load',()=>{report.textContent='Ready. Run animation checks once on a fresh deal.';});
+frame.addEventListener('load',async()=>{
+ report.textContent='Ready. Run animation checks once on a fresh deal.';
+ if(!automation)return;
+ await document.getElementById('run').onclick();
+ await fetch('/__result',{method:'POST',body:JSON.stringify(rows)});
+},{once:true});
 </script></html>
