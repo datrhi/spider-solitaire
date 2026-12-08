@@ -164,6 +164,22 @@ $('hint').onclick = () => { game?.hint(); update(); };
 $('deal').onclick = () => nativeAction('deal-row');
 $('help').onclick = () => $('help-dialog').showModal();
 $('app-info').onclick = $('about').onclick = () => $('about-dialog').showModal();
+const aboutDialog = $('about-dialog');
+let aboutBackdropPressed = false;
+function isAboutBackdrop(event) {
+  if (event.target !== aboutDialog) return false;
+  const { left, right, top, bottom } = aboutDialog.getBoundingClientRect();
+  return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+}
+aboutDialog.addEventListener('pointerdown', event => {
+  aboutBackdropPressed = isAboutBackdrop(event);
+});
+aboutDialog.addEventListener('click', event => {
+  if (aboutBackdropPressed && isAboutBackdrop(event)) aboutDialog.close();
+  aboutBackdropPressed = false;
+});
+aboutDialog.addEventListener('pointercancel', () => { aboutBackdropPressed = false; });
+aboutDialog.addEventListener('close', () => { aboutBackdropPressed = false; });
 $('difficulty').onclick = () => {
   if (!game || !ready || game.table.busy) return;
   const state = game.state();
