@@ -130,6 +130,8 @@ self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Profile downloads must reach the server, never the offline HTML shell.
+  if (url.pathname === '/spider-club.mobileconfig') return;
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);

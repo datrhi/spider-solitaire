@@ -165,6 +165,14 @@ $('deal').onclick = () => nativeAction('deal-row');
 $('help').onclick = () => $('help-dialog').showModal();
 $('app-info').onclick = $('about').onclick = () => $('about-dialog').showModal();
 const aboutDialog = $('about-dialog');
+// iPadOS may use the desktop Macintosh user agent.
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+$('ios-install').hidden = !isIOS;
+if (isIOS && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
+  $('install').hidden = false;
+}
+
 let aboutBackdropPressed = false;
 function isAboutBackdrop(event) {
   if (event.target !== aboutDialog) return false;
@@ -230,7 +238,7 @@ $('share').onclick = async () => {
 };
 $('win-new').onclick = async () => { $('win-dialog').close(); await newGame(); };
 window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; $('install').hidden = false; });
-$('install').onclick = async () => { if (installPrompt) { await installPrompt.prompt(); installPrompt = null; $('install').hidden = true; } };
+$('install').onclick = async () => { if (isIOS) { aboutDialog.showModal(); $('ios-install').scrollIntoView({ block: 'nearest' }); } else if (installPrompt) { await installPrompt.prompt(); installPrompt = null; $('install').hidden = true; } };
 function resumePolling() {
   clearInterval(polling);
   if (!ready || document.hidden) return;

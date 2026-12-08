@@ -127,6 +127,18 @@
     <button type="button" id="download-update" class="primary" hidden>Tải bản cập nhật</button>
     <button type="button" id="about-update" class="primary" hidden>Cập nhật ngay</button>
     <button type="button" id="check-updates" class="secondary" disabled>Kiểm tra cập nhật</button>
+    <section id="ios-install" aria-labelledby="ios-install-title" hidden>
+      <h3 id="ios-install-title">Cài trên iPhone / iPad</h3>
+      <p><strong>Khuyên dùng: cài PWA</strong></p>
+      <ol><li>Mở trang game bằng Safari.</li><li>Chọn Chia sẻ → Thêm vào Màn hình chính.</li><li>Bật “Mở dưới dạng ứng dụng web” nếu có, rồi chọn Thêm.</li></ol>
+      <details><summary>Cách khác: cài bằng profile Web Clip</summary>
+        <p>Profile chỉ thêm biểu tượng game, không cài VPN, chứng chỉ hay quản lý thiết bị. File chưa ký nên iOS có thể hiển thị cảnh báo chưa xác minh.</p>
+        <p><a class="secondary profile-download" href="/spider-club.mobileconfig">Tải profile Web Clip</a></p>
+        <ol><li>Mở trang này bằng Safari và tải profile khi có mạng.</li><li>Cho phép tải, rồi mở Cài đặt → Profile đã tải về → Cài đặt. Cần cài trong 8 phút sau khi tải.</li><li>Mở “Spider Club Clip” trên màn hình chính khi có mạng lần đầu để tải game cho chế độ offline.</li></ol>
+        <p>Có thể cài cả hai cách, nhưng ván đang chơi, cài đặt và bản cập nhật có thể riêng biệt. Cài Web Clip không tự chuyển ván từ PWA.</p>
+        <p>Gỡ profile tại Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị → Spider Club Web Clip → Xóa cấu hình. Hãy hoàn tất ván trước khi gỡ.</p>
+      </details>
+    </section>
   </form></dialog>
   <div id="update-feedback" class="update-feedback" popover="manual" role="status" aria-live="polite" aria-atomic="true" hidden>
     <strong id="update-feedback-title"></strong>
