@@ -232,12 +232,20 @@ test('no hints does not mean no moves: 4–3–2–A can move between same-suit 
   assert.deepEqual(before.columns[2].slice(-5).map(card => rank(card.card) + 1), [5, 4, 3, 2, 1]);
   assert.equal(rank(before.columns[5].at(-1).card) + 1, 5);
   assert.equal(game.canMove(2, 5, 4), true);
-  assert.equal(before.hasMoves, true, 'state must keep the board playable');
+  assert.equal(before.hasMoves, true, 'legal moves remain available');
+  assert.equal(before.isBlocked, true, 'equivalent transfers cannot make progress');
+  const saved = game.replay();
+  assert.deepEqual(game.state(), before, 'cached analysis is stable');
+  assert.deepEqual(game.replay(), saved, 'analysis never writes replay actions');
   assert.equal(game.hasMoves(), true);
   assert.ok(game.move(2, 5, 4));
   assert.deepEqual(game.state().columns[5].slice(-4), before.columns[2].slice(-4));
   assert.ok(game.undo());
   assert.equal(game.state().hasMoves, true);
+  assert.equal(game.state().isBlocked, true);
+  assert.ok(game.undo());
+  assert.equal(game.state().isBlocked, false, 'undo invalidates blocked analysis');
+  assert.equal(game.newGame({ seed: 42, suits: 1 }).isBlocked, false, 'new game clears cached analysis');
   assert.deepEqual((await loadSpiderReplay(game.replay())).state(), game.state());
 });
 
@@ -348,4 +356,26 @@ test('xpc spider: new, move, deal, undo, hint, play and replay through saved sta
     const loaded = await loadReplay(replay);
     assert.deepEqual(loaded.state(), played);
   } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+
+test('blocked search detects the reported board despite legal sideways moves', async () => {
+  const { isSpiderBlocked } = await import('../src/spider-blocked.js');
+  const state = rows => ({ status: 'playing', stock: 0, columns: rows.map(row => row.map(rank => ({ card: rank === null ? null : 38 + rank, faceUp: rank !== null }))) });
+  const board = state([
+    [null, 13], [13], [null, null, null, 3, 2, 7, 1, 5],
+    [null, null, null, 2], [13], [7, 2], [11, 10, 9, 8],
+    [null, 11, 10, 9], [null, 6, 5, 4], [null, null, null, 3, 10, 9, 8],
+  ]);
+  const original = structuredClone(board);
+  assert.equal(isSpiderBlocked(board), true);
+  assert.deepEqual(board, original, 'analysis leaves the live board untouched');
+  assert.equal(isSpiderBlocked(board, { maxStates: 0 }), false, 'unknown is never declared blocked');
+  assert.equal(isSpiderBlocked({ ...board, stock: 10 }), false, 'dealing remains progress');
+  assert.equal(isSpiderBlocked({ ...board, status: 'won' }), false);
+  assert.equal(isSpiderBlocked(state([[null, 5], [6]])), false, 'can expose a hidden card');
+  assert.equal(isSpiderBlocked(state([[5], [6]])), false, 'can free a column');
+  assert.equal(isSpiderBlocked(state([[7, 2], [3]])), false, 'can break a bad join');
+  assert.equal(isSpiderBlocked(state([[13, 12, 11, 10, 9, 8, 7], [6, 5, 4, 3, 2, 1]])), false, 'can complete a run');
+  assert.equal(isSpiderBlocked(state([[5, 4], [5]])), true, 'only equivalent parents remain');
 });

@@ -1,3 +1,5 @@
+import { isSpiderBlocked } from './spider-blocked.js';
+
 /**
  * Browser and Node adapter for our Spider Solitaire WASM core.
  *
@@ -52,6 +54,7 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
   let actions = [];
   let hintCursor = 0;
   let hintMoves = -1;
+  let blockedAt = -1, blocked = false;
   core.sp_new(seed >>> 0, suits);
 
   function hintAt(index) {
@@ -89,6 +92,7 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
       core.sp_new(nextSeed >>> 0, nextSuits);
       actions = [];
       hintMoves = -1;
+      blockedAt = -1;
       return api.state();
     },
 
@@ -116,6 +120,12 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
         canUndo: core.sp_can_undo() === 1,
         hasMoves: hasLegalMoves(),
       };
+      if (blockedAt !== state.moves) {
+        blocked = state.status !== 'won' && (!state.hasMoves
+          || (core.sp_hints() === 0 && isSpiderBlocked(state)));
+        blockedAt = state.moves;
+      }
+      state.isBlocked = blocked;
       if (reveal) {
         state.stockCards = Array.from({ length: stock }, (_, index) => {
           const uid = core.sp_stock_card(index);
