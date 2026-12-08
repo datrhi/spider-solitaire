@@ -42,6 +42,8 @@ Workflow `.github/workflows/ci.yml` dùng Node.js 24 và có hai job:
 
 Mỗi job giới hạn 10 phút. PR mới tự hủy lượt kiểm tra cũ cùng nhánh. Một lượt production đang chạy được hoàn tất trước khi nhận push tiếp theo. Token triển khai chỉ được truyền vào bước deploy; PR không chạy job deploy.
 
+Phiên bản trên màn hình tải và trong mục **Thông tin ứng dụng** lấy từ `package.json`. GitHub Actions tự thêm số lượt chạy và lần chạy lại, ví dụ `v0.1.0+build.42.1`. Mỗi lượt CI cho PR và mỗi lượt CI triển khai production có mã build riêng. Cùng một lượt CI dùng cùng phiên bản ở bước kiểm tra và bước deploy. Build ngoài GitHub Actions hiện phiên bản gốc.
+
 Cần cấu hình **repository secret** `CLOUDFLARE_API_TOKEN` tại Settings → Secrets and variables → Actions của repo trước khi triển khai. Có thể tạo token giới hạn cho Worker này tại Cloudflare → `spider-club` → Settings → Builds → API token for external CI/CD → Create token. Lưu token vào GitHub Secrets; không đưa giá trị vào mã nguồn hoặc chat. Account ID đã được đặt trong cấu hình workflow và `wrangler.jsonc`.
 
 Job deploy dùng Wrangler `4.171.0`: `versions upload` chạy `build.command` để tạo `dist/` và tải phiên bản mới; workflow lấy đúng version ID từ output ND-JSON, rồi `versions deploy <version-id>@100% --yes` chuyển toàn bộ traffic sang phiên bản đó. Các lệnh này giữ kết nối tên miền https://spider.hieuintech.com/ đang có, nên token chỉ cần **Individual Workers Editor** cho `spider-club`, không cần quyền sửa zone hoặc tên miền. Không cần `npm install` cho bước test/build của game. Secret chưa có thì bước deploy dừng với thông báo cấu hình cần bổ sung.

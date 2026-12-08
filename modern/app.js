@@ -126,7 +126,8 @@ $('new-game').onclick = newGame;
 $('undo').onclick = () => { game?.undo(); update(); };
 $('hint').onclick = () => { game?.hint(); update(); };
 $('deal').onclick = () => nativeAction('deal-row');
-$('help').onclick = $('about').onclick = () => $('help-dialog').showModal();
+$('help').onclick = () => $('help-dialog').showModal();
+$('app-info').onclick = $('about').onclick = () => $('about-dialog').showModal();
 $('difficulty').onclick = () => {
   if (!game || !ready || game.table.busy) return;
   const state = game.state();
