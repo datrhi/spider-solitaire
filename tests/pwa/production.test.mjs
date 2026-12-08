@@ -115,7 +115,7 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     assert.equal(await page.locator('#moves').textContent(), '1');
     await page.locator('#undo').click();
     await page.waitForFunction(() => document.querySelector('#moves').textContent === '2');
-    await page.locator('#new-game').click(); await page.locator('#confirm-dialog [value="confirm"]').click();
+    await page.locator('#new-game').click(); await page.locator('#home-new-game').click(); await page.locator('#confirm-dialog [value="confirm"]').click();
     await page.waitForFunction(() => document.querySelector('#moves').textContent === '0');
     assert.notEqual((await saved(page)).replay.seed, beforeSave.replay.seed);
     await context.setOffline(false);
@@ -202,7 +202,7 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     await peer.locator('#app-info').click();
     assert.equal(await peer.locator('#automatic-updates').isChecked(), false);
     await peer.locator('#about-dialog .close').click();
-    await peer.locator('#new-game').click(); await peer.locator('#confirm-dialog [value="confirm"]').click();
+    await peer.locator('#new-game').click(); await peer.locator('#home-new-game').click(); await peer.locator('#confirm-dialog [value="confirm"]').click();
     await peer.waitForFunction(() => document.querySelector('#moves').textContent === '0');
     assert.equal(await running(peer), builds.C.build);
     assert.equal(await peer.locator('#update-feedback').isVisible(), false);
@@ -211,7 +211,7 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     await peer.locator('#about-dialog .close').click();
     assert.equal(await running(peer), builds.C.build);
     // Changing the preference does not apply mid-game; the next boundary does.
-    await peer.locator('#new-game').click();
+    await peer.locator('#new-game').click(); await peer.locator('#home-new-game').click();
     await peer.locator('#update-feedback').waitFor({ state: 'visible' });
     assert.match(await peer.locator('#update-feedback-title').textContent(), /tự động/);
     assert.equal(await peer.locator('#update-progress').isVisible(), true);

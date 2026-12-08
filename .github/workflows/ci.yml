@@ -56,6 +56,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Test offline and update lifecycle with production builds
         run: npm run test:pwa
+      - name: Test home navigation, saved games and offline court cards
+        run: npm run test:home
 
   deploy:
     name: Deploy to Cloudflare
