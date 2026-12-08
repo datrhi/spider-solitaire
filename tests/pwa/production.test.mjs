@@ -107,7 +107,7 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
   });
   let beforeSave;
   await scenario('offline cold launch restores an unfinished game and can deal, undo and start a new game', async () => {
-    await page.locator('#deal').click();
+    await page.locator('.sp-stock .ct-card:not(.ct-covered)').last().click();
     await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
     beforeSave = await saved(page);
     await context.setOffline(true); await page.reload(); await opened(page);
@@ -140,7 +140,7 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     await check(page);
     assert.equal(await page.locator('#app-info-badge').isVisible(), true);
     assert.equal(await running(page), builds.A.build);
-    await page.locator('#deal').click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
+    await page.locator('.sp-stock .ct-card:not(.ct-covered)').last().click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
     beforeSave = await saved(page);
   });
   const peer = await context.newPage();
@@ -272,7 +272,7 @@ test('reopening with a downloaded update applies it without discarding the saved
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   try {
     const page = await context.newPage(); await ready(page, `${origin}/?deal=93&suits=1`);
-    await page.locator('#deal').click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
+    await page.locator('.sp-stock .ct-card:not(.ct-covered)').last().click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
     const previous = await saved(page);
     deployment = 'B'; await check(page); await waiting(page);
     await page.reload();
@@ -290,7 +290,7 @@ test('manual downloads require an explicit action, report verified progress and 
   const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
   try {
     const page = await context.newPage(); await ready(page);
-    await page.locator('#deal').click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
+    await page.locator('.sp-stock .ct-card:not(.ct-covered)').last().click(); await page.waitForFunction(() => document.querySelector('#moves').textContent === '1');
     const previous = await saved(page);
     await page.locator('#app-info').click();
     await page.locator('#automatic-downloads').uncheck();
@@ -394,4 +394,62 @@ test('iOS Web Clip has its own install guide, matching icon and Safari handoff',
       }
     } finally { await context.close(); }
   }
+});
+
+
+test('reference table fits phones and landscape; all ranks including 10 share a baseline and size', async () => {
+  deployment = 'A';
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    for (const [width, height] of [[320,568], [390,844], [430,932], [844,390], [1440,900]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(origin); await opened(page);
+      const bounds = await page.evaluate(() => {
+        const felt = document.querySelector('.sp-felt').getBoundingClientRect();
+        const stock = document.querySelector('.sp-stock').getBoundingClientRect();
+        const tableau = document.querySelector('.sp-tableau').getBoundingClientRect();
+        const cards = [...document.querySelectorAll('.ct-card:not(.ct-covered)')].map(el => el.getBoundingClientRect());
+        return {
+          fits: document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight,
+          stockAbove: stock.bottom <= tableau.top,
+          outside: cards.filter(r => r.left < felt.left - 1 || r.right > felt.right + 1 || r.bottom > felt.bottom + 1).length,
+        };
+      });
+      assert.equal(bounds.fits, true, `${width}x${height}: page fits`);
+      assert.equal(bounds.stockAbove, true, 'stock stays above the tableau');
+      assert.equal(bounds.outside, 0, `${width}x${height}: cards stay on the table`);
+      const ranks = await page.evaluate(async () => {
+        const build = document.querySelector('meta[name="spider-build"]').content;
+        const { cardArt } = await import(`/builds/${build}/art.js`);
+        const gallery = document.createElement('div');
+        gallery.style.cssText = 'position:fixed;top:0;left:0;display:flex;visibility:hidden';
+        for (let rank = 0; rank < 13; rank++) {
+          const card = document.createElement('div'); card.style.width = '70px';
+          card.innerHTML = cardArt(rank + 39); gallery.append(card);
+        }
+        document.body.append(gallery);
+        const result = [...gallery.querySelectorAll('.card-rank')].map(el => {
+          const box = el.getBBox();
+          return { rank: el.textContent, size: getComputedStyle(el).fontSize, x: el.getAttribute('x'), y: el.getAttribute('y'), right: box.x + box.width };
+        });
+        gallery.remove(); return result;
+      });
+      for (const rank of ranks) {
+        assert.equal(rank.size, ranks[0].size, `${rank.rank}: same type size`);
+        assert.equal(rank.x, ranks[0].x, `${rank.rank}: same left edge`);
+        assert.equal(rank.y, ranks[0].y, `${rank.rank}: same baseline`);
+        assert(rank.right < 47, `${rank.rank}: no overlap with the small suit`);
+      }
+    }
+    await page.locator('#table-settings').click();
+    assert.equal(await page.locator('#settings-dialog').isVisible(), true);
+    await page.locator('#settings-dialog .close').click();
+    await page.locator('#app-info').click();
+    await page.locator('#help').click();
+    assert.equal(await page.locator('#help-dialog').isVisible(), true);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
 });

@@ -188,6 +188,7 @@ aboutDialog.addEventListener('click', event => {
 });
 aboutDialog.addEventListener('pointercancel', () => { aboutBackdropPressed = false; });
 aboutDialog.addEventListener('close', () => { aboutBackdropPressed = false; });
+$('table-settings').onclick = () => $('difficulty').click();
 $('difficulty').onclick = () => {
   if (!game || !ready || game.table.busy) return;
   const state = game.state();
@@ -307,7 +308,7 @@ try {
   openingDeal = validResumeSeed
     ? {seed: saved.replay.seed, suits: saved.replay.suits, level: saved.level}
     : {seed: sharedSeed, suits: sharedSuits, level: sharedLevel};
-  game = await mountSpider($('game'), {chrome:true, cardArt, backArt, sound:playSound, autoMoveOnTap:true, chooseDeal,
+  game = await mountSpider($('game'), {chrome:true, cardArt, backArt, stockSpread: 0.035, sound:playSound, autoMoveOnTap:true, chooseDeal,
     initialDeal: validResumeSeed ? saved.replay.seed : null,
     deferOpening: true,
     motionDriver: document.documentElement.dataset.motionDriver,

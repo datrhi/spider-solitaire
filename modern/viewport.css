@@ -1,132 +1,114 @@
-/* The page stays inside the visible viewport; only open dialogs can scroll. */
-html {
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
+/* The reference table fills the screen, including the safe areas in standalone
+   mode. The felt is a static tile: no live noise filters or extra card layers. */
+:root {
+  --ink: #173c23;
+  --muted: #627d64;
+  --green: #176a2b;
+  --paper: #f5f6ee;
+  --line: #d8dfcf;
 }
+html { height: 100%; overflow: hidden; overscroll-behavior: none; background: #206f30; }
 body.app {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
   overscroll-behavior: none;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right)
-    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  color: #fff;
+  background: linear-gradient(#256d35 0%, #228e26 23%, transparent 55%), url('./felt.svg') repeat, #16a51a;
+  font-family: Arial, Helvetica, sans-serif;
 }
-.shell {
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding-block: 8px;
+.shell { width: min(100%, 1100px); height: 100%; min-height: 0; margin: auto; display: flex; flex-direction: column; padding: 6px 8px 8px; }
+.header { position: relative; flex: none; height: 50px; padding: 0 3px; border: 0; gap: 4px; }
+.header-score { position: absolute; left: 50%; translate: -50% 0; pointer-events: none; }
+.header-score strong { font-size: 30px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; text-shadow: 0 2px 2px #103e3266; }
+.header-actions { gap: 3px; margin-left: auto; }
+.icon-button { width: 36px; height: 40px; padding: 6px; color: #fff; border: 0; border-radius: 8px; background: transparent; }
+.icon-button svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.icon-button:hover { background: #ffffff12; }
+.back-button { opacity: 1; }
+.install-button { color: white; border-color: #ffffff66; }
+.update-badge { border-color: #256d35; }
+.stats { flex: none; display: grid; grid-template-columns: 1.55fr 1fr .85fr 1fr; align-items: start; gap: 6px; margin: 0; padding: 6px 7px 2px; border: 0; border-radius: 0; background: none; }
+.stats > div { min-width: 0; padding: 0; }
+.stats > div + div::before { display: none; }
+.stats > div > span { font-size: 12px; letter-spacing: 0; line-height: 1.3; font-weight: 400; color: #d5e6cf; text-transform: none; }
+.stats strong { margin: 3px 0 0; color: #fff; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: 0; text-shadow: 0 1px 2px #153b3a55; }
+.stats strong small { color: #e0eddf; font-size: 14px; }
+.difficulty { display: flex; align-items: center; gap: 4px; max-width: 100%; margin-top: 3px; padding: 0; border: 0; border-radius: 0; color: #fff; background: none; font-size: 13px; font-weight: 700; white-space: normal; line-height: 1.3; text-align: left; min-height: 25px; }
+.difficulty-suits { font-size: 18px; flex: none; }
+#difficulty-label { text-wrap: balance; }
+.progress-dots { display: flex; position: static; gap: 3px; margin-top: 5px; }
+.progress-dots i { width: 4px; height: 4px; background: #10482166; }
+.progress-dots i.done { background: #e2f6a5; }
+.board-wrap { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; background: none; border-radius: 0; box-shadow: none; overflow: hidden; }
+/* Quiet metadata stays accessible to assistive tech. Board messages appear in
+   the live notice below the table, and sharing is available in App information. */
+.board-topline, .board-bottomline, .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr-only:focus-visible { position: fixed; clip-path: none; bottom: 12px; right: 12px; width: auto; height: auto; padding: 12px; z-index: 5000; background: #176a2b; color: white; }
+#game { flex: 1 1 0; min-height: 0; display: flex; }
+.app .spider-root { --sp-gap: 3px; --sp-pad: 1px; --sp-chrome: 0px; --sp-run-step: calc(var(--sp-card-w) * .36); flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; font-family: Arial, Helvetica, sans-serif; }
+.app .sp-window { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.app .sp-felt { --ct-radius: 3px; --ct-shadow: 0 1px 1px #002b2633; --ct-accent: #ffe28a; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; padding: 6px var(--sp-pad) 0; background: none; border: 0; }
+.app .sp-felt::before { display: none; }
+.app .sp-tableau { flex: 1 1 0; min-height: 0; height: auto; grid-template-columns: repeat(10, var(--sp-card-w)); justify-content: space-between; }
+/* The stock sits above the rightmost columns, as in the reference. Completed
+   runs share the same row on the left, so no lower row steals table height. */
+.app .sp-bottom { order: -1; flex: 0 0 var(--sp-card-h); height: var(--sp-card-h); margin: 0 0 8px; align-items: flex-start; }
+.app .sp-stock { margin-right: calc(var(--sp-card-w) * .3); }
+.app .sp-slot, .app .sp-done-slot, .app .sp-stock .sp-slot { background: transparent; border: 1px solid #ffffff18; border-radius: 3px; box-shadow: none; }
+.app .sp-done-slot { opacity: 0; }
+.app .sp-stock .ct-card:hover .ct-face { translate: none; }
+.app .sp-card.sp-blocked .ct-face::after { background: #18132240; }
+.notice { flex: none; min-height: 20px; height: 20px; padding: 2px 8px; overflow: hidden; font-size: 10px; line-height: 1.5; color: #dcf0d6; }
+.toolbar { position: static; flex: none; display: flex; justify-content: center; min-height: 96px; margin: 0; padding: 8px 0 4px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.tools { display: flex; flex: 0 1 350px; justify-content: space-around; align-items: center; gap: 20px; }
+.tools button { flex: none; display: flex; flex-direction: column; justify-content: center; gap: 7px; min-width: 84px; min-height: 80px; padding: 0; color: #fff; background: none; border: 0; font-size: 14px; font-weight: 600; }
+.tools button:hover:not(:disabled) { background: none; }
+.tools button > .tool-disc { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #056111a6; }
+.tools button:hover:not(:disabled) .tool-disc { background: #075b16; }
+.tool-disc svg { width: 35px; height: 35px; stroke: currentColor; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+.tools button > .tool-label { font-size: 14px; line-height: 1.1; }
+.tools button:disabled { opacity: .45; }
+.app-utilities { display: flex; gap: 7px; flex-wrap: wrap; margin: 20px 0; }
+.app-utilities button { padding: 8px 10px; }
+#sound[aria-pressed=true] { background: var(--green); color: white; }
+dialog { max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; font-family: Arial, Helvetica, sans-serif; }
+.loading { color: white; }
+@media (min-width: 650px) and (min-height: 601px) {
+  .shell { padding-inline: 24px; }
+  .header { height: 58px; }
+  .stats { padding-top: 8px; padding-bottom: 4px; }
+  .stats strong { font-size: 25px; }
+  .difficulty { font-size: 16px; }
+  .app .spider-root { --sp-gap: 6px; }
+  .toolbar { min-height: 108px; }
 }
-.header {
-  flex: none;
-  height: clamp(40px, 7dvh, 70px);
-}
-.game-heading {
-  flex: none;
-  padding-block: clamp(8px, 1.6dvh, 18px);
-}
-.stats { flex: none; }
-.stats > div { padding-block: clamp(7px, 1.3dvh, 13px); }
-.board-wrap {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.board-topline, .board-bottomline {
-  flex: none;
-  padding-block: 6px;
-}
-#game {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-}
-.app .spider-root, .app .sp-window {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.app .sp-felt {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding-block: 6px;
-  touch-action: none;
-}
-.app .sp-tableau {
-  flex: 1 1 0;
-  min-height: 0;
-  height: auto;
-  grid-template-columns: repeat(10, var(--sp-card-w));
-  justify-content: space-between;
-}
-.app .sp-bottom {
-  flex: 0 0 var(--sp-card-h);
-  height: var(--sp-card-h);
-  margin-top: 8px;
-}
-.notice {
-  flex: none;
-  height: 28px;
-  min-height: 0;
-  padding: 3px 8px;
-  overflow: hidden;
-  font-size: 9px;
-  line-height: 1.3;
-}
-.toolbar {
-  position: static;
-  flex: none;
-  min-height: 50px;
-  padding: 5px 8px;
-}
-footer { flex: none; padding-block: 8px; }
-dialog {
-  max-height: 85vh;
-  max-height: 85dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  touch-action: pan-y;
-}
-@media (max-width: 800px) {
-  .shell { padding-block: 6px; }
-  footer { display: none; }
-}
-@media (max-width: 520px) {
-  .header { height: 44px; }
-  .game-heading { padding-block: 10px; }
-  h1 { font-size: 28px; margin-top: 5px; }
-  .stats > div { padding-block: 8px; }
-  .stats strong { margin-top: 4px; }
-  .tools button { min-height: 44px; }
-  .new-game { min-height: 44px; padding-block: 9px; }
+@media (max-width: 360px) {
+  .shell { padding-inline: 5px; }
+  .stats { gap: 4px; padding-inline: 2px; }
+  .stats > div > span { font-size: 10px; }
+  .stats strong { font-size: 18px; }
+  .difficulty { font-size: 11px; }
+  .icon-button { width: 30px; padding-inline: 3px; }
+  .app .spider-root { --sp-gap: 2px; }
 }
 @media (max-height: 600px) {
-  .shell { padding-block: 4px; }
-  .header { height: 36px; }
-  .header-note, .game-heading .eyebrow, footer { display: none; }
-  .brand { font-size: 21px; }
-  .brand-mark { font-size: 28px; }
-  .game-heading { padding-block: 5px; }
-  h1 { margin: 0; font-size: 24px; }
-  .difficulty { padding-block: 5px; }
-  .stats > div { padding-block: 5px; }
-  .stats strong { font-size: 20px; margin-top: 2px; }
+  .shell { padding-block: 2px; }
+  .header { height: 35px; }
+  .header-score strong { font-size: 24px; }
+  .stats { padding-block: 2px; }
+  .stats > div > span { font-size: 10px; }
+  .stats strong { margin-top: 0; font-size: 18px; }
+  .difficulty { margin-top: 0; min-height: 22px; font-size: 12px; }
   .progress-dots { display: none; }
-  .notice { height: 24px; font-size: 8px; }
-  .tools kbd { display: none; }
-  .toolbar { min-height: 44px; padding-block: 3px; }
-  .tools button, .new-game { min-height: 36px; padding-block: 5px; }
-}
-@media (max-height: 420px) {
-  .header { height: 32px; }
-  .game-heading > div { display: none; }
-  .game-heading { justify-content: flex-end; padding-block: 3px; }
-  .difficulty { padding-block: 3px; }
-  .board-topline, .board-bottomline { padding-block: 4px; font-size: 7px; }
+  .app .spider-root { --sp-gap: 4px; }
+  .app .sp-bottom { margin-bottom: 5px; }
+  .notice { height: 16px; min-height: 16px; font-size: 9px; }
+  .toolbar { min-height: 55px; padding-block: 2px; }
+  .tools { flex-basis: 260px; }
+  .tools button { min-height: 50px; flex-direction: row; gap: 9px; }
+  .tools button > .tool-disc { width: 42px; height: 42px; }
+  .tool-disc svg { width: 26px; height: 26px; }
+  .tools button > .tool-label { font-size: 12px; }
 }
