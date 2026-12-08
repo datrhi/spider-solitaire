@@ -73,6 +73,10 @@ Mở bằng `?deal=42&suits=1` để chia cùng một bàn bài. Link chia sẻ 
 
 PWA cache giao diện, JS và WASM để chơi offline sau khi đã mở thành công. Cài đặt PWA tùy trình duyệt; iOS dùng Share → Add to Home Screen.
 
+Android/Chrome hiển thị splash hệ thống trước khi HTML chạy. Manifest dùng `launch-icon-192.png` và `launch-icon-512.png` có khoảng đệm, cùng nền giấy với splash trong web. Logo web đặt giữa màn hình; CSS bàn bài tải song song, chỉ khởi tạo bàn sau khi các stylesheet sẵn sàng. Kích thước/vị trí splash hệ thống vẫn tùy thiết bị; web không thể thay nó bằng animation. Icon Apple và favicon dùng artwork riêng, không bị thu nhỏ theo khoảng đệm Android.
+
+Sau khi sửa thiết kế, chạy `node scripts/build-launch-icons.mjs` và `node scripts/build-splash.mjs` với Playwright/Chromium đã cài để tạo lại icon Android và ảnh khởi động iOS. Các PNG được commit nên CI build không cần trình duyệt. Android có thể tiếp tục dùng icon cũ cho đến khi Chrome cập nhật WebAPK; tải lại trang hoặc cập nhật service worker không tự thay splash hệ thống. Xem https://web.dev/articles/manifest-updates.
+
 ## Độ khó bàn chia
 
 - Số chất và mức bàn chia là hai lựa chọn độc lập: 1/2/4 chất × Dễ/Vừa/Khó/Địa ngục. Bấm nút số chất trên bàn, chọn hai mục rồi **Chia bàn mới**. Hủy ở bước xác nhận sẽ giữ nguyên ván hiện tại.
