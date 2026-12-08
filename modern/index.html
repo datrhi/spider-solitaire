@@ -28,6 +28,7 @@
     .sp-startup-stock .sp-stock .ct-card{visibility:hidden}
     @keyframes splash-orbit{from{transform:rotate(0deg) translateX(98px) rotate(0deg)}to{transform:rotate(360deg) translateX(98px) rotate(-360deg)}}
     #splash-status{font:12px/1.5 system-ui,sans-serif;color:#79857a;margin:0}
+    .splash-version{position:absolute;inset-inline:0;bottom:calc(12px + env(safe-area-inset-bottom, 0px));margin:0;font:12px/1.5 system-ui,sans-serif;color:#59685b;font-variant-numeric:tabular-nums;pointer-events:none}
     #splash-retry{margin-top:18px;padding:10px 22px;border:1px solid #c6d0b9;border-radius:8px;background:transparent;color:#203c32;font:13px system-ui}
     #splash [hidden]{display:none}
     @media(prefers-reduced-motion:reduce){.splash-orbit-card{animation:none}}
@@ -68,19 +69,20 @@
 
       <button id="splash-retry" type="button" hidden>Thử lại</button>
     </div>
+    <p class="splash-version"><!-- app-version --></p>
   </div>
   <main class="shell" inert>
     <header class="header">
       <a class="brand" href="/" aria-label="Spider Club"><span class="brand-mark">♠</span><span>spider<span class="club">club.</span></span></a>
       <div class="header-note">MỘT CHÚT TẬP TRUNG. MỘT VÁN THẬT HAY.</div>
-      <div class="header-actions"><button id="sound" class="icon-button" aria-label="Bật âm thanh" aria-pressed="false" title="Âm thanh">♪</button><button id="help" class="icon-button" aria-label="Cách chơi" title="Cách chơi">?</button><button id="install" class="install-button" hidden>Cài ứng dụng ↗</button></div>
+      <div class="header-actions"><button id="sound" class="icon-button" aria-label="Bật âm thanh" aria-pressed="false" title="Âm thanh">♪</button><button id="help" class="icon-button" aria-label="Cách chơi" title="Cách chơi">?</button><button id="app-info" class="icon-button" aria-label="Thông tin ứng dụng" aria-haspopup="dialog" title="Thông tin ứng dụng">ℹ</button><button id="install" class="install-button" hidden>Cài ứng dụng ↗</button></div>
     </header>
     <section class="game-heading" aria-label="Thông tin ván bài"><div><div class="eyebrow">THẢ LỎNG VÀ CHỌN NƯỚC ĐI CỦA BẠN</div><h1>Một ván nữa.</h1></div><button id="difficulty" class="difficulty" aria-haspopup="dialog"><span class="difficulty-suits">♠</span><span id="difficulty-label">1 chất · Vừa</span><svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></section>
     <section class="stats" aria-label="Thống kê ván bài"><div><span>THỜI GIAN</span><strong id="time">00:00</strong></div><div><span>SỐ NƯỚC</span><strong id="moves">0</strong></div><div><span>ĐIỂM</span><strong id="score">500</strong></div><div class="progress-stat"><span>HOÀN THÀNH</span><strong><span id="completed">0</span><small> / 8</small></strong><div id="progress" class="progress-dots" aria-hidden="true"></div></div></section>
     <section class="board-wrap" aria-label="Bàn Spider Solitaire"><div class="board-topline"><span><i></i><span id="deal-label">Đang chia bài…</span></span><button id="share" class="board-link">Chia sẻ ván ↗</button></div><div id="game"><p class="loading" role="status">Đang xếp bài lên bàn…</p></div><div class="board-bottomline"><span id="stock-label">5 lượt chia còn lại</span><span id="save-status">Lưu ván trên thiết bị</span></div></section>
     <div id="notice" class="notice" role="status" aria-live="polite">Chạm một lá để tự ghép. Kéo thả để chọn cột theo ý bạn.</div>
     <nav class="toolbar" aria-label="Điều khiển ván bài"><div class="tools"><button id="undo" disabled><span>↶</span>Hoàn tác<kbd>⌘ Z</kbd></button><button id="hint" disabled><span>✧</span>Gợi ý<kbd>H</kbd></button><button id="deal" disabled><span>▤</span>Chia bài<kbd>D</kbd></button></div><button id="new-game" class="new-game" disabled><span>↻</span>Ván mới</button></nav>
-    <footer><span>CHƠI THEO NHỊP CỦA BẠN.</span><button id="about" class="footer-link">Luật chơi từ Stillplay · MIT ↗</button></footer>
+    <footer><span>CHƠI THEO NHỊP CỦA BẠN.</span><button id="about" class="footer-link" aria-haspopup="dialog">Thông tin ứng dụng</button></footer>
   </main>
   <dialog id="settings-dialog"><form method="dialog">
     <div class="dialog-top"><span class="eyebrow">CHỌN THỬ THÁCH</span><button class="close" aria-label="Đóng">×</button></div>
@@ -103,6 +105,14 @@
   </form></dialog>
   <dialog id="confirm-dialog"><form method="dialog"><div class="dialog-top"><span class="eyebrow">MỘT KHỞI ĐẦU MỚI</span><button class="close" value="cancel" aria-label="Đóng">×</button></div><h2>Chia một ván mới?</h2><p>Ván đang chơi sẽ được thay bằng một bàn bài mới.</p><div class="dialog-actions"><button value="cancel" class="secondary">Chơi tiếp</button><button value="confirm" class="primary">Chia ván mới</button></div></form></dialog>
   <dialog id="help-dialog"><form method="dialog"><div class="dialog-top"><span class="eyebrow">SPIDER CLUB</span><button class="close" aria-label="Đóng">×</button></div><h2>Một bàn bài. Tám dãy hoàn chỉnh.</h2><p>Ghép từng chất từ <strong>K → Q → J → 10 → … → 2 → A</strong>. Hoàn thành đủ 8 dãy để thắng.</p><ul><li>Đặt một lá lên lá lớn hơn đúng một bậc, bất kể chất.</li><li>Chỉ các cụm giảm dần liên tiếp cùng chất được kéo cùng nhau.</li><li>Cột trống nhận bất kỳ lá hoặc cụm hợp lệ nào.</li><li>Cả 10 cột phải có bài trước khi chia thêm một hàng.</li></ul><p>Chạm một lần để tự ghép vào cột hợp lệ đầu tiên từ trái sang phải. Không có chỗ ghép thì lá bài rung nhẹ; kéo thả để chọn cột khác hoặc chuyển sang cột trống. <strong>H</strong> xem gợi ý, <strong>D</strong> chia bài, <strong>Ctrl/⌘ + Z</strong> hoàn tác.</p><p>Chọn riêng số chất và độ khó bàn chia. Dễ, Vừa, Khó và Địa ngục dùng các bàn đã được kiểm chứng có lời giải; mỗi mức được xếp trong cùng số chất. Ván cũ hoặc link bàn tự chọn được ghi là Tự do.</p><p class="credit">Bộ luật C/WASM và kéo thả từ <a href="https://github.com/btahir/stillplay" target="_blank" rel="noreferrer">btahir/stillplay</a>, giấy phép MIT. Giao diện Spider Club được làm riêng. Ván bài được lưu trong trình duyệt trên thiết bị này.</p></form></dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title"><form method="dialog">
+    <div class="dialog-top"><span class="eyebrow">THÔNG TIN ỨNG DỤNG</span><button class="close" aria-label="Đóng">×</button></div>
+    <h2 id="about-title">Spider Club</h2>
+    <dl class="app-details">
+      <div><dt>Phiên bản</dt><dd><!-- app-version --></dd></div>
+      <div><dt>Người tạo</dt><dd>Hiếu Đặng</dd></div>
+    </dl>
+  </form></dialog>
   <dialog id="win-dialog"><form method="dialog"><div class="win-suit">♠</div><span class="eyebrow">TÁM DÃY. MỘT VÁN THẬT HAY.</span><h2>Bạn đã thắng!</h2><p id="win-summary"></p><button id="win-new" type="button" class="primary">Thêm một ván nữa ↗</button><button class="secondary">Ngắm lại bàn bài</button></form></dialog>
   <script type="module" src="/boot.js"></script>
 </body>

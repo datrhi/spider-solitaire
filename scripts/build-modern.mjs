@@ -19,6 +19,10 @@ if(dailyStart<0)throw new Error('The upstream daily helper changed; review this 
 await writeFile(join(dist,'src/shared.js'),shared.slice(dailyStart));
 await cp(join(root,'cores/spider.wasm'),join(dist,'cores/spider.wasm'));
 await cp(join(root,'modern'),dist,{recursive:true});
+const {version: appVersion}=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
+const indexPath=join(dist,'index.html');
+const indexHtml=await readFile(indexPath,'utf8');
+await writeFile(indexPath,indexHtml.replaceAll('<!-- app-version -->',`v${appVersion}`));
 await cp(join(root,'LICENSE'),join(dist,'LICENSE.txt'));
 // Keep attribution with every deploy, including direct uploads without source.
 await writeFile(join(dist,'credits.txt'),'Spider Club modern interface. Rules, interaction and base game UI from btahir/stillplay (MIT).\nhttps://github.com/btahir/stillplay\nSee LICENSE.txt.\n');
