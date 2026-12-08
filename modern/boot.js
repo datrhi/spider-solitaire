@@ -1,3 +1,9 @@
+// WebKit gesture events are a fallback for iOS standalone mode. Keep normal
+// single-finger pointer events (card dragging) and dialog scrolling untouched.
+for (const type of ['gesturestart', 'gesturechange']) {
+  document.addEventListener(type, event => event.preventDefault(), { passive: false });
+}
+
 const splash = document.getElementById('splash');
 const shell = document.querySelector('.shell');
 const retry = document.getElementById('splash-retry');
