@@ -172,7 +172,7 @@ const SHORTCUTS = [
   ['Ctrl / ⌘ + Z', 'Undo'], ['Arrow keys · Enter', 'Pick up and put down'], ['F2', 'New game'], ['F1', 'How to play'],
 ];
 
-export async function mountSpider(container, { daily = false, chrome = false, onWin = () => {}, onStart = () => {}, onLose = () => {}, sound = () => {}, cardArt = null, backArt = null, autoMoveOnTap = false, motionDriver = 'auto', chooseDeal = randomDeal, initialDeal = null, deferOpening = false } = {}) {
+export async function mountSpider(container, { daily = false, chrome = false, onWin = () => {}, onStart = () => {}, onLose = () => {}, sound = () => {}, cardArt = null, backArt = null, stockSpread = 0.2, autoMoveOnTap = false, motionDriver = 'auto', chooseDeal = randomDeal, initialDeal = null, deferOpening = false } = {}) {
   injectStyles();
   const params = new URLSearchParams(location.search);
   const settings = loadSettings();
@@ -240,7 +240,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
   // The stock: one back per deal left, stepping left from the corner. The next deal is on top, at the right.
   function stockLayout(count, width) {
     const groups = Math.ceil(count / 10);
-    const step = width * 0.2;
+    const step = width * stockSpread;
     return Array.from({ length: count }, (_, index) => ({ x: -(groups - 1 - Math.floor(index / 10)) * step, y: 0 }));
   }
 
