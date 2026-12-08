@@ -557,12 +557,12 @@ export async function mountSpider(container, { daily = false, chrome = false, on
   }
   function settle(state = engine.state()) {
     if (state.status === 'won') { celebrate(); return; }
-    if (!state.hasMoves) showStuck(state);
+    if (state.isBlocked) showStuck(state);
   }
   function showStuck(state) {
-    stuckEl.innerHTML = `<strong>No legal moves left.</strong><p>${state.canDeal ? 'Deal a new row, undo a few steps, or start again.' : 'Undo a few steps to try another way, or start a new game.'}</p><div class="sp-panel-actions">${state.canDeal ? '<button type="button" class="sp-classic-button sp-default-button" data-action="deal-row">Deal a row</button>' : ''}<button type="button" class="sp-classic-button${state.canDeal ? '' : ' sp-default-button'}" data-action="undo"${state.canUndo ? '' : ' disabled'}>Undo</button><button type="button" class="sp-classic-button" data-action="new">New game</button><button type="button" class="sp-text-button" data-action="dismiss">Keep looking</button></div>`;
+    stuckEl.innerHTML = `<strong>Ván bài đã bế tắc.</strong><p>${state.canDeal ? 'Deal a new row, undo a few steps, or start again.' : 'Hoàn tác để thử hướng khác hoặc bắt đầu ván mới.'}</p><div class="sp-panel-actions">${state.canDeal ? '<button type="button" class="sp-classic-button sp-default-button" data-action="deal-row">Deal a row</button>' : ''}<button type="button" class="sp-classic-button${state.canDeal ? '' : ' sp-default-button'}" data-action="undo"${state.canUndo ? '' : ' disabled'}>Hoàn tác</button><button type="button" class="sp-classic-button" data-action="new">Ván mới</button><button type="button" class="sp-text-button" data-action="dismiss">Xem lại bàn bài</button></div>`;
     stuckEl.hidden = false;
-    announce('No legal moves left. Undo, or start a new game.');
+    announce('No progress possible. Undo, or start a new game.');
   }
 
   async function celebrate() {
@@ -598,7 +598,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
   async function newGame(deal = null, { keepDaily = false, quiet = false } = {}) {
     closeMenus();
     const current = engine.state();
-    if (current.status !== 'won' && current.moves > 0 && !current.hasMoves) {
+    if (current.status !== 'won' && current.moves > 0 && current.isBlocked) {
       try { onLose({ game: 'spider', seed: current.seed, deal: current.seed, suits: current.suits, moves: current.moves, score: current.score, daily, elapsedSeconds: elapsed() }); } catch { /* optional */ }
     }
     ticket += 1;
@@ -636,7 +636,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     if (state.status === 'won') return;
     const suggestion = engine.hint();
     if (!suggestion) {
-      if (!state.hasMoves) showStuck(state);
+      if (state.isBlocked) showStuck(state);
       else announce('No suggestion found. You can still move cards and keep looking.');
       return;
     }
