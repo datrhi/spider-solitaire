@@ -375,7 +375,9 @@ test('iOS Web Clip has its own install guide, matching icon and Safari handoff',
       assert.equal(await page.locator('#webclip-open-safari').isVisible(), handoff);
       assert.equal(await page.locator('#webclip-download').isVisible(), !handoff);
       if (!handoff) {
-        await page.route('**/spider-club.mobileconfig', route => route.abort());
+        // Chromium cannot reproduce iOS's profile handler; exercise the real
+        // click listener while keeping the document available for assertions.
+        await page.locator('#webclip-download').evaluate(el => el.addEventListener('click', event => event.preventDefault()));
         await page.locator('#webclip-download').click();
         await page.waitForFunction(() => sessionStorage.getItem('spider-webclip-install-pending') === '1');
         assert.match(await page.locator('#webclip-status').textContent(), /mở Cài đặt/);
