@@ -62,6 +62,20 @@ document.getElementById('run').onclick=async()=>{
   const driver=doc.querySelector('.sp-felt').dataset.motionDriver;
   if(automation==='ios')assert(driver==='frame','iOS should select its frame driver automatically');
   rows.push({name:'Opening deal',passed:true,driver,leftoverAnimations:doc.querySelector('.sp-felt').getAnimations({subtree:true}).length,reducedMotion:frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches});show();
+  function checkFlatFace(face, highlighted=false){
+   if(driver!=='frame')return;
+   const style=frame.contentWindow.getComputedStyle(face);
+   assert(style.boxShadow==='none','iOS card face introduced a painted shadow');
+   if(highlighted)assert(style.outlineStyle==='solid'&&parseFloat(style.outlineWidth)>=2,'iOS highlight lost its outline');
+  }
+  for(const face of doc.querySelectorAll('.ct-face'))checkFlatFace(face);
+  await until(()=>!doc.querySelector('#hint').disabled);
+  doc.querySelector('#hint').click();
+  const hintFace=doc.querySelector('.ct-card.ct-hint .ct-face');
+  assert(hintFace,'Expected a card hint for seed 8');
+  checkFlatFace(hintFace,true);
+  await new Promise(resolve=>setTimeout(resolve,450));checkFlatFace(hintFace,true);
+  rows.push({name:'Hint feedback',passed:true});show();
   const movingCard=card('Two of hearts, column 3, card 6'),source=movingCard.getBoundingClientRect();
   let detachedCards=0,cardRectReads=0;
   const membershipObserver=new frame.contentWindow.MutationObserver(()=>{});
@@ -76,6 +90,7 @@ document.getElementById('run').onclick=async()=>{
     return rect.call(this);
    };
    try{movingCard.click();}finally{proto.getBoundingClientRect=rect;}
+   checkFlatFace(movingCard.querySelector('.ct-face'));
    detachedCards=membershipObserver.takeRecords().flatMap(record=>[...record.removedNodes]).filter(node=>node.classList?.contains('ct-card')).length;
    membershipObserver.disconnect();
    if(driver==='frame'){
@@ -138,7 +153,10 @@ document.getElementById('run').onclick=async()=>{
     bubbles:true,cancelable:true,pointerId:4,pointerType:'touch',buttons:type==='pointerup'?0:1,
     clientX:rect.x+rect.width/2,clientY:rect.y+rect.height*.7,
    }));
-   pointer(el,'pointerdown',from);pointer(felt,'pointermove',to);pointer(felt,'pointerup',to);
+   pointer(el,'pointerdown',from);pointer(felt,'pointermove',to);
+   assert(el.classList.contains('ct-lifted'),'Touch did not lift the card');
+   checkFlatFace(el.querySelector('.ct-face'));
+   pointer(felt,'pointerup',to);
   },()=>assert(card('Two of hearts, column 2, card 7'),'Drag missed its destination'));
   let mutations=0;
   const observer=new frame.contentWindow.MutationObserver(records=>mutations+=records.length);

@@ -66,6 +66,21 @@
 @keyframes ct-hint {
   50% { translate: 0 -3px; box-shadow: 0 0 0 3px var(--ct-accent), 0 10px 18px -8px rgb(6 26 15 / 0.6); }
 }
+/* WebKit's frame driver keeps card faces flat while moving and flipping.
+   Use an outline for interaction feedback so it never introduces a blurred shadow. */
+.ct-root[data-motion-driver="frame"] .ct-face {
+  box-shadow: none;
+}
+.ct-root[data-motion-driver="frame"] .ct-card:is(.ct-selected, .ct-drop-card, .ct-hint) .ct-face {
+  outline: 2px solid var(--ct-accent);
+  outline-offset: -2px;
+}
+.ct-root[data-motion-driver="frame"] .ct-card.ct-hint .ct-face {
+  animation-name: ct-hint-frame;
+}
+@keyframes ct-hint-frame {
+  50% { translate: 0 -3px; }
+}
 .ct-card:focus-visible { outline: 2px solid var(--ct-accent); outline-offset: 2px; }
 .ct-cascade {
   position: absolute;
