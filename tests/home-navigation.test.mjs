@@ -258,3 +258,58 @@ test('Touch navigation has no persistent button ring; keyboard focus and shared 
   }
   await page.close();
 });
+
+
+test('Mobile hints are Vietnamese, fit the notice and keep toolbar icons centered', async () => {
+  const page = await open();
+  for (const viewport of [{width:390,height:844},{width:320,height:568},{width:844,height:390}]) {
+    await page.setViewportSize(viewport);
+    await page.click('#hint');
+    await expect(page.locator('#notice')).toContainText('Chuyển');
+    await expect(page.locator('#notice')).not.toContainText('Try ');
+    const layout = await page.evaluate(() => {
+      const notice = document.querySelector('#notice');
+      return {
+        fits: notice.scrollHeight <= notice.clientHeight,
+        icons: [...document.querySelectorAll('.tools button')].map(button => {
+          const disc = button.querySelector('.tool-disc').getBoundingClientRect();
+          const label = button.querySelector('.tool-label').getBoundingClientRect();
+          const svg = button.querySelector('svg').getBoundingClientRect();
+          const center = rect => rect.x + rect.width / 2;
+          return {disc:center(disc), label:center(label), svg:center(svg), row:innerHeight <= 600};
+        }),
+      };
+    });
+    assert.equal(layout.fits, true, 'all wrapped hint lines stay visible');
+    for (const icon of layout.icons) {
+      assert.ok(Math.abs(icon.disc - icon.svg) < 1);
+      if (!icon.row) assert.ok(Math.abs(icon.disc - icon.label) < 1, 'disc and label share a center');
+    }
+  }
+  await page.close();
+});
+
+test('Home exposes App information on every tab without starting or changing a game', async () => {
+  const page = await open();
+  await page.click('#new-game');
+  const before = await saved(page);
+  for (const viewport of [{width:390,height:844},{width:320,height:568},{width:844,height:390}]) {
+    await page.setViewportSize(viewport);
+    for (const tab of ['main','daily','profile']) {
+      await page.click(`[data-home-tab="${tab}"]`);
+      await expect(page.locator('#home-app-info')).toBeInViewport();
+      await page.click('#home-app-info');
+      await expect(page.locator('#about-dialog')).toBeVisible();
+      await expect(page.locator('#about-dialog .app-details dd').first()).not.toBeEmpty();
+      await page.locator('#about-dialog .close').click();
+      await expect(page.locator('#home-screen')).toBeVisible();
+      assert.deepEqual((await saved(page)).replay, before.replay);
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
+  }
+  await page.reload();
+  await expect(page.locator('#home-screen')).toBeVisible();
+  await page.click('#home-app-info');
+  await expect(page.locator('#about-dialog')).toBeVisible();
+  await page.close();
+});

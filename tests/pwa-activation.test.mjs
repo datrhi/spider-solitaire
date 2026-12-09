@@ -45,6 +45,8 @@ test('About badge, failed persistence, animation wait, activation and external c
   t.mock.timers.tick(0); await flush();
   assert.equal(element('app-info-badge').hidden, false);
   assert.equal(element('app-info').ariaLabel, 'App information — Update available');
+  assert.equal(element('home-app-info-badge').hidden, false);
+  assert.equal(element('home-app-info').ariaLabel, 'App information — Update available');
   assert.equal(element('update-status').textContent, 'A new version is ready');
   assert.equal(elements.has('update-notice'), false);
   await pwa.check({ manual: true });

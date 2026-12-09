@@ -13,7 +13,7 @@ import { createSpider, loadSpiderReplay } from './spider-core.js';
 import { createCardTable } from './card-table.js';
 import { firstTapTarget } from './spider-tap.js';
 import { dailyDeal } from './shared.js';
-import { cardSvg, cardName, suitSvg, RANKS, NAMES, SUITS } from './cards.js';
+import { cardSvg, cardName, suitSvg, RANKS, SUITS } from './cards.js';
 
 const SETTINGS_KEY = 'stillplay-spider-options';
 const COLUMNS = Array.from({ length: 10 }, (_, i) => `t${i}`);
@@ -30,6 +30,7 @@ const validDeal = (value) => Number.isInteger(value) && value >= 1 && value <= 2
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const rankOf = (card) => card % 13;
 const suitOf = (card) => Math.floor(card / 13);
+const vietnameseCard = card => `${RANKS[rankOf(card)]} ${['tép', 'rô', 'cơ', 'bích'][suitOf(card)]}`;
 
 function readJSON(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -312,14 +313,14 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     messages: {
       pick: (from) => {
         const card = faceAt(from.pile, from.index);
-        return `${capital(cardName(card))}${from.count > 1 ? ` and ${plural(from.count - 1, 'card')} on it` : ''}. Choose where it goes.`;
+        return `Đã chọn ${vietnameseCard(card)}${from.count > 1 ? ` và ${from.count - 1} lá đi cùng` : ''}. Chọn cột muốn chuyển đến.`;
       },
       cancel: () => 'Put back.',
       illegal: (from, to) => {
         if (!to) return 'Back where it was.';
         const card = faceAt(from.pile, from.index);
         if (rankOf(card) === 12) return 'A king can only go to an empty column.';
-        return `${capital(cardName(card))} needs ${rankOf(card) === 11 ? 'a king' : `a ${NAMES[rankOf(card) + 1]}`} or an empty column.`;
+        return `Lá ${vietnameseCard(card)} cần ghép lên ${RANKS[rankOf(card) + 1]} hoặc chuyển sang cột trống.`;
       },
     },
   });
@@ -649,10 +650,10 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     const { from, to, count } = suggestion;
     const index = state.columns[from].length - count;
     table.showHint({ pile: `t${from}`, index, count }, `t${to}`);
-    const lead = capital(cardName(faces.get(state.columns[from][index].uid)));
+    const lead = vietnameseCard(faces.get(state.columns[from][index].uid));
     const target = state.columns[to].at(-1);
-    const where = target ? `the ${cardName(faces.get(target.uid))} in column ${to + 1}` : `empty column ${to + 1}`;
-    announce(`Try ${lead}${count > 1 ? ` and ${plural(count - 1, 'card')} on it` : ''} onto ${where}. Press M again for another idea.`);
+    const where = target ? `${vietnameseCard(faces.get(target.uid))} ở cột ${to + 1}` : `cột trống ${to + 1}`;
+    announce(`Chuyển ${lead}${count > 1 ? ` và ${count - 1} lá đi cùng` : ''} từ cột ${from + 1} sang ${where}. Bấm Gợi ý để xem nước khác.`);
   }
 
   /* ── menus, dialogs and keys ───────────────────────────────────────────── */
