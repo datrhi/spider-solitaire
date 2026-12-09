@@ -38,7 +38,7 @@ const indexHtml=await readFile(indexPath,'utf8');
 await writeFile(indexPath,indexHtml.replaceAll('<!-- app-version -->',`v${appVersion}`));
 await cp(join(root,'LICENSE'),join(dist,'LICENSE.txt'));
 // Keep attribution with every deploy, including direct uploads without source.
-await writeFile(join(dist,'credits.txt'),'Spider Club modern interface. Rules, interaction and base game UI from btahir/stillplay (MIT).\nhttps://github.com/btahir/stillplay\nSee LICENSE.txt.\n');
+await writeFile(join(dist,'credits.txt'),'Spider Solitaire modern interface. Rules, interaction and base game UI from btahir/stillplay (MIT).\nhttps://github.com/btahir/stillplay\nSee LICENSE.txt.\n');
 async function walk(dir){const files=[];for(const item of await readdir(dir,{withFileTypes:true})){const p=join(dir,item.name);files.push(...(item.isDirectory()?await walk(p):[p]));}return files;}
 const paths=(await walk(dist)).map(p=>'/'+relative(dist,p).replaceAll('\\','/')).filter(p=>!['/sw.js','/_headers'].includes(p)).sort();
 const hash=createHash('sha256');for(const p of paths)hash.update(p).update(await readFile(join(dist,p)));
@@ -73,4 +73,4 @@ const worker=workerSource.replace("'__BUILD__'",JSON.stringify(buildHash))
 await writeFile(join(dist,'sw.js'),worker);
 await rm(join(dist,'service-worker.js'));
 await writeFile(join(dist,'version.json'),JSON.stringify({build:buildHash,version:appVersion}));
-console.log(`Built Spider Club v${appVersion}: ${precache.length} verified offline resources, build ${buildHash}.`);
+console.log(`Built Spider Solitaire v${appVersion}: ${precache.length} verified offline resources, build ${buildHash}.`);

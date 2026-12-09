@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#206f30">
+  <meta name="apple-mobile-web-app-title" content="Spider Solitaire">
+  <meta name="theme-color" content="#f4eaf4">
   <meta name="description" content="Một ván Spider Solitaire yên tĩnh. Kéo thả, lưu ván tự động, chơi ngay trên trình duyệt.">
-  <title>Spider Club — Một ván nữa.</title>
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <title>Spider Solitaire — Một ván nữa.</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/icon-512.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <!-- Fetch table styles without delaying the first frame of the inline splash. -->
@@ -16,23 +17,24 @@
   <link rel="preload" as="style" href="/app.css" data-app-style>
   <link rel="preload" as="style" href="/viewport.css" data-app-style>
   <style id="splash-styles">
-    #splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#f4f2ea;color:#203c32;text-align:center}
-    html,body{margin:0;background:#f4f2ea;touch-action:pan-x pan-y}
+    :root{--paper:#f4eaf4;--ink:#535169;--muted:#827787;--line:#ded3e1;--green:#27882e;--primary:linear-gradient(100deg,#36be37,#2db22d);--surface:#fffaff;--soft:#ece2ee;--selected:#e0f1df;--red:#b13b42;--felt-top:#206f30;--focus:#27882e;--sans:Arial,Helvetica,sans-serif;color-scheme:light}
+    #splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:var(--paper);color:var(--ink);text-align:center}
+    html,body{margin:0;background:var(--paper);touch-action:pan-x pan-y}
     body:not(.app-styles-ready) .shell{visibility:hidden}
     .splash-brand{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:112px}
-    .splash-icon{width:112px;height:112px;border-radius:25px;display:block}
-    .splash-name{position:absolute;top:170px;font:400 36px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-1.6px;margin:0}
-    .splash-name span{color:#79857a}
-    .splash-line{position:absolute;top:237px;width:34px;height:1px;background:#b7c3a5}
+    .splash-icon{box-sizing:border-box;width:112px;height:112px;border-radius:25px;display:block;box-shadow:0 8px 24px #42b33726}
+    .splash-name{position:absolute;top:170px;font:700 30px/1.2 var(--sans);letter-spacing:-1px;margin:0}
+    .splash-name span{color:var(--green)}
+    .splash-line{position:absolute;top:237px;width:34px;height:1px;background:var(--line)}
     .splash-orbit{position:absolute;top:56px;left:50%;width:0;height:0;pointer-events:none}
     .splash-orbit-card,.startup-card{display:block;position:absolute;left:-16px;top:-22.4px;width:32px;height:44.8px;border:2px solid #fff;border-radius:3px;box-sizing:border-box;background:repeating-linear-gradient(45deg,#2463d9 0px,#2463d9 2px,#5991ec 2px,#5991ec 3px)}
     .splash-orbit-card{transform:rotate(calc(var(--i)*36deg)) translateX(98px) rotate(calc(var(--i)*-36deg));animation:splash-orbit 5s linear infinite;animation-delay:calc(var(--i)*-.5s)}
     .board-wrap.startup-reveal,.board-wrap.startup-reveal .sp-felt{overflow:visible}
     .sp-startup-stock .sp-stock .ct-card{visibility:hidden}
     @keyframes splash-orbit{from{transform:rotate(0deg) translateX(98px) rotate(0deg)}to{transform:rotate(360deg) translateX(98px) rotate(-360deg)}}
-    #splash-status{position:absolute;top:262px;font:12px/1.5 system-ui,sans-serif;color:#79857a;margin:0}
-    .splash-version{position:absolute;inset-inline:0;bottom:calc(12px + env(safe-area-inset-bottom, 0px));margin:0;font:12px/1.5 system-ui,sans-serif;color:#59685b;font-variant-numeric:tabular-nums;pointer-events:none}
-    #splash-retry{position:absolute;top:298px;padding:10px 22px;border:1px solid #c6d0b9;border-radius:8px;background:transparent;color:#203c32;font:13px system-ui}
+    #splash-status{position:absolute;top:262px;font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin:0}
+    .splash-version{position:absolute;inset-inline:0;bottom:calc(12px + env(safe-area-inset-bottom, 0px));margin:0;font:12px/1.5 system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
+    #splash-retry{position:absolute;top:298px;padding:10px 22px;border:0;border-radius:28px;background:var(--primary);color:#fff;font:13px system-ui}
     #splash [hidden]{display:none}
     @media(prefers-reduced-motion:reduce){.splash-orbit-card{animation:none}}
     @media(max-height:600px){.splash-brand{transform:translateY(-48px)}.splash-name{top:138px;font-size:28px}.splash-line{display:none}#splash-status{top:182px}#splash-retry{top:210px}}
@@ -63,11 +65,11 @@
   <!-- /iOS launch images -->
 </head>
 <body class="app" aria-busy="true">
-  <div id="splash" role="status" aria-live="polite" aria-label="Đang mở Spider Club">
+  <div id="splash" role="status" aria-live="polite" aria-label="Đang mở Spider Solitaire">
     <div class="splash-brand">
       <div class="splash-orbit" aria-hidden="true"><i class="splash-orbit-card" style="--i:0"></i><i class="splash-orbit-card" style="--i:1"></i><i class="splash-orbit-card" style="--i:2"></i><i class="splash-orbit-card" style="--i:3"></i><i class="splash-orbit-card" style="--i:4"></i><i class="splash-orbit-card" style="--i:5"></i><i class="splash-orbit-card" style="--i:6"></i><i class="splash-orbit-card" style="--i:7"></i><i class="splash-orbit-card" style="--i:8"></i><i class="splash-orbit-card" style="--i:9"></i></div>
       <img class="splash-icon" src="/icon-512.png" width="112" height="112" alt="">
-      <p class="splash-name">spider<span>club.</span></p>
+      <p class="splash-name">Spider <span>Solitaire</span></p>
       <div class="splash-line" aria-hidden="true"></div>
       <p id="splash-status">Đang xếp bài…</p>
 
@@ -75,7 +77,7 @@
     </div>
     <p class="splash-version"><!-- app-version --></p>
   </div>
-  <main id="home-screen" class="home-screen" hidden aria-label="Trang chính">
+  <main id="home-screen" class="home-screen" tabindex="-1" hidden aria-label="Trang chính">
     <div class="home-features">
       <button id="home-daily" class="feature-card daily-feature"><span class="feature-art" aria-hidden="true">▣</span><span class="feature-kicker">THỬ THÁCH HẰNG NGÀY</span><strong id="daily-date"></strong><span class="feature-play">Chơi</span></button>
       <button id="home-challenge" class="feature-card challenge-feature"><span class="feature-art" aria-hidden="true">♠</span><span class="feature-kicker">THỬ THÁCH</span><strong>Địa ngục</strong><span class="feature-play">Chọn ván</span></button>
@@ -92,7 +94,7 @@
       <button data-home-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M5 19c1-7 13-7 14 0"/></svg><span>Cá nhân</span></button>
     </nav>
   </main>
-  <main class="shell" inert>
+  <main class="shell" tabindex="-1" aria-label="Bàn Spider Solitaire" inert>
     <header class="header">
       <button id="new-game" class="icon-button back-button" aria-label="Về trang chính" title="Về trang chính" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <div class="header-score" aria-label="Điểm"><strong id="score">500</strong></div>
@@ -110,7 +112,7 @@
       <div><span>Cao nhất tuần này</span><strong id="weekly-best">0</strong></div>
     </section>
     <div hidden><span id="completed">0</span><div id="progress"></div></div>
-    <section class="board-wrap" aria-label="Bàn Spider Solitaire"><div class="board-topline"><span><i></i><span id="deal-label">Đang chia bài…</span></span><button id="share" class="board-link">Chia sẻ ván ↗</button></div><div id="game"><p class="loading" role="status">Đang xếp bài lên bàn…</p></div><div class="board-bottomline"><span id="stock-label">5 lượt chia còn lại</span><span id="save-status">Lưu ván trên thiết bị</span><button id="about" class="footer-link" aria-haspopup="dialog">Thông tin ứng dụng</button></div></section>
+    <section class="board-wrap" aria-label="Bàn Spider Solitaire"><div class="board-topline"><span><i></i><span id="deal-label">Đang chia bài…</span></span><button id="board-share" class="board-link">Chia sẻ ván <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 12v9h14v-9"/></svg></button></div><div id="game"><p class="loading" role="status">Đang xếp bài lên bàn…</p></div><div class="board-bottomline"><span id="stock-label">5 lượt chia còn lại</span><span id="save-status">Lưu ván trên thiết bị</span><button id="about" class="footer-link" aria-haspopup="dialog">Thông tin ứng dụng</button></div></section>
     <div id="notice" class="notice" role="status" aria-live="polite">Chạm một lá để tự ghép. Kéo thả để chọn cột theo ý bạn.</div>
     <nav class="toolbar" aria-label="Điều khiển ván bài"><div class="tools">
       <button id="undo" disabled><span class="tool-disc"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M10 9h8a10 10 0 1 1-9 6M10 3 4 9l6 6"/></svg></span><span class="tool-label">Hoàn tác</span></button>
@@ -137,11 +139,11 @@
     <div class="dialog-actions"><button class="secondary">Chơi tiếp</button><button id="apply-difficulty" type="button" class="primary">Chia bàn mới</button></div>
   </form></dialog>
   <dialog id="confirm-dialog"><form method="dialog"><div class="dialog-top"><span class="eyebrow">MỘT KHỞI ĐẦU MỚI</span><button class="close" value="cancel" aria-label="Đóng">×</button></div><h2>Chia một ván mới?</h2><p>Ván đang chơi sẽ được thay bằng một bàn bài mới.</p><div class="dialog-actions"><button value="cancel" class="secondary">Chơi tiếp</button><button value="confirm" class="primary">Chia ván mới</button></div></form></dialog>
-  <dialog id="help-dialog"><form method="dialog"><div class="dialog-top"><span class="eyebrow">SPIDER CLUB</span><button class="close" aria-label="Đóng">×</button></div><h2>Một bàn bài. Tám dãy hoàn chỉnh.</h2><p>Ghép từng chất từ <strong>K → Q → J → 10 → … → 2 → A</strong>. Hoàn thành đủ 8 dãy để thắng.</p><ul><li>Đặt một lá lên lá lớn hơn đúng một bậc, bất kể chất.</li><li>Chỉ các cụm giảm dần liên tiếp cùng chất được kéo cùng nhau.</li><li>Cột trống nhận bất kỳ lá hoặc cụm hợp lệ nào.</li><li>Cả 10 cột phải có bài trước khi chia thêm một hàng.</li></ul><p>Chạm một lần để tự ghép vào cột hợp lệ đầu tiên từ trái sang phải. Không có chỗ ghép thì lá bài rung nhẹ; kéo thả để chọn cột khác hoặc chuyển sang cột trống. <strong>H</strong> xem gợi ý, <strong>D</strong> chia bài, <strong>Ctrl/⌘ + Z</strong> hoàn tác.</p><p>Chọn riêng số chất và độ khó bàn chia. Dễ, Vừa, Khó và Địa ngục dùng các bàn đã được kiểm chứng có lời giải; mỗi mức được xếp trong cùng số chất. Ván cũ hoặc link bàn tự chọn được ghi là Tự do.</p><p class="credit">Bộ luật C/WASM và kéo thả từ <a href="https://github.com/btahir/stillplay" target="_blank" rel="noreferrer">btahir/stillplay</a>, giấy phép MIT. Giao diện Spider Club được làm riêng. Ván bài được lưu trong trình duyệt trên thiết bị này.</p></form></dialog>
+  <dialog id="help-dialog"><form method="dialog"><div class="dialog-top"><span class="eyebrow">SPIDER SOLITAIRE</span><button class="close" aria-label="Đóng">×</button></div><h2>Một bàn bài. Tám dãy hoàn chỉnh.</h2><p>Ghép từng chất từ <strong>K → Q → J → 10 → … → 2 → A</strong>. Hoàn thành đủ 8 dãy để thắng.</p><ul><li>Đặt một lá lên lá lớn hơn đúng một bậc, bất kể chất.</li><li>Chỉ các cụm giảm dần liên tiếp cùng chất được kéo cùng nhau.</li><li>Cột trống nhận bất kỳ lá hoặc cụm hợp lệ nào.</li><li>Cả 10 cột phải có bài trước khi chia thêm một hàng.</li></ul><p>Chạm một lần để tự ghép vào cột hợp lệ đầu tiên từ trái sang phải. Không có chỗ ghép thì lá bài rung nhẹ; kéo thả để chọn cột khác hoặc chuyển sang cột trống. <strong>H</strong> xem gợi ý, <strong>D</strong> chia bài, <strong>Ctrl/⌘ + Z</strong> hoàn tác.</p><p>Chọn riêng số chất và độ khó bàn chia. Dễ, Vừa, Khó và Địa ngục dùng các bàn đã được kiểm chứng có lời giải; mỗi mức được xếp trong cùng số chất. Ván cũ hoặc link bàn tự chọn được ghi là Tự do.</p><p class="credit">Bộ luật C/WASM và kéo thả từ <a href="https://github.com/btahir/stillplay" target="_blank" rel="noreferrer">btahir/stillplay</a>, giấy phép MIT. Giao diện Spider Solitaire được làm riêng. Ván bài được lưu trong trình duyệt trên thiết bị này.</p></form></dialog>
   <dialog id="about-dialog" aria-labelledby="about-title"><form method="dialog">
     <div class="dialog-top"><span class="eyebrow">THÔNG TIN ỨNG DỤNG</span><button class="close" aria-label="Đóng">×</button></div>
-    <h2 id="about-title">Spider Club</h2>
-    <div class="app-utilities"><button type="button" id="help" class="secondary">Cách chơi</button><button type="button" id="sound" class="secondary" aria-label="Bật âm thanh" aria-pressed="false">Âm thanh</button><button type="button" id="share" class="secondary">Chia sẻ ván ↗</button></div>
+    <h2 id="about-title">Spider Solitaire</h2>
+    <div class="app-utilities"><button type="button" id="help" class="secondary">Cách chơi</button><button type="button" id="sound" class="secondary" aria-label="Bật âm thanh" aria-pressed="false">Âm thanh</button><button type="button" id="share" class="secondary">Chia sẻ ván <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 12v9h14v-9"/></svg></button></div>
     <p class="credit">Tranh J/Q/K: <a href="https://github.com/htdebeer/SVG-cards" target="_blank" rel="noopener">SVG-cards</a> · David Bellot và Huub de Beer · LGPL-2.1.</p><dl class="app-details">
       <div><dt>Phiên bản</dt><dd><!-- app-version --></dd></div>
       <div><dt>Người tạo</dt><dd>Hiếu Đặng</dd></div>
@@ -183,7 +185,7 @@
     </section>
     <details class="webclip-details"><summary>Thông tin profile và ứng dụng đã cài</summary>
       <p>Profile chỉ thêm biểu tượng game, không cài VPN, chứng chỉ hay quản lý thiết bị. File chưa ký nên iOS có thể hiển thị “Chưa xác minh”.</p>
-      <p>Đã cài Spider Club Clip? Tải và cài lại profile này để đổi tên và icon.</p>
+      <p>Đã cài bản Web Clip cũ? Tải và cài lại profile này để cập nhật tên và icon.</p>
       <p>Có thể cài cả PWA và Web Clip, nhưng ván đang chơi, cài đặt và bản cập nhật có thể riêng biệt. Cài Web Clip không tự chuyển ván từ PWA.</p>
       <p>Gỡ tại Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị → Spider Solitaire → Xóa cấu hình. Hãy hoàn tất ván trước khi gỡ.</p>
     </details>

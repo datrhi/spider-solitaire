@@ -16,7 +16,7 @@ export async function renderPngs(jobs, { baseDir } = {}) {
   }
   let browser;
   try {
-    browser = await chromium.launch();
+    browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   } catch (error) {
     console.warn(`PNG rendering skipped: ${error.message.split('\n')[0]}`);
     return false;

@@ -216,7 +216,7 @@ function showHome() {
   document.querySelector('.shell').inert = true;
   $('home-screen').hidden = false;
   document.body.classList.add('at-home');
-  document.querySelector('meta[name="theme-color"]').content = '#f4eaf4';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
   const best = playerStats.best.toLocaleString('vi-VN');
   setText('home-best', best); setText('profile-best', best);
   setText('profile-wins', playerStats.wins.toLocaleString('vi-VN'));
@@ -224,17 +224,17 @@ function showHome() {
   setDisabled('continue-game', !hasSavedGame);
   setText('continue-game', run.mode === 'journey' ? `Tiếp tục Hành trình · Stage ${run.stage}` : 'Tiếp tục Ván tự do');
   selectHomeTab('main');
-  $('continue-game').focus({preventScroll:true});
+  $('home-screen').focus({preventScroll:true});
 }
 function showBoard() {
   atHome = false; lastTick = performance.now();
   $('home-screen').hidden = true;
   document.body.classList.remove('at-home');
-  document.querySelector('meta[name="theme-color"]').content = '#206f30';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--felt-top').trim();
   document.querySelector('.shell').hidden = false;
   document.querySelector('.shell').inert = updateLock;
   fitBoard(); requestAnimationFrame(fitBoard);
-  $('new-game').focus({preventScroll:true});
+  document.querySelector('.shell').focus({preventScroll:true});
 }
 $('new-game').onclick = showHome;
 $('continue-game').onclick = () => {
