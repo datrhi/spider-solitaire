@@ -88,11 +88,12 @@
     </section>
     <section id="home-daily-panel" class="home-extra-panel" hidden><h2>Thử thách hằng ngày</h2><p>Mỗi ngày một bàn bài 1 chất. Cùng một ngày, cùng một bộ bài.</p><button id="play-daily" class="continue-game">Chơi thử thách hôm nay</button></section>
     <section id="home-profile-panel" class="home-extra-panel" hidden><h2>Thành tích của bạn</h2><p>Lưu trên thiết bị này</p><dl><div><dt>Điểm cao nhất</dt><dd id="profile-best">0</dd></div><div><dt>Số ván đã thắng</dt><dd id="profile-wins">0</dd></div></dl><button id="home-about" class="home-new-game">Thông tin ứng dụng</button></section>
+    <section id="home-info-panel" class="home-info-panel" aria-label="Thông tin ứng dụng" hidden></section>
     <nav class="home-nav" aria-label="Điều hướng chính">
       <button data-home-tab="main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3Z"/></svg><span>Trang chính</span></button>
       <button data-home-tab="daily"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16m-8 4v4m-2-2h4"/></svg><span>Hằng ngày</span></button>
       <button data-home-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M5 19c1-7 13-7 14 0"/></svg><span>Cá nhân</span></button>
-      <button id="home-app-info" aria-label="Thông tin ứng dụng" aria-haspopup="dialog" title="Thông tin ứng dụng"><span class="home-info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.01"/></svg><span id="home-app-info-badge" class="update-badge" aria-hidden="true" hidden></span></span><span>Thông tin</span></button>
+      <button id="home-app-info" data-home-tab="info" aria-controls="home-info-panel" aria-label="Thông tin ứng dụng" title="Thông tin ứng dụng"><span class="home-info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.01"/></svg><span id="home-app-info-badge" class="update-badge" aria-hidden="true" hidden></span></span><span>Thông tin</span></button>
     </nav>
   </main>
   <main class="shell" tabindex="-1" aria-label="Bàn Spider Solitaire" inert>
@@ -143,6 +144,7 @@
   <dialog id="help-dialog"><form method="dialog"><div class="dialog-top"><span class="eyebrow">SPIDER SOLITAIRE</span><button class="close" aria-label="Đóng">×</button></div><h2>Một bàn bài. Tám dãy hoàn chỉnh.</h2><p>Ghép từng chất từ <strong>K → Q → J → 10 → … → 2 → A</strong>. Hoàn thành đủ 8 dãy để thắng.</p><ul><li>Đặt một lá lên lá lớn hơn đúng một bậc, bất kể chất.</li><li>Chỉ các cụm giảm dần liên tiếp cùng chất được kéo cùng nhau.</li><li>Cột trống nhận bất kỳ lá hoặc cụm hợp lệ nào.</li><li>Cả 10 cột phải có bài trước khi chia thêm một hàng.</li></ul><p>Chạm một lần để tự ghép vào cột hợp lệ đầu tiên từ trái sang phải. Không có chỗ ghép thì lá bài rung nhẹ; kéo thả để chọn cột khác hoặc chuyển sang cột trống. <strong>H</strong> xem gợi ý, <strong>D</strong> chia bài, <strong>Ctrl/⌘ + Z</strong> hoàn tác.</p><p>Chọn riêng số chất và độ khó bàn chia. Dễ, Vừa, Khó và Địa ngục dùng các bàn đã được kiểm chứng có lời giải; mỗi mức được xếp trong cùng số chất. Ván cũ hoặc link bàn tự chọn được ghi là Tự do.</p><p class="credit">Bộ luật C/WASM và kéo thả từ <a href="https://github.com/btahir/stillplay" target="_blank" rel="noreferrer">btahir/stillplay</a>, giấy phép MIT. Giao diện Spider Solitaire được làm riêng. Ván bài được lưu trong trình duyệt trên thiết bị này.</p></form></dialog>
   <dialog id="about-dialog" aria-labelledby="about-title"><form method="dialog">
     <div class="dialog-top"><span class="eyebrow">THÔNG TIN ỨNG DỤNG</span><button class="close" aria-label="Đóng">×</button></div>
+    <div id="app-information">
     <h2 id="about-title">Spider Solitaire</h2>
     <div class="app-utilities"><button type="button" id="help" class="secondary">Cách chơi</button><button type="button" id="sound" class="secondary" aria-label="Bật âm thanh" aria-pressed="false">Âm thanh</button><button type="button" id="share" class="secondary">Chia sẻ ván <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 12v9h14v-9"/></svg></button></div>
     <p class="credit">Tranh J/Q/K: <a href="https://github.com/htdebeer/SVG-cards" target="_blank" rel="noopener">SVG-cards</a> · David Bellot và Huub de Beer · LGPL-2.1.</p><dl class="app-details">
@@ -166,6 +168,7 @@
       <ol><li>Mở trang game bằng Safari.</li><li>Chọn Chia sẻ → Thêm vào Màn hình chính.</li><li>Bật “Mở dưới dạng ứng dụng web” nếu có, rồi chọn Thêm.</li></ol>
 
     </section>
+    </div>
   </form></dialog>
   <dialog id="webclip-dialog" aria-labelledby="webclip-title"><form method="dialog">
     <div class="dialog-top"><span class="eyebrow">CÀI TRÊN IPHONE / IPAD</span><button class="close" aria-label="Đóng">×</button></div>

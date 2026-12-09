@@ -144,3 +144,10 @@ body.app.at-home{background:var(--paper);color:var(--ink)}
 
 .home-info-icon { position: relative; display: grid; place-items: center; }
 .home-info-icon .update-badge { border-color: var(--paper); }
+
+/* Information scrolls inside Home, keeping all four navigation items visible. */
+.home-screen.showing-info { overflow: hidden; }
+.home-info-panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 16px; text-align: left; font-size: 14px; line-height: 1.6; }
+.home-info-panel h2 { margin: 0 0 16px; font-size: 28px; }
+.home-info-panel p, .home-info-panel li { color: var(--muted); font-size: 13px; line-height: 1.65; }
+.home-info-panel .credit { font-size: 11px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 22px; }

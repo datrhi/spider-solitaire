@@ -210,7 +210,11 @@ function rememberStats() {
   try { localStorage.setItem(STATS_KEY, JSON.stringify(playerStats)); } catch {}
 }
 function selectHomeTab(tab) {
-  for (const name of ['main', 'daily', 'profile']) $('home-' + name + '-panel').hidden = name !== tab;
+  $('home-screen').classList.toggle('showing-info', tab === 'info');
+  document.querySelector('.home-features').hidden = tab === 'info';
+  const container = tab === 'info' ? $('home-info-panel') : $('about-dialog').querySelector('form');
+  container.append($('app-information'));
+  for (const name of ['main', 'daily', 'profile', 'info']) $('home-' + name + '-panel').hidden = name !== tab;
   for (const button of document.querySelectorAll('[data-home-tab]')) {
     if (button.dataset.homeTab === tab) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
@@ -235,6 +239,7 @@ function showHome() {
   $('home-screen').focus({preventScroll:true});
 }
 function showBoard() {
+  $('about-dialog').querySelector('form').append($('app-information'));
   atHome = false; lastTick = performance.now();
   $('home-screen').hidden = true;
   document.body.classList.remove('at-home');
@@ -272,7 +277,7 @@ $('loss-home').onclick = () => { $('loss-dialog').close(); showHome(); };
 $('loss-dialog').addEventListener('cancel', event => { event.preventDefault(); $('loss-dialog').close(); showHome(); });
 $('home-new-game').onclick = () => { $('difficulty').click(); };
 $('home-challenge').onclick = () => { $('difficulty').click(); draftSuits = 1; draftLevel = 'hell'; renderDealChoices(); };
-$('home-app-info').onclick = $('home-about').onclick = () => $('about-dialog').showModal();
+$('home-about').onclick = () => selectHomeTab('info');
 for (const button of document.querySelectorAll('[data-home-tab]')) button.onclick = () => selectHomeTab(button.dataset.homeTab);
 async function playDaily() {
   if (!ready || updateLock || game.table.busy || !(await confirmNew())) return;
