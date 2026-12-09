@@ -289,7 +289,7 @@ test('Mobile hints are Vietnamese, fit the notice and keep toolbar icons centere
   await page.close();
 });
 
-test('Home exposes App information on every tab without starting or changing a game', async () => {
+test('Home information is an inline tab with shared settings and a persistent navigation bar', async () => {
   const page = await open();
   await page.click('#new-game');
   const before = await saved(page);
@@ -297,19 +297,45 @@ test('Home exposes App information on every tab without starting or changing a g
     await page.setViewportSize(viewport);
     for (const tab of ['main','daily','profile']) {
       await page.click(`[data-home-tab="${tab}"]`);
-      await expect(page.locator('#home-app-info')).toBeInViewport();
       await page.click('#home-app-info');
-      await expect(page.locator('#about-dialog')).toBeVisible();
-      await expect(page.locator('#about-dialog .app-details dd').first()).not.toBeEmpty();
-      await page.locator('#about-dialog .close').click();
-      await expect(page.locator('#home-screen')).toBeVisible();
+      await expect(page.locator('#home-app-info')).toHaveAttribute('aria-current', 'page');
+      await expect(page.locator('#home-app-info')).not.toHaveAttribute('aria-haspopup', 'dialog');
+      await expect(page.locator('#home-info-panel')).toBeVisible();
+      await expect(page.locator('#home-info-panel .app-details dd').first()).not.toBeEmpty();
+      await expect(page.locator('#about-dialog')).not.toBeVisible();
+      await expect(page.locator('.home-features')).toBeHidden();
+      await expect(page.locator('.home-nav')).toBeInViewport();
+      await page.locator('#check-updates').scrollIntoViewIfNeeded();
+      await expect(page.locator('#check-updates')).toBeInViewport();
+      await expect(page.locator('.home-nav')).toBeInViewport();
       assert.deepEqual((await saved(page)).replay, before.replay);
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
   }
+  await page.locator('#automatic-downloads').uncheck();
+  await expect(page.locator('#automatic-updates')).toBeDisabled();
+  await page.click('[data-home-tab="profile"]');
+  await page.click('#home-about');
+  await expect(page.locator('#home-info-panel')).toBeVisible();
+  await expect(page.locator('#automatic-downloads')).not.toBeChecked();
+  await page.click('[data-home-tab="main"]');
+  await expect(page.locator('.home-features')).toBeVisible();
+  await page.click('#continue-game');
+  await page.click('#app-info');
+  await expect(page.locator('#about-dialog #automatic-downloads')).not.toBeChecked();
+  await expect(page.locator('#about-dialog #automatic-updates')).toBeDisabled();
+  await page.locator('#about-dialog .close').click();
+  await page.click('#new-game');
+  await page.click('#home-app-info');
+  await page.click('#help');
+  await expect(page.locator('#help-dialog')).toBeVisible();
+  await page.locator('#help-dialog .close').click();
+  await expect(page.locator('#home-info-panel')).toBeVisible();
   await page.reload();
   await expect(page.locator('#home-screen')).toBeVisible();
   await page.click('#home-app-info');
-  await expect(page.locator('#about-dialog')).toBeVisible();
+  await expect(page.locator('#home-info-panel')).toBeVisible();
+  await expect(page.locator('#automatic-downloads')).not.toBeChecked();
+  await expect(page.locator('#about-dialog')).not.toBeVisible();
   await page.close();
 });
