@@ -22,7 +22,7 @@ try {
   ));
   document.body.classList.add('app-styles-ready');
   await import('./app.js');
-  shell.inert = false;
+  shell.inert = !document.getElementById('home-screen').hidden;
   document.body.removeAttribute('aria-busy');
   splash.setAttribute('aria-hidden', 'true');
   splash.inert = true;

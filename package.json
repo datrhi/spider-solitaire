@@ -16,7 +16,7 @@
     "build": "node scripts/build-modern.mjs",
     "dev": "npx wrangler@4 dev",
     "deploy": "npx wrangler@4 deploy",
-    "test": "node --test tests/spider.test.mjs tests/card-table.test.mjs tests/spider-tap.test.mjs tests/card-motion.test.mjs tests/spider-deals.test.mjs tests/rating.test.mjs tests/pwa-storage.test.mjs tests/pwa-scheduler.test.mjs tests/pwa-activation.test.mjs",
+    "test": "node --test tests/journey.test.mjs tests/spider.test.mjs tests/card-table.test.mjs tests/spider-tap.test.mjs tests/card-motion.test.mjs tests/spider-deals.test.mjs tests/rating.test.mjs tests/pwa-storage.test.mjs tests/pwa-scheduler.test.mjs tests/pwa-activation.test.mjs",
     "verify:deals": "node scripts/build-ranked-deals.mjs",
     "test:home": "node --test tests/home-navigation.test.mjs",
     "test:pwa:worker": "node --test tests/pwa-worker.test.mjs",

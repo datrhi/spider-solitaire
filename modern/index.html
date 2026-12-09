@@ -82,7 +82,7 @@
     </div>
     <section id="home-main-panel" class="home-main-panel" aria-label="Spider Solitaire">
       <div class="home-title"><h1>Spider Solitaire</h1><p>Kỷ lục điểm cao nhất</p><strong class="home-record"><span aria-hidden="true">🏆</span> <span id="home-best">0</span></strong></div>
-      <div class="home-play-actions"><button id="continue-game" class="continue-game">Tiếp tục ván bài</button><button id="home-new-game" class="home-new-game">Ván mới</button></div>
+      <div class="home-play-actions"><button id="continue-game" class="continue-game">Tiếp tục ván bài</button><button id="home-journey" class="continue-game">Hành trình · Stage 1</button><p class="mode-description">Vượt màn 1 chất, tăng độ khó và tích lũy điểm.</p><button id="home-new-game" class="home-new-game">Ván tự do · Chọn độ khó</button></div>
     </section>
     <section id="home-daily-panel" class="home-extra-panel" hidden><h2>Thử thách hằng ngày</h2><p>Mỗi ngày một bàn bài 1 chất. Cùng một ngày, cùng một bộ bài.</p><button id="play-daily" class="continue-game">Chơi thử thách hôm nay</button></section>
     <section id="home-profile-panel" class="home-extra-panel" hidden><h2>Thành tích của bạn</h2><p>Lưu trên thiết bị này</p><dl><div><dt>Điểm cao nhất</dt><dd id="profile-best">0</dd></div><div><dt>Số ván đã thắng</dt><dd id="profile-wins">0</dd></div></dl><button id="home-about" class="home-new-game">Thông tin ứng dụng</button></section>
@@ -104,11 +104,12 @@
       </div>
     </header>
     <section class="stats" aria-label="Thống kê ván bài">
-      <div class="mode-stat"><span>Chế độ</span><button id="difficulty" class="difficulty" aria-haspopup="dialog"><span class="difficulty-suits">♠</span><span id="difficulty-label">1 chất · Vừa</span></button></div>
+      <div id="stage-stat" hidden><span>Stage</span><strong id="stage">1</strong></div><div id="free-mode-stat" class="mode-stat"><span>Chế độ</span><button id="difficulty" class="difficulty" aria-haspopup="dialog"><span class="difficulty-suits">♠</span><span id="difficulty-label">1 chất · Vừa</span></button></div>
       <div><span>Thời gian</span><strong id="time">00:00</strong></div>
       <div><span>Số nước</span><strong id="moves">0</strong></div>
-      <div class="progress-stat"><span>Hoàn thành</span><strong><span id="completed">0</span><small> / 8</small></strong><div id="progress" class="progress-dots" aria-hidden="true"></div></div>
+      <div><span>Cao nhất tuần này</span><strong id="weekly-best">0</strong></div>
     </section>
+    <div hidden><span id="completed">0</span><div id="progress"></div></div>
     <section class="board-wrap" aria-label="Bàn Spider Solitaire"><div class="board-topline"><span><i></i><span id="deal-label">Đang chia bài…</span></span><button id="share" class="board-link">Chia sẻ ván ↗</button></div><div id="game"><p class="loading" role="status">Đang xếp bài lên bàn…</p></div><div class="board-bottomline"><span id="stock-label">5 lượt chia còn lại</span><span id="save-status">Lưu ván trên thiết bị</span><button id="about" class="footer-link" aria-haspopup="dialog">Thông tin ứng dụng</button></div></section>
     <div id="notice" class="notice" role="status" aria-live="polite">Chạm một lá để tự ghép. Kéo thả để chọn cột theo ý bạn.</div>
     <nav class="toolbar" aria-label="Điều khiển ván bài"><div class="tools">
@@ -193,7 +194,8 @@
     <p id="update-feedback-detail"></p>
     <progress id="update-progress" max="3" value="1" aria-labelledby="update-feedback-detail"></progress>
   </div>
-  <dialog id="win-dialog"><form method="dialog"><div class="win-suit">♠</div><span class="eyebrow">TÁM DÃY. MỘT VÁN THẬT HAY.</span><h2>Bạn đã thắng!</h2><p id="win-summary"></p><button id="win-new" type="button" class="primary">Thêm một ván nữa ↗</button><button class="secondary">Ngắm lại bàn bài</button></form></dialog>
+  <dialog id="loss-dialog"><h2>Hành trình kết thúc</h2><p>Bàn bài đã bế tắc. Điểm về 0; hành trình mới bắt đầu từ Stage 1.</p><button id="loss-restart" class="primary">Chơi lại từ Stage 1</button><button id="loss-home" class="secondary">Về trang chính</button></dialog>
+  <dialog id="win-dialog"><form method="dialog"><div class="win-suit">♠</div><span class="eyebrow">TÁM DÃY. MỘT VÁN THẬT HAY.</span><h2 id="win-title">Bạn đã thắng!</h2><p id="win-summary"></p><button id="win-new" type="button" class="primary">Thêm một ván nữa ↗</button><button class="secondary">Ngắm lại bàn bài</button></form></dialog>
   <script type="module" src="/boot.js"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { newJourney, restoreJourney, journeyScore, advanceJourney, stageDifficulty, stageDeal, recordWeekly } from './journey.js';
 import { createPWA, consumeUpdateTransaction } from './pwa.js';
 import { SAVE_KEY as SAVE, readSave, preserveSave } from './game-storage.js';
 import { setupWebClipInstall } from './webclip.js';
@@ -14,7 +15,10 @@ let currentLevel = 'unranked', draftSuits = 1, draftLevel = 'medium';
 let game, elapsed = 0, lastTick = performance.now(), lastSave = '', currentSeed = null;
 let soundEnabled = storageRead('spider-club-sound') === true, audioContext, installPrompt, polling, toastUntil = 0;
 let openingDeal;
-let atHome = false;
+let atHome = false, winRecorded = false;
+let run = restoreJourney(null), hasSavedGame = false, recentStages = [];
+const WEEKLY_KEY = 'spider-club-weekly-v1';
+let weekly = storageRead(WEEKLY_KEY);
 const STATS_KEY = 'spider-club-player-stats-v1';
 const storedStats = storageRead(STATS_KEY);
 const playerStats = storedStats && typeof storedStats === 'object' ? storedStats : {};
@@ -29,7 +33,7 @@ window.addEventListener('pointerdown', event => {
 window.addEventListener('keydown', event => {
   if (updateLock) { event.preventDefault(); event.stopImmediatePropagation(); return; }
   markInteraction(event);
-  if (event.key === 'F2' && pwa?.pending) {
+  if (event.key === 'F2' && ready && !atHome && !document.querySelector('dialog[open]')) {
     event.preventDefault(); event.stopImmediatePropagation(); void newGame();
   }
 }, {capture:true});
@@ -47,7 +51,7 @@ async function prepareUpdate() {
   }
   lockUpdate(true);
   update();
-  return save(undefined, true) === true;
+  return !hasSavedGame || save(undefined, true) === true;
 }
 let lastSavedRevision = '', lastSavedSecond = -1;
 
@@ -88,13 +92,13 @@ function playSound(name) {
   oscillator.start(now); oscillator.stop(now + .1);
 }
 function save(state = game?.state(), force = false) {
-  if (!game || !ready || saveBlocked) return false;
+  if (!game || !ready || !hasSavedGame || saveBlocked) return false;
   if (!force && game.table.busy) return false;
   const second = Math.floor(elapsed);
   const revision = `${state.seed}:${state.suits}:${currentLevel}:${state.moves}:${state.score}:${state.stock}:${state.status}`;
   if (!force && revision === lastSavedRevision && second - lastSavedSecond < 5) return;
   try {
-    const record = { schema: 2, replay: game.exportReplay(), elapsed: second, level: currentLevel, source: location.pathname + location.search };
+    const record = { schema: 2, replay: game.exportReplay(), elapsed: second, level: currentLevel, journey: run, winRecorded, screen: atHome ? 'home' : 'board', source: location.pathname + location.search };
     const signature = JSON.stringify(record);
     if (force || signature !== lastSave) {
       localStorage.setItem(SAVE, signature);
@@ -111,7 +115,7 @@ function update() {
   const state = game.state(), now = performance.now();
   const dt = Math.min(2, Math.max(0, (now - lastTick) / 1000)); lastTick = now;
   if (currentSeed !== `${state.seed}:${state.suits}`) {
-    if (currentSeed !== null) elapsed = 0;
+    if (currentSeed !== null) { elapsed = 0; winRecorded = false; }
     currentSeed = `${state.seed}:${state.suits}`;
     const openingLevel = openingDeal?.seed === state.seed && openingDeal.suits === state.suits ? openingDeal.level : undefined;
     currentLevel = rankedDealLevel(state.seed, state.suits, openingLevel) ?? 'unranked';
@@ -122,21 +126,40 @@ function update() {
   setDisabled('new-game', !ready || game.table.busy);
   if (game.table.busy) return;
   setText('time', clock(elapsed)); setText('moves', state.moves.toLocaleString('vi-VN'));
-  setText('score', state.score.toLocaleString('vi-VN')); setText('completed', state.completed.length);
+  const score = run.mode === 'journey' ? journeyScore(run, state.score) : state.score;
+  setText('score', score.toLocaleString('vi-VN')); setText('completed', state.completed.length);
+  setText('stage', run.mode === 'journey' ? run.stage : '—');
+  $('stage-stat').hidden = run.mode !== 'journey';
+  $('free-mode-stat').hidden = run.mode === 'journey';
+  const nextWeekly = recordWeekly(weekly, run.mode, score);
+  if (JSON.stringify(nextWeekly) !== JSON.stringify(weekly)) {
+    weekly = nextWeekly;
+    try { localStorage.setItem(WEEKLY_KEY, JSON.stringify(weekly)); } catch {}
+  }
+  setText('weekly-best', weekly[run.mode].toLocaleString('vi-VN'));
+  if (run.mode === 'journey' && !run.lost && state.status !== 'won' && state.isBlocked) {
+    run = { ...newJourney(), lost: true };
+    setText('stage', 1);
+    setText('score', 0);
+    if (!atHome && ready) $('loss-dialog').showModal();
+  }
+  const ended = run.mode === 'journey' && (run.lost || state.status === 'won');
+  setDisabled('undo', ended || !state.canUndo);
+  document.querySelector('.sp-felt').inert = ended;
   setText('deal-label', `Ván #${state.seed.toLocaleString('vi-VN')}`);
   setText('difficulty-label', `${state.suits} chất · ${DEAL_LABELS[currentLevel]}`);
   const suitsElement = document.querySelector('.difficulty-suits');
   const suitsText = state.suits === 1 ? '♠' : state.suits === 2 ? '♠ ♥' : '♠ ♥ ♦ ♣';
   if (suitsElement.textContent !== suitsText) suitsElement.textContent = suitsText;
   setText('stock-label', `${state.dealsLeft} lượt chia còn lại`);
-  setDisabled('undo', !state.canUndo); setDisabled('hint', state.status === 'won');
-  setDisabled('deal', state.stock === 0 || state.status === 'won'); setDisabled('new-game', !ready);
+  setDisabled('hint', ended || state.status === 'won');
+  setDisabled('deal', ended || state.stock === 0 || state.status === 'won'); setDisabled('new-game', !ready);
   for (const [i, dot] of [...$('progress').children].entries()) dot.classList.toggle('done', i < state.completed.length);
   if (Date.now() > toastUntil) {
     const message = document.querySelector('.sp-message')?.textContent;
     setText('notice', message ? translate(message) : 'Chạm một lá để tự ghép. Kéo thả để chọn cột theo ý bạn.');
   }
-  if (state.score > playerStats.best) { playerStats.best = state.score; rememberStats(); }
+  if (score > playerStats.best) { playerStats.best = score; rememberStats(); }
   save(state);
 }
 function translate(message) {
@@ -166,11 +189,12 @@ async function confirmNew() {
 }
 async function newGame() {
   if (!game || !ready || updateLock || game.table.busy || !(await confirmNew())) return false;
+  if (run.mode === 'journey') return startJourney(false, true);
   if (await pwa?.safeBoundary({ type: 'new', suits: game.state().suits, level: preferences.levels[game.state().suits] })) return;
   ready = false;
   setDisabled('new-game', true);
   if (atHome) showBoard();
-  try { await game.newGame(); elapsed = 0; lastTick = performance.now(); lastSave = ''; }
+  try { hasSavedGame = true; winRecorded = false; await game.newGame(); elapsed = 0; lastTick = performance.now(); lastSave = ''; }
   finally { ready = true; update(); }
   return true;
 }
@@ -186,8 +210,8 @@ function selectHomeTab(tab) {
 }
 function showHome() {
   if (!game || !ready || updateLock || game.table.busy) return;
-  update(); save(undefined, true);
-  atHome = true;
+  update();
+  atHome = true; save(undefined, true);
   document.querySelector('.shell').hidden = true;
   document.querySelector('.shell').inert = true;
   $('home-screen').hidden = false;
@@ -197,7 +221,8 @@ function showHome() {
   setText('home-best', best); setText('profile-best', best);
   setText('profile-wins', playerStats.wins.toLocaleString('vi-VN'));
   setText('daily-date', new Intl.DateTimeFormat('vi-VN', {day:'numeric', month:'long'}).format(new Date()));
-  setDisabled('continue-game', game.state().status === 'won');
+  setDisabled('continue-game', !hasSavedGame);
+  setText('continue-game', run.mode === 'journey' ? `Tiếp tục Hành trình · Stage ${run.stage}` : 'Tiếp tục Ván tự do');
   selectHomeTab('main');
   $('continue-game').focus({preventScroll:true});
 }
@@ -212,8 +237,32 @@ function showBoard() {
   $('new-game').focus({preventScroll:true});
 }
 $('new-game').onclick = showHome;
-$('continue-game').onclick = showBoard;
-$('home-new-game').onclick = async () => { if (await newGame()) showBoard(); };
+$('continue-game').onclick = () => {
+  showBoard();
+  if (run.mode === 'journey' && run.lost) $('loss-dialog').showModal();
+  else if (run.mode === 'journey' && game.state().status === 'won') showWin(game.state());
+};
+async function startJourney(next = false, confirmed = false) {
+  if (!ready || updateLock || game.table.busy) return false;
+  if (!next && !confirmed && !(await confirmNew())) return false;
+  if (next && (run.mode !== 'journey' || run.lost || game.state().status !== 'won')) return false;
+  if (!ready || updateLock || game.table.busy) return false;
+  run = next ? advanceJourney(run, game.state().score) : newJourney();
+  winRecorded = false;
+  const seed = stageDeal(run.stage, { avoid: [game.state().seed, ...recentStages] });
+  recentStages = [seed, ...recentStages].slice(0, 12);
+  openingDeal = { seed, suits: 1, level: stageDifficulty(run.stage) };
+  ready = false; hasSavedGame = true;
+  showBoard();
+  try { await game.newGame(seed, { suits: 1 }); elapsed = 0; lastSave = ''; }
+  finally { ready = true; lastTick = performance.now(); update(); save(undefined, true); }
+  return true;
+}
+$('home-journey').onclick = () => startJourney();
+$('loss-restart').onclick = async () => { $('loss-dialog').close(); await startJourney(false, true); };
+$('loss-home').onclick = () => { $('loss-dialog').close(); showHome(); };
+$('loss-dialog').addEventListener('cancel', event => { event.preventDefault(); $('loss-dialog').close(); showHome(); });
+$('home-new-game').onclick = () => { $('difficulty').click(); };
 $('home-challenge').onclick = () => { $('difficulty').click(); draftSuits = 1; draftLevel = 'hell'; renderDealChoices(); };
 $('home-about').onclick = () => $('about-dialog').showModal();
 for (const button of document.querySelectorAll('[data-home-tab]')) button.onclick = () => selectHomeTab(button.dataset.homeTab);
@@ -222,11 +271,11 @@ async function playDaily() {
   ready = false;
   setDisabled('new-game', true);
   showBoard();
-  try { await game.newGame(dailyDeal(new Intl.DateTimeFormat('sv-SE').format(new Date())), {suits:1}); elapsed = 0; lastTick = performance.now(); lastSave = ''; }
+  try { run = restoreJourney(null); hasSavedGame = true; winRecorded = false; await game.newGame(dailyDeal(new Intl.DateTimeFormat('sv-SE').format(new Date())), {suits:1}); elapsed = 0; lastTick = performance.now(); lastSave = ''; }
   finally { ready = true; update(); }
 }
 $('home-daily').onclick = $('play-daily').onclick = playDaily;
-$('undo').onclick = () => { game?.undo(); update(); };
+$('undo').onclick = () => { if (run.mode !== 'journey' || (!run.lost && game.state().status !== 'won')) game?.undo(); update(); };
 $('hint').onclick = () => { game?.hint(); update(); };
 $('deal').onclick = () => nativeAction('deal-row');
 $('help').onclick = () => $('help-dialog').showModal();
@@ -283,6 +332,7 @@ $('apply-difficulty').onclick = async () => {
   const suits = draftSuits, level = draftLevel; $('settings-dialog').close();
   if (!(await confirmNew())) return;
   preferences.levels[suits] = level; rememberPreferences();
+  run = restoreJourney(null); hasSavedGame = true; winRecorded = false;
   if (await pwa?.safeBoundary({ type: 'new', suits, level })) return;
   ready = false;
   setDisabled('new-game', true);
@@ -304,7 +354,15 @@ $('share').onclick = async () => {
     await navigator.clipboard.writeText(url); toast('Đã chép link. Người mở sẽ nhận cùng bàn bài ban đầu.');
   } catch { toast(`Link bàn bài: ${url}`); }
 };
-$('win-new').onclick = async () => { $('win-dialog').close(); await newGame(); };
+function showWin(summary) {
+  const journey = run.mode === 'journey';
+  const score = journey ? journeyScore(run, summary.score) : summary.score;
+  setText('win-title', journey ? `Hoàn thành Stage ${run.stage}!` : 'Bạn đã thắng!');
+  setText('win-summary', `${summary.moves} nước · ${clock(elapsed)} · ${score.toLocaleString('vi-VN')} điểm`);
+  setText('win-new', journey ? `Tiếp tục Stage ${run.stage + 1} →` : 'Thêm một ván nữa ↗');
+  if (!$('win-dialog').open) $('win-dialog').showModal();
+}
+$('win-new').onclick = async () => { $('win-dialog').close(); if (run.mode === 'journey') await startJourney(true); else await newGame(); };
 window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); if (!isIOS) { installPrompt = event; $('install').hidden = false; } });
 $('install').onclick = async () => { if (isIOS) { aboutDialog.showModal(); $('ios-install').scrollIntoView({ block: 'nearest' }); } else if (installPrompt) { await installPrompt.prompt(); installPrompt = null; $('install').hidden = true; } };
 function resumePolling() {
@@ -370,7 +428,7 @@ try {
   if (shouldResume && [1,2,4].includes(saved.replay.suits)) {
     try { localStorage.setItem('stillplay-spider-options',JSON.stringify({suits:saved.replay.suits})); } catch {}
     const restoredLevel = rankedDealLevel(saved.replay.seed, saved.replay.suits, saved.level);
-    if (restoredLevel) preferences.levels[saved.replay.suits] = restoredLevel;
+    if (restoredLevel && saved.journey?.mode !== 'journey') preferences.levels[saved.replay.suits] = restoredLevel;
   }
   openingDeal = validResumeSeed
     ? {seed: saved.replay.seed, suits: saved.replay.suits, level: saved.level}
@@ -380,13 +438,22 @@ try {
     initialDeal: validResumeSeed ? saved.replay.seed : null,
     deferOpening: true,
     motionDriver: document.documentElement.dataset.motionDriver,
-    onWin(summary) { playerStats.wins++; playerStats.best = Math.max(playerStats.best, summary.score); rememberStats(); setTimeout(() => { if (game?.state().status === 'won') void pwa?.safeBoundary(); }, 0); $('win-summary').textContent = `${summary.moves} nước · ${clock(elapsed)} · ${summary.score.toLocaleString('vi-VN')} điểm`; $('win-dialog').showModal(); }
+    onWin(summary) {
+      if (!winRecorded) playerStats.wins++;
+      winRecorded = true;
+      const score = run.mode === 'journey' ? journeyScore(run, summary.score) : summary.score;
+      playerStats.best = Math.max(playerStats.best, score); rememberStats();
+      update(); save(undefined, true); if (ready && !atHome) showWin(summary);
+      if (run.mode === 'free' && ready) setTimeout(() => { if (game?.state().status === 'won') void pwa?.safeBoundary(); }, 0);
+    },
+    onRequestNew: () => { void newGame(); },
+    canUndo: () => run.mode !== 'journey' || (!run.lost && game?.state().status !== 'won')
   });
   let resumed = false;
   if (shouldResume) {
     try {
       await game.loadReplay(saved.replay, { render: false });
-      resumed = true;
+      resumed = true; hasSavedGame = true; run = restoreJourney(saved.journey); winRecorded = saved.winRecorded === true;
       elapsed = Number.isFinite(saved.elapsed) ? Math.max(0,saved.elapsed) : 0;
       // Keep the difficulty settings used by New game in sync with the restored game.
       localStorage.setItem('stillplay-spider-options',JSON.stringify({suits:game.state().suits}));
@@ -398,10 +465,15 @@ try {
   fitBoard();
   lastTick = performance.now();
   update();
-  await revealStartup(game, { resumed });
+  const openBoard = Boolean(intent?.type === 'new' || (transaction && saved?.screen === 'board') || query.has('deal'));
+  if (openBoard) hasSavedGame = true;
+  if (openBoard) await revealStartup(game, { resumed });
+  else { await game.opening({ resume: true }); $('splash')?.remove(); }
   const boardObserver = new ResizeObserver(() => requestAnimationFrame(fitBoard));
   boardObserver.observe(document.querySelector('.sp-felt'));
-  ready = true; resumePolling();
+  ready = true;
+  if (!openBoard) showHome();
+  resumePolling();
   pwa = createPWA({ prepare: prepareUpdate, lock: lockUpdate, onError: toast, updated: Boolean(transaction),
     canOpenUpdate: () => ready && !interacted && !game.table.busy });
   $('sound').setAttribute('aria-pressed', String(soundEnabled));
