@@ -1,4 +1,4 @@
-# Spider Club — Cloudflare Workers
+# Spider Solitaire — Cloudflare Workers
 
 Bản Spider Solitaire có giao diện mới, dùng bộ luật C/WASM và tương tác kéo thả của [btahir/stillplay](https://github.com/btahir/stillplay). Upstream tại thời điểm làm bản này: `5b2051477345b165f611253dc61f3a6d9ca75002`.
 
@@ -73,7 +73,7 @@ Mở bằng `?deal=42&suits=1` để chia cùng một bàn bài. Link chia sẻ 
 
 PWA cache giao diện, JS và WASM để chơi offline sau khi đã mở thành công. Cài đặt PWA tùy trình duyệt; iOS dùng Share → Add to Home Screen.
 
-Android/Chrome hiển thị splash hệ thống trước khi HTML chạy. Manifest dùng `launch-icon-192.png` và `launch-icon-512.png` có khoảng đệm, cùng nền giấy với splash trong web. Logo web đặt giữa màn hình; CSS bàn bài tải song song, chỉ khởi tạo bàn sau khi các stylesheet sẵn sàng. Kích thước/vị trí splash hệ thống vẫn tùy thiết bị; web không thể thay nó bằng animation. Icon Apple và favicon dùng artwork riêng, không bị thu nhỏ theo khoảng đệm Android.
+Android/Chrome hiển thị splash hệ thống trước khi HTML chạy. Tên hiển thị là Spider Solitaire trên Home, manifest, iOS và Web Clip. Một ảnh nguồn `scripts/assets/app-icon.png` tạo favicon, icon 192/512 và maskable bằng `node scripts/build-launch-icons.mjs`; sau đó chạy `node scripts/build-splash.mjs` để cập nhật ảnh khởi động iOS. Icon maskable có khoảng đệm bảo vệ lá bài và con nhện khi launcher cắt hình tròn. Splash web dùng cùng icon, nền tím nhạt và bộ màu chung với Home. CSS bàn bài tải song song; chỉ khởi tạo bàn sau khi stylesheet sẵn sàng. Kích thước splash hệ thống tùy thiết bị. Giữ nguyên manifest id, URL, khóa lưu ván và identifier Web Clip để bản cập nhật tiếp tục dùng dữ liệu hiện có.
 
 Sau khi sửa thiết kế, chạy `node scripts/build-launch-icons.mjs` và `node scripts/build-splash.mjs` với Playwright/Chromium đã cài để tạo lại icon Android và ảnh khởi động iOS. Các PNG được commit nên CI build không cần trình duyệt. Android có thể tiếp tục dùng icon cũ cho đến khi Chrome cập nhật WebAPK; tải lại trang hoặc cập nhật service worker không tự thay splash hệ thống. Xem https://web.dev/articles/manifest-updates.
 

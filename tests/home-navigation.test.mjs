@@ -226,3 +226,35 @@ test('Blocked Journey resets stage and score, survives relaunch, and restarts at
   await expect(page.locator('#moves')).toHaveText('0');
   await page.close();
 });
+
+test('Touch navigation has no persistent button ring; keyboard focus and shared dialog theme remain visible', async () => {
+  const page = await open();
+  await expect(page.locator('.shell')).toBeFocused();
+  const header = await page.locator('.header').boundingBox();
+  const back = await page.locator('#new-game').boundingBox();
+  const actions = await page.locator('.header-actions').boundingBox();
+  assert(back.x + back.width < actions.x, 'header controls must stay on opposite sides');
+  assert(actions.y + actions.height <= header.y + header.height + 1, 'actions must fit inside the header');
+  assert.equal(await page.locator('#new-game').evaluate(el => getComputedStyle(el).outlineStyle), 'none');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#new-game')).toBeFocused();
+  assert.equal(await page.locator('#new-game').evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+  await page.tap('#new-game');
+  await expect(page.locator('#home-screen')).toBeFocused();
+  await page.tap('#continue-game');
+  await expect(page.locator('.shell')).toBeFocused();
+  assert.equal(await page.locator('#new-game').evaluate(el => getComputedStyle(el).outlineStyle), 'none');
+  for (const button of ['#table-settings', '#app-info']) {
+    await page.tap(button);
+    const theme = await page.locator('dialog[open]').evaluate(el => ({
+      surface: getComputedStyle(el).backgroundColor,
+      heading: getComputedStyle(el.querySelector('h2')).fontFamily,
+      paper: getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),
+    }));
+    assert.equal(theme.surface, 'rgb(244, 234, 244)');
+    assert.equal(theme.paper, '#f4eaf4');
+    assert.match(theme.heading, /Arial/);
+    await page.locator('dialog[open] .close').click();
+  }
+  await page.close();
+});
