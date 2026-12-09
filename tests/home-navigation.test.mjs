@@ -28,7 +28,10 @@ after(async () => { await browser?.close(); await new Promise(resolve => server?
 async function open() {
   const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   await page.goto(origin);
-  await page.waitForFunction(() => !document.querySelector('.shell').inert);
+  await page.waitForFunction(() => !document.body.hasAttribute('aria-busy'));
+  await expect(page.locator('#home-screen')).toBeVisible();
+  await page.click('#home-new-game');
+  await page.click('#apply-difficulty');
   await expect(page.locator('#new-game')).toBeEnabled();
   return page;
 }
@@ -64,11 +67,13 @@ test('Home New game confirms before replacing an active replay', async () => {
   await page.click('#new-game');
   const before = await saved(page);
   await page.click('#home-new-game');
+  await page.click('#apply-difficulty');
   await expect(page.locator('#confirm-dialog')).toBeVisible();
   await page.locator('#confirm-dialog .dialog-actions button[value="cancel"]').click();
   await expect(page.locator('#home-screen')).toBeVisible();
   assert.deepEqual((await saved(page)).replay, before.replay);
   await page.click('#home-new-game');
+  await page.click('#apply-difficulty');
   await page.locator('#confirm-dialog button[value="confirm"]').click();
   await expect(page.locator('.shell')).toBeVisible();
   await expect(page.locator('#moves')).toHaveText('0');
@@ -122,10 +127,102 @@ test('All twelve J/Q/K portraits decode and remain available offline', async () 
   if (process.env.UI_SCREENSHOT_DIR) await page.screenshot({path:`${process.env.UI_SCREENSHOT_DIR}/court-cards.png`});
   await page.context().setOffline(true);
   await page.reload();
-  await page.waitForFunction(() => !document.querySelector('.shell').inert);
+  await page.waitForFunction(() => !document.body.hasAttribute('aria-busy'));
   assert.equal(errors.length,0);
-  await page.click('#new-game');
   await expect(page.locator('#home-screen')).toBeVisible();
   if (process.env.UI_SCREENSHOT_DIR) await page.screenshot({path:`${process.env.UI_SCREENSHOT_DIR}/home.png`});
+  await page.close();
+});
+
+
+test('Journey starts at stage 1, reload opens Home and Continue preserves replay and score', async () => {
+  const page = await open();
+  await page.click('#new-game');
+  await page.click('#home-journey');
+  await expect(page.locator('#stage')).toHaveText('1');
+  await expect(page.locator('#score')).toHaveText('0');
+  await page.keyboard.press('d');
+  await expect(page.locator('#moves')).toHaveText('1');
+  await page.click('#new-game');
+  const before = await saved(page);
+  assert.equal(before.journey.mode, 'journey');
+  await page.reload();
+  await expect(page.locator('#home-screen')).toBeVisible();
+  await expect(page.locator('.shell')).toBeHidden();
+  await page.click('#continue-game');
+  await expect(page.locator('#stage')).toHaveText('1');
+  await expect(page.locator('#moves')).toHaveText('1');
+  assert.deepEqual((await saved(page)).replay, before.replay);
+  await page.click('#new-game');
+  await page.click('#home-journey');
+  await page.locator('#confirm-dialog button[value="confirm"]').click();
+  await expect(page.locator('#stage')).toHaveText('1');
+  await expect(page.locator('#moves')).toHaveText('0');
+  await expect(page.locator('#score')).toHaveText('0');
+  await page.close();
+});
+
+test('Won Journey restores at Home, advances once with cumulative score and blocks undo', async () => {
+  const { decodeProof } = await import('../scripts/build-ranked-deals.mjs');
+  const { createSpider } = await import('../src/spider-core.js');
+  const catalog = JSON.parse(await readFile(resolve(root, 'data/spider-ranked-deals.json'), 'utf8'));
+  const deal = catalog.deals.find(deal => deal.suits === 1);
+  const core = await createSpider({ seed: deal.seed, suits: 1 });
+  for (const action of decodeProof(deal.path)) {
+    if (action.type === 'deal') core.deal(); else core.move(action.from, action.to, action.count);
+  }
+  assert.equal(core.state().status, 'won');
+  const record = { schema:2, replay:core.replay(), elapsed:120, journey:{mode:'journey', stage:4, bank:900, lost:false}, winRecorded:true };
+  const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  await page.addInitScript(record => localStorage.setItem('spider-club-game-v1', JSON.stringify(record)), record);
+  await page.goto(origin);
+  await expect(page.locator('#home-screen')).toBeVisible();
+  await expect(page.locator('#win-dialog')).not.toBeVisible();
+  await page.click('#continue-game');
+  await expect(page.locator('#win-new')).toHaveText('Tiếp tục Stage 5 →');
+  await expect(page.locator('#undo')).toBeDisabled();
+  const total = Math.max(0,900 + core.state().score - 500);
+  await page.click('#win-new');
+  await expect(page.locator('#stage')).toHaveText('5');
+  await expect(page.locator('#score')).toHaveText(total.toLocaleString('vi-VN'));
+  await expect(page.locator('#moves')).toHaveText('0');
+  assert.equal((await saved(page)).journey.bank, total);
+  await page.close();
+});
+
+test('Blocked Journey resets stage and score, survives relaunch, and restarts at stage 1', async () => {
+  const { createSpider } = await import('../src/spider-core.js');
+  const core = await createSpider({ seed:4, suits:1 });
+  for (let step=0;step<46;step++) {
+    const hint=core.hints()[0];
+    if(hint.type==='deal') core.deal(); else core.move(hint.from,hint.to,hint.count);
+  }
+  assert.equal(core.state().isBlocked,true);
+  const record={schema:2,replay:core.replay(),elapsed:200,journey:{mode:'journey',stage:8,bank:2500,lost:false}};
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  await page.addInitScript(record => {
+    if (!localStorage.getItem('spider-club-game-v1')) localStorage.setItem('spider-club-game-v1',JSON.stringify(record));
+  },record);
+  await page.goto(origin);
+  await expect(page.locator('#home-screen')).toBeVisible();
+  await page.click('#continue-game');
+  await expect(page.locator('#loss-dialog')).toBeVisible();
+  await expect(page.locator('#score')).toHaveText('0');
+  await expect(page.locator('#stage')).toHaveText('1');
+  await expect(page.locator('#undo')).toBeDisabled();
+  await page.click('#loss-home');
+  const stored=await saved(page);
+  assert.equal(stored.journey.bank,0);
+  assert.equal(stored.journey.lost,true);
+  await page.evaluate(()=>sessionStorage.clear());
+  await page.reload();
+  await expect(page.locator('#home-screen')).toBeVisible();
+  await page.click('#continue-game');
+  await expect(page.locator('#loss-dialog')).toBeVisible();
+  await page.click('#loss-restart');
+  await expect(page.locator('#loss-dialog')).not.toBeVisible();
+  await expect(page.locator('#stage')).toHaveText('1');
+  await expect(page.locator('#score')).toHaveText('0');
+  await expect(page.locator('#moves')).toHaveText('0');
   await page.close();
 });

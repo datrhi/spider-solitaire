@@ -58,6 +58,10 @@ after(async () => { await browser?.close(); await new Promise(resolve => server?
 const running = page => page.locator('meta[name="spider-build"]').getAttribute('content');
 async function opened(page) {
   await page.waitForFunction(() => !document.body.hasAttribute('aria-busy'));
+  if (await page.locator('#home-screen').isVisible()) {
+    if (await page.locator('#continue-game').isEnabled()) await page.locator('#continue-game').click();
+    else { await page.locator('#home-new-game').click(); await page.locator('#apply-difficulty').click(); }
+  }
   await page.waitForFunction(() => localStorage.getItem('spider-club-game-v1'));
 }
 async function installed(page) {
@@ -115,7 +119,7 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     assert.equal(await page.locator('#moves').textContent(), '1');
     await page.locator('#undo').click();
     await page.waitForFunction(() => document.querySelector('#moves').textContent === '2');
-    await page.locator('#new-game').click(); await page.locator('#home-new-game').click(); await page.locator('#confirm-dialog [value="confirm"]').click();
+    await page.locator('#new-game').click(); await page.locator('#home-new-game').click(); await page.locator('#apply-difficulty').click(); await page.locator('#confirm-dialog [value="confirm"]').click();
     await page.waitForFunction(() => document.querySelector('#moves').textContent === '0');
     assert.notEqual((await saved(page)).replay.seed, beforeSave.replay.seed);
     await context.setOffline(false);
@@ -202,7 +206,7 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     await peer.locator('#app-info').click();
     assert.equal(await peer.locator('#automatic-updates').isChecked(), false);
     await peer.locator('#about-dialog .close').click();
-    await peer.locator('#new-game').click(); await peer.locator('#home-new-game').click(); await peer.locator('#confirm-dialog [value="confirm"]').click();
+    await peer.locator('#new-game').click(); await peer.locator('#home-new-game').click(); await peer.locator('#apply-difficulty').click(); await peer.locator('#confirm-dialog [value="confirm"]').click();
     await peer.waitForFunction(() => document.querySelector('#moves').textContent === '0');
     assert.equal(await running(peer), builds.C.build);
     assert.equal(await peer.locator('#update-feedback').isVisible(), false);
@@ -211,7 +215,7 @@ test('production PWA lifecycle: offline shell, atomic update, failure, multi-cli
     await peer.locator('#about-dialog .close').click();
     assert.equal(await running(peer), builds.C.build);
     // Changing the preference does not apply mid-game; the next boundary does.
-    await peer.locator('#new-game').click(); await peer.locator('#home-new-game').click();
+    await peer.locator('#new-game').click(); await peer.locator('#home-new-game').click(); await peer.locator('#apply-difficulty').click();
     await peer.locator('#update-feedback').waitFor({ state: 'visible' });
     assert.match(await peer.locator('#update-feedback-title').textContent(), /tự động/);
     assert.equal(await peer.locator('#update-progress').isVisible(), true);
@@ -362,7 +366,7 @@ test('iOS Web Clip has its own install guide, matching icon and Safari handoff',
         Object.defineProperty(navigator, 'maxTouchPoints', { value: 5 });
       });
       const page = await context.newPage();
-      await page.goto(origin); await opened(page);
+      await page.goto(origin + '/?deal=93&suits=1'); await opened(page);
       assert.equal(await page.locator('#webclip-install').isVisible(), ios, platform);
       if (!ios) continue;
       assert.equal(await page.locator('#install').isVisible(), false);
@@ -387,7 +391,7 @@ test('iOS Web Clip has its own install guide, matching icon and Safari handoff',
       await page.locator('#webclip-dialog .close').click();
       assert.equal(await page.locator('#webclip-dialog').isVisible(), false);
       if (platform === 'safari') {
-        await page.goto(origin + '/?install=webclip'); await opened(page);
+        await page.goto(origin + '/?install=webclip&deal=93&suits=1'); await opened(page);
         assert.equal(await page.locator('#webclip-dialog').isVisible(), true);
         await page.mouse.click(1, 1);
         assert.equal(await page.locator('#webclip-dialog').isVisible(), false);
@@ -406,7 +410,7 @@ test('reference table fits phones and landscape; all ranks including 10 share a 
   try {
     for (const [width, height] of [[320,568], [390,844], [430,932], [844,390], [1440,900]]) {
       await page.setViewportSize({ width, height });
-      await page.goto(origin); await opened(page);
+      await page.goto(origin + '/?deal=93&suits=1'); await opened(page);
       const bounds = await page.evaluate(() => {
         const felt = document.querySelector('.sp-felt').getBoundingClientRect();
         const stock = document.querySelector('.sp-stock').getBoundingClientRect();
@@ -451,5 +455,30 @@ test('reference table fits phones and landscape; all ranks including 10 share a 
     await page.locator('#help').click();
     assert.equal(await page.locator('#help-dialog').isVisible(), true);
     assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('automatic update on reopening keeps Home and preserves the Journey', { timeout:60000 }, async () => {
+  deployment='A'; fault=''; slow=false;
+  const context=await browser.newContext({reducedMotion:'reduce'});
+  try {
+    const page=await context.newPage(); await ready(page);
+    await page.locator('#new-game').click();
+    await page.locator('#home-journey').click();
+    await page.keyboard.press('d');
+    await page.waitForFunction(()=>document.querySelector('#moves').textContent==='1');
+    await page.locator('#new-game').click();
+    const previous=await saved(page);
+    deployment='B'; await check(page);
+    await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.waiting));
+    await page.reload();
+    await page.waitForFunction(build=>document.querySelector('meta[name="spider-build"]')?.content===build,builds.B.build);
+    await page.waitForFunction(()=>!document.body.hasAttribute('aria-busy'));
+    assert.equal(await page.locator('#home-screen').isVisible(),true);
+    assert.deepEqual((await saved(page)).replay,previous.replay);
+    assert.deepEqual((await saved(page)).journey,previous.journey);
+    await page.locator('#continue-game').click();
+    assert.equal(await page.locator('#stage').textContent(),'1');
+    assert.equal(await page.locator('#moves').textContent(),'1');
   } finally { await context.close(); }
 });

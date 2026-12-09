@@ -190,3 +190,23 @@ Nút tải riêng cạnh thông tin ứng dụng chỉ xuất hiện trên iPhon
 Safari tải profile trực tiếp; PWA và trình duyệt khác có liên kết mở trang `/?install=webclip` để tiếp tục bằng Safari. Nếu iOS chọn trình duyệt khác, hướng dẫn yêu cầu chép địa chỉ sang Safari. Sau khi bấm tải, các bước cài thủ công vẫn hiển thị và được mở lại nếu trang tải lại trong cùng phiên. Không suy ra tải/cài thành công từ sự kiện click. Chỉ iOS xác nhận cài đặt; cần thử profile thực tế trên iPhone.
 
 Tham khảo luồng tải rồi xem hướng dẫn/minh họa của [JarhomChen/webclip](https://github.com/JarhomChen/webclip/blob/master/install.html) và giao diện tạo profile của [aolose/webClip](https://github.com/aolose/webClip). Phần hướng dẫn được viết riêng, đối chiếu [cách cài profile của Apple](https://support.apple.com/en-gb/102400); không dùng các bước cài chứng chỉ hay mobileprovision của dự án tham khảo.
+
+### Hành trình (stage mode)
+
+Home opens on every normal launch; Continue restores the saved mode and board.
+Ván tự do keeps the existing suit/difficulty selection. Hành trình uses one suit,
+starts at stage 1 with zero points, and banks earned points after each win without
+adding the core's 500-point starting allowance again. Each move/undo still costs
+one point and each completed run earns 100. Points never fall below zero.
+A proven blocked board ends the journey, resets points and returns progression to
+stage 1. A fresh journey also resets points; going Home or closing the app does not.
+
+Stages 1–3 use easy deals, 4–6 medium, 7–9 hard, and 10+ hell. Within each tier,
+consecutive stage bands increase recovery difficulty, hidden-card pressure and
+time to an empty column. Stage 15 onward samples the hardest verified band.
+Regenerate the compact ordered catalog after changing ratings with
+`node scripts/build-journey-deals.mjs`.
+
+Weekly best scores are local to this device, separate for each mode, and reset on
+Monday in the device's local timezone. Time and move counts describe the current
+stage; only points carry over. Stage mode locks undo after a win or a loss.

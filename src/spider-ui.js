@@ -172,7 +172,7 @@ const SHORTCUTS = [
   ['Ctrl / ⌘ + Z', 'Undo'], ['Arrow keys · Enter', 'Pick up and put down'], ['F2', 'New game'], ['F1', 'How to play'],
 ];
 
-export async function mountSpider(container, { daily = false, chrome = false, onWin = () => {}, onStart = () => {}, onLose = () => {}, sound = () => {}, cardArt = null, backArt = null, stockSpread = 0.2, autoMoveOnTap = false, motionDriver = 'auto', chooseDeal = randomDeal, initialDeal = null, deferOpening = false } = {}) {
+export async function mountSpider(container, { daily = false, chrome = false, onWin = () => {}, onStart = () => {}, onLose = () => {}, onRequestNew = null, canUndo = () => true, sound = () => {}, cardArt = null, backArt = null, stockSpread = 0.2, autoMoveOnTap = false, motionDriver = 'auto', chooseDeal = randomDeal, initialDeal = null, deferOpening = false } = {}) {
   injectStyles();
   const params = new URLSearchParams(location.search);
   const settings = loadSettings();
@@ -618,6 +618,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     await dealt;
   }
   function undo() {
+    if (!canUndo()) return false;
     if (!engine.undo()) { announce('You are at the start of this deal.'); return false; }
     ticket += 1;
     table.clearCascade();
@@ -693,7 +694,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     if (name === 'menu-game' || name === 'menu-help') { toggleMenu(name.slice(5)); return; }
     if (name === 'cancel-dialog') { host.querySelector('dialog[open]')?.close(); return; }
     closeMenus();
-    if (name === 'new') newGame();
+    if (name === 'new') { if (onRequestNew) onRequestNew(); else newGame(); }
     else if (name === 'same') newGame(engine.state().seed, { keepDaily: true });
     else if (['deal', 'options', 'help', 'about'].includes(name)) showDialog(name);
     else if (name === 'undo') undo();
@@ -735,7 +736,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
       return;
     }
     const key = event.key.toLowerCase();
-    if (event.key === 'F2') { event.preventDefault(); newGame(); }
+    if (event.key === 'F2') { event.preventDefault(); if (onRequestNew) onRequestNew(); else newGame(); }
     else if (event.key === 'F1') { event.preventDefault(); showDialog('help'); }
     else if ((event.ctrlKey || event.metaKey) && key === 'z' && !event.shiftKey) { event.preventDefault(); undo(); }
     else if (event.ctrlKey || event.metaKey || event.altKey) return;

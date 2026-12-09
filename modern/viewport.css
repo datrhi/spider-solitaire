@@ -143,3 +143,8 @@ body.app.at-home{background:#f4eaf4;color:#535169}
 .home-extra-panel h2{font-size:25px}.home-extra-panel p{font-size:14px;color:#928799}
 .home-extra-panel dl>div{display:flex;justify-content:space-between;gap:12px;margin:16px 0}.home-extra-panel dd{font-weight:700;margin:0}
 @media(max-height:600px){.home-screen{padding-top:12px}.home-features{max-width:440px;width:100%;margin:auto}.feature-card{min-height:100px;gap:6px}.feature-art{font-size:24px}.home-main-panel{min-height:200px;gap:8px}.home-title h1{font-size:28px}.home-record{font-size:23px}.home-play-actions{gap:6px}.continue-game,.home-new-game{min-height:40px}.home-nav{margin-top:0;padding:4px 0}.home-extra-panel{min-height:200px;padding:8px}}
+
+.mode-description{font-size:12px;line-height:1.4;color:#827787;margin:-5px 0 0}
+.stats>div>span{letter-spacing:0;overflow-wrap:anywhere}
+#stage{font-variant-numeric:tabular-nums}
+#loss-dialog button{width:100%;margin-top:12px}
