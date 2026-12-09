@@ -297,7 +297,11 @@ test('Home information is an inline tab with shared settings and a persistent na
     await page.setViewportSize(viewport);
     for (const tab of ['main','daily','profile']) {
       await page.click(`[data-home-tab="${tab}"]`);
-      await page.click('#home-app-info');
+      if (tab === 'profile') {
+        // The profile content must reserve its full height above navigation,
+        // including on short landscape screens. Use a real pointer click.
+        await page.click('#home-about');
+      } else await page.click('#home-app-info');
       await expect(page.locator('#home-app-info')).toHaveAttribute('aria-current', 'page');
       await expect(page.locator('#home-app-info')).not.toHaveAttribute('aria-haspopup', 'dialog');
       await expect(page.locator('#home-info-panel')).toBeVisible();
