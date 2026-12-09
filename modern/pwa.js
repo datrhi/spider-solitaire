@@ -127,8 +127,11 @@ export function createPWA({ prepare, lock, onError, canOpenUpdate = () => false,
     $('about-update').hidden = !pending;
     $('download-update').hidden = !available || Boolean(pending);
     $('download-update').disabled = manualDownloading || applying || preferenceChanging;
-    $('app-info-badge').hidden = !candidate;
-    $('app-info').ariaLabel = $('app-info').title = candidate ? text.infoUpdate : text.info;
+    for (const id of ['app-info', 'home-app-info']) {
+      const button = $(id), badge = $(`${id}-badge`);
+      if (badge) badge.hidden = !candidate;
+      if (button) button.ariaLabel = button.title = candidate ? text.infoUpdate : text.info;
+    }
     $('update-detail').hidden = !candidate;
     $('about-update').disabled = applying || preferenceChanging;
     toggle.checked = preferences.automatic;

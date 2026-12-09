@@ -379,3 +379,27 @@ test('blocked search detects the reported board despite legal sideways moves', a
   assert.equal(isSpiderBlocked(state([[13, 12, 11, 10, 9, 8, 7], [6, 5, 4, 3, 2, 1]])), false, 'can complete a run');
   assert.equal(isSpiderBlocked(state([[5, 4], [5]])), true, 'only equivalent parents remain');
 });
+
+
+test('December 9 screenshot is playable: uncover the ace and finish column seven', async () => {
+  const { isSpiderBlocked } = await import('../src/spider-blocked.js');
+  const rows = [
+    [null, null, null, 13, 12, 11, 10, 9, 8, 7], [null, 13],
+    [null, null, null, null, 2, 9, 8, 7], [5], [11, 1, 2],
+    [9, 8, 7, 6, 5, 4, 3], [null, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2],
+    [null, null, null, 8, 6, 5, 4, 2], [null, 13], [5, 4, 3, 2],
+  ];
+  const board = { status: 'playing', stock: 0, columns: rows.map(row => row.map(rank => ({
+    card: rank === null ? null : 38 + rank, faceUp: rank !== null,
+  }))) };
+  assert.equal(isSpiderBlocked(board), false, 'must not end the Journey on this board');
+  function move(from, to) {
+    const source = board.columns[from], target = board.columns[to];
+    assert.equal(target.at(-1).card % 13, source.at(-1).card % 13 + 1);
+    target.push(source.pop());
+  }
+  move(4, 5); // 2 from column 5 onto 3 in column 6, exposing A.
+  move(4, 6); // A onto 2 in column 7 completes K–A.
+  assert.deepEqual(board.columns[6].slice(-13).map(card => card.card % 13 + 1),
+    [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+});

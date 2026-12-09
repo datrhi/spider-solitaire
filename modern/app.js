@@ -163,6 +163,14 @@ function update() {
   save(state);
 }
 function translate(message) {
+  if (message.startsWith('An empty column')) return 'Cột trống. Có thể chuyển bất kỳ lá hoặc cụm bài hợp lệ vào đây.';
+  if (message.startsWith('That card is face down')) return 'Lá bài đang úp. Chuyển các lá phía trên để lật lá này.';
+  if (message.startsWith('You are at the start')) return 'Đang ở đầu ván, chưa có nước đi để hoàn tác.';
+  if (message.startsWith('Take another look')) return 'Xem lại bàn bài. Bấm Gợi ý để tìm nước đi.';
+  if (message.startsWith('Today’s deal')) return 'Ván hằng ngày dùng 1 chất và giống nhau cho mọi người.';
+  if (message.startsWith('A run of')) return `Đã hoàn thành ${game.state().completed.length}/8 bộ bài. Được cộng 100 điểm.`;
+  if (/^(The eighth run|All eight runs|You won deal|Every card is home)/.test(message)) return 'Đã hoàn thành cả 8 bộ bài. Bạn đã thắng!';
+  if (/^\d+ runs? of 8 complete/.test(message)) return `Đã hoàn thành ${game.state().completed.length}/8 bộ bài.`;
   if (message.startsWith('Build each suit')) return 'Chạm một lá để tự ghép vào cột hợp lệ đầu tiên từ trái sang phải.';
   if (message.startsWith('No matching card')) return 'Chưa có lá lớn hơn một bậc để ghép. Thử lá khác hoặc kéo sang cột trống.';
   if (message.startsWith('A fresh deal')) return 'Một bàn bài mới. Chúc bạn có một ván thật hay.';
@@ -264,7 +272,7 @@ $('loss-home').onclick = () => { $('loss-dialog').close(); showHome(); };
 $('loss-dialog').addEventListener('cancel', event => { event.preventDefault(); $('loss-dialog').close(); showHome(); });
 $('home-new-game').onclick = () => { $('difficulty').click(); };
 $('home-challenge').onclick = () => { $('difficulty').click(); draftSuits = 1; draftLevel = 'hell'; renderDealChoices(); };
-$('home-about').onclick = () => $('about-dialog').showModal();
+$('home-app-info').onclick = $('home-about').onclick = () => $('about-dialog').showModal();
 for (const button of document.querySelectorAll('[data-home-tab]')) button.onclick = () => selectHomeTab(button.dataset.homeTab);
 async function playDaily() {
   if (!ready || updateLock || game.table.busy || !(await confirmNew())) return;

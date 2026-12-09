@@ -53,10 +53,10 @@ body.app {
 .app .sp-done-slot { opacity: 0; }
 .app .sp-stock .ct-card:hover .ct-face { translate: none; }
 .app .sp-card.sp-blocked .ct-face::after { background: #18132240; }
-.notice { flex: none; min-height: 20px; height: 20px; padding: 2px 8px; overflow: hidden; font-size: 10px; line-height: 1.5; color: #dcf0d6; }
+.notice { display: block; flex: none; min-height: 34px; height: auto; padding: 3px 8px; overflow-wrap: anywhere; font-size: 10px; line-height: 1.5; color: #dcf0d6; }
 .toolbar { position: static; flex: none; display: flex; justify-content: center; min-height: 96px; margin: 0; padding: 8px 0 4px; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .tools { display: flex; flex: 0 1 350px; justify-content: space-around; align-items: center; gap: 20px; }
-.tools button { flex: none; display: flex; flex-direction: column; justify-content: center; gap: 7px; min-width: 84px; min-height: 80px; padding: 0; color: #fff; background: none; border: 0; font-size: 14px; font-weight: 600; }
+.tools button { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 84px; min-height: 80px; padding: 0; color: #fff; background: none; border: 0; font-size: 14px; font-weight: 600; }
 .tools button:hover:not(:disabled) { background: none; }
 .tools button > .tool-disc { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #056111a6; }
 .tools button:hover:not(:disabled) .tool-disc { background: #075b16; }
@@ -97,7 +97,7 @@ dialog { max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behav
   .progress-dots { display: none; }
   .app .spider-root { --sp-gap: 4px; }
   .app .sp-bottom { margin-bottom: 5px; }
-  .notice { height: 16px; min-height: 16px; font-size: 9px; }
+  .notice { min-height: 29px; font-size: 9px; }
   .toolbar { min-height: 55px; padding-block: 2px; }
   .tools { flex-basis: 260px; }
   .tools button { min-height: 50px; flex-direction: row; gap: 9px; }
@@ -128,7 +128,7 @@ body.app.at-home{background:var(--paper);color:var(--ink)}
 .continue-game{background:var(--primary);color:white;box-shadow:0 3px 9px #42b3371a}
 .home-new-game{background:#ffffff1c;color:var(--green);box-shadow:0 8px 16px #b9a8b410}
 .home-nav{display:flex;flex:none;justify-content:space-around;gap:8px;padding:17px 0 9px;margin-top:12px}
-.home-nav button{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:var(--muted);font-size:11px;padding:8px;min-width:76px}
+.home-nav button{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:var(--muted);font-size:11px;padding:8px 4px;min-width:0;flex:1}
 .home-nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .home-nav button[aria-current]{color:var(--green)}
 .home-nav button[aria-current] svg{fill:var(--selected)}
@@ -141,3 +141,6 @@ body.app.at-home{background:var(--paper);color:var(--ink)}
 .stats>div>span{letter-spacing:0;overflow-wrap:anywhere}
 #stage{font-variant-numeric:tabular-nums}
 #loss-dialog button{width:100%;margin-top:12px}
+
+.home-info-icon { position: relative; display: grid; place-items: center; }
+.home-info-icon .update-badge { border-color: var(--paper); }
