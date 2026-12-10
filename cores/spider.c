@@ -44,6 +44,7 @@ static unsigned history_head;
 static unsigned history_count;
 static uint32_t game_seed;
 static int suit_count = 1;
+static int allow_empty_deal;
 static uint32_t actions_taken;      /* moves, deals and undos; each costs a point */
 static uint32_t last_flips;         /* bit per column flipped by the last action */
 static uint32_t last_completed;     /* bit per column that completed a run in the last action */
@@ -264,10 +265,12 @@ int sp_move(int from, int to, int count) {
     return 1;
 }
 
-/* Classic rule: a row can be dealt only when every column holds a card. */
+/* This rule belongs to the game, including hints and blocked-state checks. */
+void sp_set_allow_empty_deal(int allowed) { allow_empty_deal = allowed != 0; }
 int sp_can_deal(void) {
     if (sp_status() || position.stock_length < COLUMNS) return 0;
-    for (int c = 0; c < COLUMNS; ++c) if (!position.length[c]) return 0;
+    if (!allow_empty_deal)
+        for (int c = 0; c < COLUMNS; ++c) if (!position.length[c]) return 0;
     return 1;
 }
 

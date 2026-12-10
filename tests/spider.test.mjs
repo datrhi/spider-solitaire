@@ -403,3 +403,42 @@ test('December 9 screenshot is playable: uncover the ace and finish column seven
   assert.deepEqual(board.columns[6].slice(-13).map(card => card.card % 13 + 1),
     [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
 });
+
+
+test('optional empty-column dealing stays consistent through hints, undo, replay and new games', async () => {
+  const classic = await createSpider({ seed: 1, suits: 1 });
+  for (let step = 0; step < 400; step++) {
+    const before = classic.state();
+    if (before.stock && before.columns.some(column => !column.length)) {
+      assert.equal(classic.canDeal(), false);
+      const legacy = classic.replay();
+      delete legacy.allowEmptyDeal;
+      assert.equal((await loadSpiderReplay(legacy)).state().allowEmptyDeal, false);
+      const relaxed = await loadSpiderReplay({ ...legacy, allowEmptyDeal: true });
+      assert.equal(relaxed.canDeal(), true);
+      assert.equal(relaxed.state().isBlocked, false);
+      assert.ok(relaxed.hints().some(hint => hint.type === 'deal'));
+      assert.equal(relaxed.deal(), true);
+      const dealt = assertInvariants(relaxed);
+      assert.equal(dealt.stock, before.stock - 10);
+      assert.ok(dealt.columns.every(column => column.length > 0));
+      assert.deepEqual((await loadSpiderReplay(relaxed.replay())).state(), relaxed.state());
+      assert.equal(relaxed.undo(), true);
+      assert.deepEqual(relaxed.state().columns, before.columns);
+      assert.equal(relaxed.state().stock, before.stock);
+      assert.equal(relaxed.canDeal(), true);
+      assert.deepEqual((await loadSpiderReplay(relaxed.replay())).state(), relaxed.state());
+      relaxed.newGame({ seed: 5 });
+      assert.equal(relaxed.state().allowEmptyDeal, true);
+      for (let i = 0; i < 5; i++) assert.equal(relaxed.deal(), true);
+      assert.equal(relaxed.deal(), false);
+      relaxed.newGame({ seed: 1, allowEmptyDeal: false });
+      assert.equal(relaxed.state().allowEmptyDeal, false);
+      return;
+    }
+    const hint = classic.hints()[0];
+    if (!hint) break;
+    if (hint.type === 'deal') classic.deal(); else classic.move(hint.from, hint.to, hint.count);
+  }
+  assert.fail('expected an empty column before stock runs out');
+});

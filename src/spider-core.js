@@ -47,8 +47,9 @@ function column(value) {
 
 function copy(value) { return JSON.parse(JSON.stringify(value)); }
 
-export async function createSpider({ seed = 1, suits = 1 } = {}) {
+export async function createSpider({ seed = 1, suits = 1, allowEmptyDeal = false } = {}) {
   validOptions(seed, suits);
+  allowEmptyDeal = allowEmptyDeal === true;
   const instance = await WebAssembly.instantiate(await wasmModule(), {});
   const core = instance.exports;
   let actions = [];
@@ -56,6 +57,7 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
   let hintMoves = -1;
   let blockedAt = -1, blocked = false;
   core.sp_new(seed >>> 0, suits);
+  core.sp_set_allow_empty_deal(allowEmptyDeal ? 1 : 0);
 
   function hintAt(index) {
     const from = core.sp_hint_part(index, 0);
@@ -89,7 +91,9 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
       const nextSeed = options.seed ?? 1;
       const nextSuits = options.suits ?? core.sp_suits();
       validOptions(nextSeed, nextSuits);
+      allowEmptyDeal = options.allowEmptyDeal === undefined ? allowEmptyDeal : options.allowEmptyDeal === true;
       core.sp_new(nextSeed >>> 0, nextSuits);
+      core.sp_set_allow_empty_deal(allowEmptyDeal ? 1 : 0);
       actions = [];
       hintMoves = -1;
       blockedAt = -1;
@@ -109,6 +113,7 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
       const state = {
         seed: core.sp_seed() >>> 0,
         suits: core.sp_suits(),
+        allowEmptyDeal,
         status: core.sp_status() ? 'won' : 'playing',
         score: core.sp_score(),
         moves: core.sp_moves(),
@@ -205,7 +210,7 @@ export async function createSpider({ seed = 1, suits = 1 } = {}) {
     isWon() { return core.sp_status() === 1; },
 
     replay() {
-      return { version: 1, game: 'spider', seed: core.sp_seed() >>> 0, suits: core.sp_suits(), actions: copy(actions) };
+      return { version: 1, game: 'spider', seed: core.sp_seed() >>> 0, suits: core.sp_suits(), allowEmptyDeal, actions: copy(actions) };
     },
   };
   api.getState = api.state;
@@ -220,7 +225,7 @@ export async function loadSpiderReplay(input) {
   }
   validOptions(replay.seed, replay.suits);
   if (replay.actions.length > MAX_ACTIONS) throw new RangeError(`Replay exceeds ${MAX_ACTIONS} actions`);
-  const game = await createSpider({ seed: replay.seed, suits: replay.suits });
+  const game = await createSpider({ seed: replay.seed, suits: replay.suits, allowEmptyDeal: replay.allowEmptyDeal === true });
   replay.actions.forEach((action, index) => {
     let applied = false;
     if (action && action.type === 'move') {
