@@ -343,3 +343,91 @@ test('Home information is an inline tab with shared settings and a persistent na
   await expect(page.locator('#about-dialog')).not.toBeVisible();
   await page.close();
 });
+
+test('Settings draft preserves the game; saving changed rules clears it and persists for all modes', async () => {
+  const page = await open();
+  await page.keyboard.press('d');
+  await expect(page.locator('#moves')).toHaveText('1');
+  await page.click('#new-game');
+  const before = await saved(page);
+  await page.click('[data-home-tab="settings"]');
+  await expect(page.locator('#home-settings-panel')).toBeVisible();
+  await expect(page.locator('#allow-empty-deal')).not.toBeChecked();
+  await expect(page.locator('#save-game-settings')).toBeDisabled();
+  await page.check('#allow-empty-deal');
+  await page.uncheck('#allow-empty-deal');
+  await expect(page.locator('#save-game-settings')).toBeDisabled();
+  await page.check('#allow-empty-deal');
+  await page.click('[data-home-tab="main"]');
+  assert.deepEqual((await saved(page)).replay, before.replay);
+  await page.click('[data-home-tab="settings"]');
+  await expect(page.locator('#allow-empty-deal')).not.toBeChecked();
+  await page.check('#allow-empty-deal');
+  await page.click('#save-game-settings');
+  await expect(page.locator('#game-settings-status')).toContainText('Đã lưu');
+  assert.equal(await saved(page), null);
+  assert.equal(await page.evaluate(() => localStorage.getItem('spider-club-game-v1')), null);
+  // Simulate a stale tab copy; it must never resurrect the old-rule game.
+  await page.evaluate(record => sessionStorage.setItem('spider-club-game-v1',JSON.stringify(record)),before);
+  await page.reload();
+  await expect(page.locator('#continue-game')).toBeDisabled();
+  await page.click('[data-home-tab="settings"]');
+  await expect(page.locator('#allow-empty-deal')).toBeChecked();
+  for (const viewport of [{width:320,height:568},{width:844,height:390}]) {
+    await page.setViewportSize(viewport);
+    await page.locator('#save-game-settings').scrollIntoViewIfNeeded();
+    await expect(page.locator('#save-game-settings')).toBeInViewport();
+    await expect(page.locator('.home-nav')).toBeInViewport();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.click('[data-home-tab="main"]');
+  await page.click('#home-new-game'); await page.click('#apply-difficulty');
+  await expect(page.locator('#new-game')).toBeEnabled();
+  assert.equal((await saved(page)).replay.allowEmptyDeal, true);
+  await page.click('#new-game'); await page.click('#home-daily');
+  await expect(page.locator('#new-game')).toBeEnabled();
+  assert.equal((await saved(page)).replay.allowEmptyDeal, true);
+  await page.click('#new-game'); await page.click('#home-journey');
+  await expect(page.locator('#new-game')).toBeEnabled();
+  assert.equal((await saved(page)).replay.allowEmptyDeal, true);
+  await page.keyboard.press('d'); await expect(page.locator('#moves')).toHaveText('1');
+  await page.click('#new-game'); await page.click('[data-home-tab="settings"]');
+  await page.uncheck('#allow-empty-deal'); await page.click('#save-game-settings');
+  await page.click('[data-home-tab="main"]'); await page.click('#home-journey');
+  await expect(page.locator('#stage')).toHaveText('1');
+  await expect(page.locator('#moves')).toHaveText('0');
+  assert.equal((await saved(page)).replay.allowEmptyDeal, false);
+  await page.close();
+});
+
+test('Empty-column stock action, hints, undo and reload use the saved game rule', async () => {
+  const { createSpider } = await import('../src/spider-core.js');
+  const core = await createSpider({seed:1, suits:1, allowEmptyDeal:true});
+  for (let i=0; i<400 && !core.state().columns.some(column => !column.length); i++) {
+    const hint = core.hints()[0];
+    if (hint.type === 'deal') core.deal(); else core.move(hint.from,hint.to,hint.count);
+  }
+  assert.ok(core.state().columns.some(column => !column.length));
+  const moves = core.state().moves, stock = core.state().dealsLeft;
+  const record = {schema:2, settingsRevision:'test-rules', replay:core.replay(), elapsed:10};
+  const page = await browser.newPage({viewport:{width:390,height:844}, reducedMotion:'reduce'});
+  await page.addInitScript(record => {
+    if (!localStorage.getItem('spider-club-game-settings-v1')) {
+      localStorage.setItem('spider-club-game-settings-v1',JSON.stringify({allowEmptyDeal:true,revision:'test-rules'}));
+      localStorage.setItem('spider-club-game-v1',JSON.stringify(record));
+    }
+  },record);
+  await page.goto(origin);
+  await expect(page.locator('#continue-game')).toBeEnabled();
+  await page.click('#continue-game');
+  await page.click('.sp-stock');
+  await expect(page.locator('#moves')).toHaveText(String(moves+1));
+  await expect(page.locator('#stock-label')).toHaveText(`${stock-1} lượt chia còn lại`);
+  await page.click('#undo');
+  await expect(page.locator('#stock-label')).toHaveText(`${stock} lượt chia còn lại`);
+  await page.reload(); await page.click('#continue-game');
+  await page.keyboard.press('d');
+  await expect(page.locator('#stock-label')).toHaveText(`${stock-1} lượt chia còn lại`);
+  await page.close();
+});

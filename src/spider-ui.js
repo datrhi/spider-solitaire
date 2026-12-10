@@ -173,7 +173,7 @@ const SHORTCUTS = [
   ['Ctrl / ⌘ + Z', 'Undo'], ['Arrow keys · Enter', 'Pick up and put down'], ['F2', 'New game'], ['F1', 'How to play'],
 ];
 
-export async function mountSpider(container, { daily = false, chrome = false, onWin = () => {}, onStart = () => {}, onLose = () => {}, onRequestNew = null, canUndo = () => true, sound = () => {}, cardArt = null, backArt = null, stockSpread = 0.2, autoMoveOnTap = false, motionDriver = 'auto', chooseDeal = randomDeal, initialDeal = null, deferOpening = false } = {}) {
+export async function mountSpider(container, { daily = false, chrome = false, onWin = () => {}, onStart = () => {}, onLose = () => {}, onRequestNew = null, canUndo = () => true, sound = () => {}, cardArt = null, backArt = null, stockSpread = 0.2, autoMoveOnTap = false, motionDriver = 'auto', chooseDeal = randomDeal, initialDeal = null, allowEmptyDeal = false, deferOpening = false } = {}) {
   injectStyles();
   const params = new URLSearchParams(location.search);
   const settings = loadSettings();
@@ -181,7 +181,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
   if (!daily && SUIT_CHOICES.includes(requestedSuits)) settings.suits = requestedSuits;
   const requestedDeal = Number(params.get('deal'));
   const firstDeal = daily ? dailyDeal() : validDeal(requestedDeal) ? requestedDeal : initialDeal ?? chooseDeal(settings.suits);
-  let engine = await createSpider({ seed: firstDeal, suits: daily ? 1 : settings.suits });
+  let engine = await createSpider({ seed: firstDeal, suits: daily ? 1 : settings.suits, allowEmptyDeal });
 
   let fidelity = 'crisp';
   let destroyed = false;
@@ -605,7 +605,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     ticket += 1;
     const seed = deal ?? (daily ? dailyDeal() : chooseDeal(settings.suits));
     if (deal !== null && !keepDaily) daily = false;
-    const state = engine.newGame({ seed, suits: daily ? 1 : settings.suits });
+    const state = engine.newGame({ seed, suits: daily ? 1 : settings.suits, allowEmptyDeal });
     faces = readFaces(engine);
     runs = [];
     resetClock();
@@ -789,6 +789,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
       const fresh = await createSpider({ seed: replay.seed, suits: replay.suits });
       ticket += 1;
       engine = next;
+      allowEmptyDeal = next.state().allowEmptyDeal;
       faces = readFaces(fresh);
       runs = [];
       daily = false;
@@ -804,7 +805,8 @@ export async function mountSpider(container, { daily = false, chrome = false, on
         settle(state);
       }
     },
-    newGame(deal = null, { suits = settings.suits } = {}) {
+    newGame(deal = null, { suits = settings.suits, allowEmptyDeal: nextAllowEmptyDeal = allowEmptyDeal } = {}) {
+      allowEmptyDeal = nextAllowEmptyDeal === true;
       if (!SUIT_CHOICES.includes(suits)) throw new RangeError('Invalid Spider suit count');
       settings.suits = suits; writeJSON(SETTINGS_KEY, settings);
       return newGame(deal, { quiet: chrome });
