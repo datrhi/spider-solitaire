@@ -442,3 +442,21 @@ test('optional empty-column dealing stays consistent through hints, undo, replay
   }
   assert.fail('expected an empty column before stock runs out');
 });
+
+test('hint never sends the cards just moved straight back while other suggestions exist', async () => {
+  let checked = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    const game = await createSpider({ seed, suits: 1 });
+    for (let step = 0; step < 12; step++) {
+      const move = game.hints().find(option => option.type === 'move');
+      if (!move) break;
+      game.move(move.from, move.to, move.count);
+      const reverse = option => option.type === 'move' && option.from === move.to && option.to === move.from && option.count === move.count;
+      const options = game.hints();
+      if (!options.some(reverse) || options.length < 2) continue;
+      checked++;
+      for (let i = 0; i < options.length * 2; i++) assert.equal(reverse(game.hint()), false);
+    }
+  }
+  assert.ok(checked > 0, 'some positions offer the reverse move');
+});

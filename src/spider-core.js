@@ -196,8 +196,14 @@ export async function createSpider({ seed = 1, suits = 1, allowEmptyDeal = false
       const count = core.sp_hints();
       if (!count) return null;
       if (hintMoves !== core.sp_moves()) { hintMoves = core.sp_moves(); hintCursor = 0; }
-      const hint = hintAt(hintCursor % count);
-      hintCursor = (hintCursor + 1) % count;
+      // Never suggest sending the cards just moved straight back, unless it is the only option.
+      const last = actions.at(-1);
+      let options = Array.from({ length: count }, (_, index) => hintAt(index));
+      const fresh = options.filter(option => !(last?.type === 'move' && option.type === 'move'
+        && option.from === last.to && option.to === last.from && option.count === last.count));
+      if (fresh.length) options = fresh;
+      const hint = options[hintCursor % options.length];
+      hintCursor = (hintCursor + 1) % options.length;
       return hint;
     },
 

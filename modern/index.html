@@ -79,7 +79,7 @@
   </div>
   <main id="home-screen" class="home-screen" tabindex="-1" hidden aria-label="Trang chính">
     <div class="home-features">
-      <button id="home-daily" class="feature-card daily-feature"><span class="feature-art" aria-hidden="true">▣</span><span class="feature-kicker">THỬ THÁCH HẰNG NGÀY</span><strong id="daily-date"></strong><span class="feature-play">Chơi</span></button>
+      <button id="home-daily" class="feature-card daily-feature"><span class="feature-art" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4m8-4v4M3.5 10h17"/><path class="feature-art-dot" d="M12 13.5v3"/></svg></span><span class="feature-kicker">THỬ THÁCH HẰNG NGÀY</span><strong id="daily-date"></strong><span class="feature-play">Chơi</span></button>
       <button id="home-challenge" class="feature-card challenge-feature"><span class="feature-art" aria-hidden="true">♠</span><span class="feature-kicker">THỬ THÁCH</span><strong>Địa ngục</strong><span class="feature-play">Chọn ván</span></button>
     </div>
     <section id="home-main-panel" class="home-main-panel" aria-label="Spider Solitaire">
@@ -122,7 +122,7 @@
       <div id="stage-stat" hidden><span>Stage</span><strong id="stage">1</strong></div><div id="free-mode-stat" class="mode-stat"><span>Chế độ</span><button id="difficulty" class="difficulty" aria-haspopup="dialog"><span class="difficulty-suits">♠</span><span id="difficulty-label">1 chất · Vừa</span></button></div>
       <div><span>Thời gian</span><strong id="time">00:00</strong></div>
       <div><span>Số nước</span><strong id="moves">0</strong></div>
-      <div><span>Cao nhất tuần này</span><strong id="weekly-best">0</strong></div>
+      <div><span>Kỷ lục tuần</span><strong id="weekly-best">0</strong></div>
     </section>
     <div hidden><span id="completed">0</span><div id="progress"></div></div>
     <section class="board-wrap" aria-label="Bàn Spider Solitaire"><div class="board-topline"><span><i></i><span id="deal-label">Đang chia bài…</span></span><button id="board-share" class="board-link">Chia sẻ ván <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 12v9h14v-9"/></svg></button></div><div id="game"><p class="loading" role="status">Đang xếp bài lên bàn…</p></div><div class="board-bottomline"><span id="stock-label">5 lượt chia còn lại</span><span id="save-status">Lưu ván trên thiết bị</span><button id="about" class="footer-link" aria-haspopup="dialog">Thông tin ứng dụng</button></div></section>
@@ -130,7 +130,8 @@
     <nav class="toolbar" aria-label="Điều khiển ván bài"><div class="tools">
       <button id="undo" disabled><span class="tool-disc"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M10 9h8a10 10 0 1 1-9 6M10 3 4 9l6 6"/></svg></span><span class="tool-label">Hoàn tác</span></button>
       <button id="hint" disabled><span class="tool-disc"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M11 22c0-4-4-5-4-11a9 9 0 0 1 18 0c0 6-4 7-4 11ZM12 26h8m-6 4h4"/></svg></span><span class="tool-label">Gợi ý</span></button>
-    </div><button id="deal" class="sr-only" disabled>Chia bài</button></nav>
+      <button id="deal" disabled aria-describedby="stock-label"><span class="tool-disc"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="9" y="5" width="15" height="21" rx="2.5"/><path d="M6 9v16.5A2.5 2.5 0 0 0 8.5 28H20"/></svg><span id="deal-count" class="tool-badge" aria-hidden="true">5</span></span><span class="tool-label">Chia bài</span></button>
+    </div></nav>
   </main>
   <dialog id="settings-dialog"><form method="dialog">
     <div class="dialog-top"><span class="eyebrow">CHỌN THỬ THÁCH</span><button class="close" aria-label="Đóng">×</button></div>

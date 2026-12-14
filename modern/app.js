@@ -134,7 +134,7 @@ function update() {
   setText('stage', run.mode === 'journey' ? run.stage : '—');
   $('stage-stat').hidden = run.mode !== 'journey';
   $('free-mode-stat').hidden = run.mode === 'journey';
-  const nextWeekly = recordWeekly(weekly, run.mode, score);
+  const nextWeekly = state.moves > 0 ? recordWeekly(weekly, run.mode, score) : recordWeekly(weekly, run.mode, 0);
   if (JSON.stringify(nextWeekly) !== JSON.stringify(weekly)) {
     weekly = nextWeekly;
     try { localStorage.setItem(WEEKLY_KEY, JSON.stringify(weekly)); } catch {}
@@ -157,12 +157,14 @@ function update() {
   setText('stock-label', `${state.dealsLeft} lượt chia còn lại`);
   setDisabled('hint', ended || state.status === 'won');
   setDisabled('deal', ended || state.stock === 0 || state.status === 'won'); setDisabled('new-game', !ready);
+  setText('deal-count', state.dealsLeft); $('deal-count').hidden = state.dealsLeft === 0;
   for (const [i, dot] of [...$('progress').children].entries()) dot.classList.toggle('done', i < state.completed.length);
   if (Date.now() > toastUntil) {
     const message = document.querySelector('.sp-message')?.textContent;
     setText('notice', message ? translate(message) : 'Chạm một lá để tự ghép. Kéo thả để chọn cột theo ý bạn.');
   }
-  if (score > playerStats.best) { playerStats.best = score; rememberStats(); }
+  // The opening 500 points are not an achievement: only record a best once play has started.
+  if (state.moves > 0 && score > playerStats.best) { playerStats.best = score; rememberStats(); }
   save(state);
 }
 function translate(message) {
@@ -238,6 +240,8 @@ function showHome() {
   setText('profile-wins', playerStats.wins.toLocaleString('vi-VN'));
   setText('daily-date', new Intl.DateTimeFormat('vi-VN', {day:'numeric', month:'long'}).format(new Date()));
   setDisabled('continue-game', !hasSavedGame);
+  // A disabled "continue" adds noise to a first visit: show it only when there is a game to resume.
+  $('continue-game').hidden = !hasSavedGame;
   setText('continue-game', run.mode === 'journey' ? `Tiếp tục Hành trình · Stage ${run.stage}` : 'Tiếp tục Ván tự do');
   selectHomeTab('main');
   $('home-screen').focus({preventScroll:true});
@@ -312,6 +316,7 @@ $('game-settings-form').addEventListener('submit', event => {
   run = restoreJourney(null); elapsed = 0; winRecorded = false;
   lastSave = ''; lastSavedRevision = ''; lastSavedSecond = -1; currentSeed = null;
   setDisabled('continue-game', true);
+  $('continue-game').hidden = true;
   setText('continue-game', 'Tiếp tục Ván tự do');
   setDisabled('save-game-settings', true);
   setText('game-settings-status', 'Đã lưu cài đặt. Hãy bắt đầu ván mới.');
