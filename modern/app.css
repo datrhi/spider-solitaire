@@ -57,6 +57,7 @@ dialog .credit { font-size: 11px; border-top: 1px solid var(--line); padding-top
 .deal-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .deal-levels button { min-height: 72px; }
 #settings-dialog .deal-explanation { font-size: 12px; margin: 16px 0 0; }
+#settings-dialog .journey-warning { margin: 16px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff3d6; border: 1px solid #ecd28f; color: #6b4b00; font-size: 12px; }
 #win-dialog { text-align: center; }
 #win-dialog .primary, #win-dialog .secondary, #loss-dialog button { width: 100%; margin-top: 12px; }
 .win-suit { font-size: 72px; line-height: 1.2; color: var(--green); }

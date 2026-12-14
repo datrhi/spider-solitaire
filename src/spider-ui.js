@@ -228,8 +228,9 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     const bottom = tableau.getBoundingClientRect().bottom;
     const memo = `${entries.length}:${downGaps}:${pile.oy}:${h}:${bottom}`;
     if (pile.spiderGaps?.memo === memo) return pile.spiderGaps;
-    let down = Math.max(3, h * 0.1);
-    let up = h * (compact() ? 0.34 : 0.27);
+    // Generous fans when the table has room (tall phone screens); the squeeze below still fits long columns.
+    let down = Math.max(3, h * (compact() ? 0.13 : 0.1));
+    let up = h * (compact() ? 0.42 : 0.3);
     const available = bottom - pile.oy - h;
     const need = () => downGaps * down + upGaps * up;
     if (need() > available && downGaps) down = Math.max(Math.min(down, Math.max(2, h * 0.035)), (available - upGaps * up) / downGaps);

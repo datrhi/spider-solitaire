@@ -195,8 +195,21 @@ function translate(message) {
   return message;
 }
 function nativeAction(name) { document.querySelector(`#game [data-action="${name}"]`)?.click(); update(); }
+// A journey carries points across stages, so even an untouched stage has something to lose.
+function journeyAtStake() {
+  return hasSavedGame && run.mode === 'journey' && !run.lost && (run.stage > 1 || game.state().moves > 0);
+}
+function journeySummary() {
+  return `Stage ${run.stage} · ${journeyScore(run, game.state().score).toLocaleString('vi-VN')} điểm`;
+}
 async function confirmNew() {
-  if (!hasSavedGame || game.state().moves === 0 || game.state().status === 'won') return true;
+  const journey = journeyAtStake();
+  if (!journey && (!hasSavedGame || game.state().moves === 0 || game.state().status === 'won')) return true;
+  setText('confirm-title', journey ? 'Kết thúc Hành trình?' : 'Chia một ván mới?');
+  setText('confirm-text', journey
+    ? `Bạn đang ở ${journeySummary()}. Ván mới sẽ kết thúc hành trình này; điểm tích lũy không được giữ lại.`
+    : 'Ván đang chơi sẽ được thay bằng một bàn bài mới.');
+  setText('confirm-accept', journey ? 'Kết thúc hành trình' : 'Chia ván mới');
   const dialog = $('confirm-dialog'); dialog.returnValue = 'cancel'; dialog.showModal();
   return new Promise(resolve => dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), {once:true}));
 }
@@ -371,8 +384,14 @@ $('difficulty').onclick = () => {
   draftSuits = state.suits;
   draftLevel = currentLevel === 'unranked' ? preferences.levels[state.suits] : currentLevel;
   renderDealChoices();
+  showJourneyWarning();
   $('settings-dialog').showModal();
 };
+function showJourneyWarning() {
+  const journey = journeyAtStake();
+  $('journey-warning').hidden = !journey;
+  if (journey) setText('journey-warning', `Bạn đang chơi Hành trình (${journeySummary()}). Chia bàn mới ở đây sẽ chuyển sang Ván tự do và kết thúc hành trình.`);
+}
 function renderDealChoices() {
   for (const button of document.querySelectorAll('[data-suits]')) {
     const active = Number(button.dataset.suits) === draftSuits;
