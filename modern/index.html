@@ -79,7 +79,7 @@
   </div>
   <main id="home-screen" class="home-screen" tabindex="-1" hidden aria-label="Trang chính">
     <div class="home-features">
-      <button id="home-daily" class="feature-card daily-feature"><span class="feature-art" aria-hidden="true">▣</span><span class="feature-kicker">THỬ THÁCH HẰNG NGÀY</span><strong id="daily-date"></strong><span class="feature-play">Chơi</span></button>
+      <button id="home-daily" class="feature-card daily-feature"><span class="feature-art" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4m8-4v4M3.5 10h17"/><path class="feature-art-dot" d="M12 13.5v3"/></svg></span><span class="feature-kicker">THỬ THÁCH HẰNG NGÀY</span><strong id="daily-date"></strong><span class="feature-play">Chơi</span></button>
       <button id="home-challenge" class="feature-card challenge-feature"><span class="feature-art" aria-hidden="true">♠</span><span class="feature-kicker">THỬ THÁCH</span><strong>Địa ngục</strong><span class="feature-play">Chọn ván</span></button>
     </div>
     <section id="home-main-panel" class="home-main-panel" aria-label="Spider Solitaire">
@@ -122,7 +122,7 @@
       <div id="stage-stat" hidden><span>Stage</span><strong id="stage">1</strong></div><div id="free-mode-stat" class="mode-stat"><span>Chế độ</span><button id="difficulty" class="difficulty" aria-haspopup="dialog"><span class="difficulty-suits">♠</span><span id="difficulty-label">1 chất · Vừa</span></button></div>
       <div><span>Thời gian</span><strong id="time">00:00</strong></div>
       <div><span>Số nước</span><strong id="moves">0</strong></div>
-      <div><span>Cao nhất tuần này</span><strong id="weekly-best">0</strong></div>
+      <div><span>Kỷ lục tuần</span><strong id="weekly-best">0</strong></div>
     </section>
     <div hidden><span id="completed">0</span><div id="progress"></div></div>
     <section class="board-wrap" aria-label="Bàn Spider Solitaire"><div class="board-topline"><span><i></i><span id="deal-label">Đang chia bài…</span></span><button id="board-share" class="board-link">Chia sẻ ván <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 12v9h14v-9"/></svg></button></div><div id="game"><p class="loading" role="status">Đang xếp bài lên bàn…</p></div><div class="board-bottomline"><span id="stock-label">5 lượt chia còn lại</span><span id="save-status">Lưu ván trên thiết bị</span><button id="about" class="footer-link" aria-haspopup="dialog">Thông tin ứng dụng</button></div></section>
@@ -130,7 +130,8 @@
     <nav class="toolbar" aria-label="Điều khiển ván bài"><div class="tools">
       <button id="undo" disabled><span class="tool-disc"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M10 9h8a10 10 0 1 1-9 6M10 3 4 9l6 6"/></svg></span><span class="tool-label">Hoàn tác</span></button>
       <button id="hint" disabled><span class="tool-disc"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M11 22c0-4-4-5-4-11a9 9 0 0 1 18 0c0 6-4 7-4 11ZM12 26h8m-6 4h4"/></svg></span><span class="tool-label">Gợi ý</span></button>
-    </div><button id="deal" class="sr-only" disabled>Chia bài</button></nav>
+      <button id="deal" disabled aria-describedby="stock-label"><span class="tool-disc"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="9" y="5" width="15" height="21" rx="2.5"/><path d="M6 9v16.5A2.5 2.5 0 0 0 8.5 28H20"/></svg><span id="deal-count" class="tool-badge" aria-hidden="true">5</span></span><span class="tool-label">Chia bài</span></button>
+    </div></nav>
   </main>
   <dialog id="settings-dialog"><form method="dialog">
     <div class="dialog-top"><span class="eyebrow">CHỌN THỬ THÁCH</span><button class="close" aria-label="Đóng">×</button></div>
@@ -148,10 +149,11 @@
       <button type="button" data-level="hard" aria-label="Khó" aria-pressed="false"><strong>Khó</strong><small>Tính trước nhiều nước</small></button>
       <button type="button" data-level="hell" aria-label="Địa ngục" aria-pressed="false"><strong>Địa ngục</strong><small>Thử thách cao nhất</small></button>
     </div>
+    <p id="journey-warning" class="journey-warning" role="note" hidden></p>
     <p class="deal-explanation">Các bàn bài đều đã được kiểm chứng có lời giải. Mức khó được xếp riêng trong từng số chất; luật chơi giữ nguyên.</p>
     <div class="dialog-actions"><button class="secondary">Chơi tiếp</button><button id="apply-difficulty" type="button" class="primary">Chia bàn mới</button></div>
   </form></dialog>
-  <dialog id="confirm-dialog"><form method="dialog"><div class="dialog-top"><span class="eyebrow">MỘT KHỞI ĐẦU MỚI</span><button class="close" value="cancel" aria-label="Đóng">×</button></div><h2>Chia một ván mới?</h2><p>Ván đang chơi sẽ được thay bằng một bàn bài mới.</p><div class="dialog-actions"><button value="cancel" class="secondary">Chơi tiếp</button><button value="confirm" class="primary">Chia ván mới</button></div></form></dialog>
+  <dialog id="confirm-dialog"><form method="dialog"><div class="dialog-top"><span class="eyebrow">MỘT KHỞI ĐẦU MỚI</span><button class="close" value="cancel" aria-label="Đóng">×</button></div><h2 id="confirm-title">Chia một ván mới?</h2><p id="confirm-text">Ván đang chơi sẽ được thay bằng một bàn bài mới.</p><div class="dialog-actions"><button value="cancel" class="secondary">Chơi tiếp</button><button id="confirm-accept" value="confirm" class="primary">Chia ván mới</button></div></form></dialog>
   <dialog id="help-dialog"><form method="dialog"><div class="dialog-top"><span class="eyebrow">SPIDER SOLITAIRE</span><button class="close" aria-label="Đóng">×</button></div><h2>Một bàn bài. Tám dãy hoàn chỉnh.</h2><p>Ghép từng chất từ <strong>K → Q → J → 10 → … → 2 → A</strong>. Hoàn thành đủ 8 dãy để thắng.</p><ul><li>Đặt một lá lên lá lớn hơn đúng một bậc, bất kể chất.</li><li>Chỉ các cụm giảm dần liên tiếp cùng chất được kéo cùng nhau.</li><li>Cột trống nhận bất kỳ lá hoặc cụm hợp lệ nào.</li><li>Mặc định, cả 10 cột phải có bài trước khi chia thêm một hàng. Bạn có thể cho phép chia khi có cột trống trong tab Cài đặt ở Trang chính.</li></ul><p>Chạm một lần để tự ghép vào cột hợp lệ đầu tiên từ trái sang phải. Không có chỗ ghép thì lá bài rung nhẹ; kéo thả để chọn cột khác hoặc chuyển sang cột trống. <strong>H</strong> xem gợi ý, <strong>D</strong> chia bài, <strong>Ctrl/⌘ + Z</strong> hoàn tác.</p><p>Chọn riêng số chất và độ khó bàn chia. Dễ, Vừa, Khó và Địa ngục dùng các bàn đã được kiểm chứng có lời giải; mỗi mức được xếp trong cùng số chất. Ván cũ hoặc link bàn tự chọn được ghi là Tự do.</p><p class="credit">Bộ luật C/WASM và kéo thả từ <a href="https://github.com/btahir/stillplay" target="_blank" rel="noreferrer">btahir/stillplay</a>, giấy phép MIT. Giao diện Spider Solitaire được làm riêng. Ván bài được lưu trong trình duyệt trên thiết bị này.</p></form></dialog>
   <dialog id="about-dialog" aria-labelledby="about-title"><form method="dialog">
     <div class="dialog-top"><span class="eyebrow">THÔNG TIN ỨNG DỤNG</span><button class="close" aria-label="Đóng">×</button></div>

@@ -431,3 +431,21 @@ test('Empty-column stock action, hints, undo and reload use the saved game rule'
   await expect(page.locator('#stock-label')).toHaveText(`${stock-1} lượt chia còn lại`);
   await page.close();
 });
+
+test('Leaving a journey for a free game warns before ending it', async () => {
+  const page = await open();
+  await page.click('#new-game');
+  await page.click('#home-journey');
+  await expect(page.locator('#stage-stat')).toBeVisible();
+  await page.keyboard.press('d');
+  await expect(page.locator('#moves')).toHaveText('1');
+  await page.click('#table-settings');
+  await expect(page.locator('#journey-warning')).toBeVisible();
+  await expect(page.locator('#journey-warning')).toContainText('Stage 1');
+  await page.click('#apply-difficulty');
+  await expect(page.locator('#confirm-title')).toHaveText('Kết thúc Hành trình?');
+  await page.locator('#confirm-dialog .dialog-actions button[value="cancel"]').click();
+  await expect(page.locator('#stage-stat')).toBeVisible();
+  await expect(page.locator('#moves')).toHaveText('1');
+  await page.close();
+});

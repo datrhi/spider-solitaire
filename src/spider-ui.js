@@ -228,8 +228,9 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     const bottom = tableau.getBoundingClientRect().bottom;
     const memo = `${entries.length}:${downGaps}:${pile.oy}:${h}:${bottom}`;
     if (pile.spiderGaps?.memo === memo) return pile.spiderGaps;
-    let down = Math.max(3, h * 0.1);
-    let up = h * (compact() ? 0.34 : 0.27);
+    // Generous fans when the table has room (tall phone screens); the squeeze below still fits long columns.
+    let down = Math.max(3, h * (compact() ? 0.13 : 0.1));
+    let up = h * (compact() ? 0.42 : 0.3);
     const available = bottom - pile.oy - h;
     const need = () => downGaps * down + upGaps * up;
     if (need() > available && downGaps) down = Math.max(Math.min(down, Math.max(2, h * 0.035)), (available - upGaps * up) / downGaps);
@@ -561,7 +562,7 @@ export async function mountSpider(container, { daily = false, chrome = false, on
     if (state.isBlocked) showStuck(state);
   }
   function showStuck(state) {
-    stuckEl.innerHTML = `<strong>Ván bài đã bế tắc.</strong><p>${state.canDeal ? 'Deal a new row, undo a few steps, or start again.' : 'Hoàn tác để thử hướng khác hoặc bắt đầu ván mới.'}</p><div class="sp-panel-actions">${state.canDeal ? '<button type="button" class="sp-classic-button sp-default-button" data-action="deal-row">Deal a row</button>' : ''}<button type="button" class="sp-classic-button${state.canDeal ? '' : ' sp-default-button'}" data-action="undo"${state.canUndo ? '' : ' disabled'}>Hoàn tác</button><button type="button" class="sp-classic-button" data-action="new">Ván mới</button><button type="button" class="sp-text-button" data-action="dismiss">Xem lại bàn bài</button></div>`;
+    stuckEl.innerHTML = `<strong>Ván bài đã bế tắc.</strong><p>${state.canDeal ? 'Chia thêm một hàng, hoàn tác vài bước hoặc bắt đầu ván mới.' : 'Hoàn tác để thử hướng khác hoặc bắt đầu ván mới.'}</p><div class="sp-panel-actions">${state.canDeal ? '<button type="button" class="sp-classic-button sp-default-button" data-action="deal-row">Chia bài</button>' : ''}<button type="button" class="sp-classic-button${state.canDeal ? '' : ' sp-default-button'}" data-action="undo"${state.canUndo ? '' : ' disabled'}>Hoàn tác</button><button type="button" class="sp-classic-button" data-action="new">Ván mới</button><button type="button" class="sp-text-button" data-action="dismiss">Xem lại bàn bài</button></div>`;
     stuckEl.hidden = false;
     announce('No progress possible. Undo, or start a new game.');
   }

@@ -134,7 +134,7 @@ function update() {
   setText('stage', run.mode === 'journey' ? run.stage : '—');
   $('stage-stat').hidden = run.mode !== 'journey';
   $('free-mode-stat').hidden = run.mode === 'journey';
-  const nextWeekly = recordWeekly(weekly, run.mode, score);
+  const nextWeekly = state.moves > 0 ? recordWeekly(weekly, run.mode, score) : recordWeekly(weekly, run.mode, 0);
   if (JSON.stringify(nextWeekly) !== JSON.stringify(weekly)) {
     weekly = nextWeekly;
     try { localStorage.setItem(WEEKLY_KEY, JSON.stringify(weekly)); } catch {}
@@ -157,12 +157,14 @@ function update() {
   setText('stock-label', `${state.dealsLeft} lượt chia còn lại`);
   setDisabled('hint', ended || state.status === 'won');
   setDisabled('deal', ended || state.stock === 0 || state.status === 'won'); setDisabled('new-game', !ready);
+  setText('deal-count', state.dealsLeft); $('deal-count').hidden = state.dealsLeft === 0;
   for (const [i, dot] of [...$('progress').children].entries()) dot.classList.toggle('done', i < state.completed.length);
   if (Date.now() > toastUntil) {
     const message = document.querySelector('.sp-message')?.textContent;
     setText('notice', message ? translate(message) : 'Chạm một lá để tự ghép. Kéo thả để chọn cột theo ý bạn.');
   }
-  if (score > playerStats.best) { playerStats.best = score; rememberStats(); }
+  // The opening 500 points are not an achievement: only record a best once play has started.
+  if (state.moves > 0 && score > playerStats.best) { playerStats.best = score; rememberStats(); }
   save(state);
 }
 function translate(message) {
@@ -193,8 +195,21 @@ function translate(message) {
   return message;
 }
 function nativeAction(name) { document.querySelector(`#game [data-action="${name}"]`)?.click(); update(); }
+// A journey carries points across stages, so even an untouched stage has something to lose.
+function journeyAtStake() {
+  return hasSavedGame && run.mode === 'journey' && !run.lost && (run.stage > 1 || game.state().moves > 0);
+}
+function journeySummary() {
+  return `Stage ${run.stage} · ${journeyScore(run, game.state().score).toLocaleString('vi-VN')} điểm`;
+}
 async function confirmNew() {
-  if (!hasSavedGame || game.state().moves === 0 || game.state().status === 'won') return true;
+  const journey = journeyAtStake();
+  if (!journey && (!hasSavedGame || game.state().moves === 0 || game.state().status === 'won')) return true;
+  setText('confirm-title', journey ? 'Kết thúc Hành trình?' : 'Chia một ván mới?');
+  setText('confirm-text', journey
+    ? `Bạn đang ở ${journeySummary()}. Ván mới sẽ kết thúc hành trình này; điểm tích lũy không được giữ lại.`
+    : 'Ván đang chơi sẽ được thay bằng một bàn bài mới.');
+  setText('confirm-accept', journey ? 'Kết thúc hành trình' : 'Chia ván mới');
   const dialog = $('confirm-dialog'); dialog.returnValue = 'cancel'; dialog.showModal();
   return new Promise(resolve => dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), {once:true}));
 }
@@ -238,6 +253,8 @@ function showHome() {
   setText('profile-wins', playerStats.wins.toLocaleString('vi-VN'));
   setText('daily-date', new Intl.DateTimeFormat('vi-VN', {day:'numeric', month:'long'}).format(new Date()));
   setDisabled('continue-game', !hasSavedGame);
+  // A disabled "continue" adds noise to a first visit: show it only when there is a game to resume.
+  $('continue-game').hidden = !hasSavedGame;
   setText('continue-game', run.mode === 'journey' ? `Tiếp tục Hành trình · Stage ${run.stage}` : 'Tiếp tục Ván tự do');
   selectHomeTab('main');
   $('home-screen').focus({preventScroll:true});
@@ -312,6 +329,7 @@ $('game-settings-form').addEventListener('submit', event => {
   run = restoreJourney(null); elapsed = 0; winRecorded = false;
   lastSave = ''; lastSavedRevision = ''; lastSavedSecond = -1; currentSeed = null;
   setDisabled('continue-game', true);
+  $('continue-game').hidden = true;
   setText('continue-game', 'Tiếp tục Ván tự do');
   setDisabled('save-game-settings', true);
   setText('game-settings-status', 'Đã lưu cài đặt. Hãy bắt đầu ván mới.');
@@ -366,8 +384,14 @@ $('difficulty').onclick = () => {
   draftSuits = state.suits;
   draftLevel = currentLevel === 'unranked' ? preferences.levels[state.suits] : currentLevel;
   renderDealChoices();
+  showJourneyWarning();
   $('settings-dialog').showModal();
 };
+function showJourneyWarning() {
+  const journey = journeyAtStake();
+  $('journey-warning').hidden = !journey;
+  if (journey) setText('journey-warning', `Bạn đang chơi Hành trình (${journeySummary()}). Chia bàn mới ở đây sẽ chuyển sang Ván tự do và kết thúc hành trình.`);
+}
 function renderDealChoices() {
   for (const button of document.querySelectorAll('[data-suits]')) {
     const active = Number(button.dataset.suits) === draftSuits;
